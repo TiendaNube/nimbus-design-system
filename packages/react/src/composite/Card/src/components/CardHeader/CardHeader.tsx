@@ -13,13 +13,21 @@ const CardHeader: React.FC<CardHeaderProps> = ({
   ...rest
 }) => (
   <div
-    className={[className, card.subComponents.header.sprinkle({ padding })]
+    className={[
+      className,
+      card.subComponents.header.sprinkle({ padding }),
+      title && children && card.classnames.container__header__withTitle,
+    ]
       .filter(Boolean)
       .join(" ")}
     {...rest}
   >
     {title && (
-      <Title data-testid="header-title" as="h4">
+      <Title
+        data-testid="header-title"
+        as="h4"
+        className={card.classnames.container__header__title}
+      >
         {title}
       </Title>
     )}

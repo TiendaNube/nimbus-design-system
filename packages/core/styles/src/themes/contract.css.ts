@@ -310,6 +310,12 @@ export const vars = createGlobalThemeContract(
         borderRadius: "",
         boxShadow: "",
         padding: { base: "" },
+        header: {
+          display: "",
+          alignItems: "",
+          gap: "",
+          title: { fontSize: "", lineHeight: "" },
+        },
       },
       input: {
         height: "",

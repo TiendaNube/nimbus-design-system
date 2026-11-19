@@ -160,6 +160,16 @@ export const variables = createTheme(vars, {
       // Shadow level 2 with the Norte UI interactiveHover, as in the Popover.
       boxShadow: `0px 0px 2px 0px ${vars.colors.neutral.interactiveHover}`,
       padding: { base: vars.spacing[3] },
+      header: {
+        // Title on the left, children on the right, 16px apart.
+        display: "flex",
+        alignItems: "center",
+        gap: vars.spacing[4],
+        title: {
+          fontSize: vars.fontSize.title.h5,
+          lineHeight: vars.lineWeight.title.h5,
+        },
+      },
     },
     thumbnail: {
       background: vars.colors.neutral.surfaceHighlight,

@@ -136,6 +136,16 @@ const nextNorteuiDarkTheme = {
       // No Norte UI dark shadow design yet: keep the default Card shadow.
       boxShadow: globalTheme.components.card.boxShadow,
       padding: { base: vars.spacing[3] },
+      header: {
+        // Title on the left, children on the right, 16px apart.
+        display: "flex",
+        alignItems: "center",
+        gap: vars.spacing[4],
+        title: {
+          fontSize: vars.fontSize.title.h5,
+          lineHeight: vars.lineWeight.title.h5,
+        },
+      },
     },
     thumbnail: globalTheme.components.thumbnail,
     divider: {

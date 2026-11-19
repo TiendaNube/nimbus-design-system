@@ -27,9 +27,35 @@ const container__footer = style({
   gap: varsThemeBase.spacing[2],
 });
 
+// Applied only when Card.Header has both a title and children. The theme
+// decides the layout: a plain block in base, dark, next and next-dark (as
+// before) and one row in Norte UI. alignItems and gap do nothing on a block.
+const container__header__withTitle = style({
+  display: varsThemeBase.components.card.header.display,
+  alignItems: varsThemeBase.components.card.header.alignItems,
+  gap: varsThemeBase.components.card.header.gap,
+});
+
+// The header title keeps its h4 tag; the theme sets its size. "div > &"
+// (the Card.Header div) adds specificity so it wins over the Title's own h4
+// appearance class. flex and minWidth only apply inside the Norte UI row,
+// where the title takes the free space and pushes the children right.
+const container__header__title = style({
+  selectors: {
+    "div > &": {
+      fontSize: varsThemeBase.components.card.header.title.fontSize,
+      lineHeight: varsThemeBase.components.card.header.title.lineHeight,
+      flex: "1 1 auto",
+      minWidth: 0,
+    },
+  },
+});
+
 export const styles = {
   container,
   container__footer,
+  container__header__withTitle,
+  container__header__title,
 };
 
 /* -------------------------------------------------------------------------------------------------
