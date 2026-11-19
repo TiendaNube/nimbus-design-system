@@ -155,6 +155,12 @@ export const variables = createTheme(vars, {
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
     },
+    card: {
+      borderRadius: vars.shape.border.radius[3],
+      // Shadow level 2 with the Norte UI interactiveHover, as in the Popover.
+      boxShadow: `0px 0px 2px 0px ${vars.colors.neutral.interactiveHover}`,
+      padding: { base: vars.spacing[3] },
+    },
     thumbnail: {
       background: vars.colors.neutral.surfaceHighlight,
     },

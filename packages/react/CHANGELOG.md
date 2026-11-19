@@ -8,6 +8,7 @@ every day, with simplicity, accessibility, consistency and performance.
 #### 🎉 New features
 
 - Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
+- Card: Follows the Norte UI design with a 12px radius, a lighter shadow and a 12px `base` padding in `Card`, `Card.Header`, `Card.Body` and `Card.Footer`, with no change in other themes. (by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `5.69.0`
 

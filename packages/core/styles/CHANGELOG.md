@@ -7,6 +7,7 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 #### 🎉 New features
 
 - Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
+- Card: Adds the `components.card` theme values (radius, shadow and `base` padding). In `base`, `dark`, `next` and `next-dark` they reference the current Card values, so the Card looks exactly as before. In `next-norteui` and `next-norteui-dark` the radius is 12px and the `base` padding of `Card`, `Card.Header`, `Card.Body` and `Card.Footer` is 12px; in `next-norteui` the shadow is level 2 with the Norte UI `neutral.interactiveHover`, and `next-norteui-dark` keeps the current shadow. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Card (verified by `yarn check:base-invariance`). (by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `9.75.0`
 

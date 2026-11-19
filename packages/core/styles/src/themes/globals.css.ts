@@ -492,6 +492,14 @@ export const globalTheme = {
       },
       overlay: { borderWidth: vars.shape.border.width[2] },
     },
+    card: {
+      // Same radius, shadow and base padding the Card had before they were
+      // theme-driven, so base, dark, next and next-dark keep their look.
+      // Norte UI overrides them.
+      borderRadius: vars.shape.border.radius[2],
+      boxShadow: vars.shadow.level[2],
+      padding: { base: vars.spacing[4] },
+    },
     input: {
       // References the theme's own values so base, dark, next and next-dark
       // keep the exact Input look they had: hover keeps the rest border and the

@@ -131,6 +131,12 @@ const nextNorteuiDarkTheme = {
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
     },
+    card: {
+      borderRadius: vars.shape.border.radius[3],
+      // No Norte UI dark shadow design yet: keep the default Card shadow.
+      boxShadow: globalTheme.components.card.boxShadow,
+      padding: { base: vars.spacing[3] },
+    },
     thumbnail: globalTheme.components.thumbnail,
     divider: {
       color: vars.colors.neutral.interactive,

@@ -2,6 +2,12 @@
 
 The Card component allows us to group contents and related actions, making it easier to identify groups of information.
 
+## 2026-11-19 `3.3.0`
+
+#### 🎉 New features
+
+- Reads its radius, shadow and `base` padding from the `components.card` theme values of `@nimbus-ds/styles`. In `next-norteui` and `next-norteui-dark` the radius is 12px and the `base` padding of `Card`, `Card.Header`, `Card.Body` and `Card.Footer` is 12px, so they stay aligned. In `next-norteui` the shadow is level 2 with the Norte UI `neutral.interactiveHover`; `next-norteui-dark` keeps the current shadow. `small` and `none` padding, the API and the look in the other themes are unchanged. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Card (verified by `yarn check:base-invariance`). (by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-02-12 `3.2.0`
 
 #### 🎉 New features
