@@ -96,6 +96,45 @@ const nextNorteuiDarkTheme = {
     progressBar: {
       background: vars.colors.neutral.surfaceHighlight,
     },
+    slider: {
+      // Norte UI Figma: neutral.interactive track; a 2px
+      // primary.surfaceDisabled ring while pressed, and
+      // hover reuses the 2px neutral.interactive focus/focus-state ring. The
+      // track always stays neutral.interactive; disabled goes one step darker
+      // (interactiveHover) and the neutral appearance two (interactivePressed),
+      // so none of them matches the track or each other. The thumb border and
+      // pressed ring follow the appearance of the fill.
+      track: { background: vars.colors.neutral.interactive },
+      fill: {
+        neutral: vars.colors.neutral.interactivePressed,
+        disabledBackground: vars.colors.neutral.interactiveHover,
+      },
+      thumb: {
+        borderColor: {
+          primary: vars.colors.primary.interactive,
+          success: vars.colors.success.interactive,
+          warning: vars.colors.warning.interactive,
+          danger: vars.colors.danger.interactive,
+          neutral: vars.colors.neutral.interactivePressed,
+        },
+        hover: {
+          boxShadow: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.neutral.interactive}`,
+        },
+        pressed: {
+          boxShadow: {
+            primary: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.primary.surfaceDisabled}`,
+            success: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.success.surfaceDisabled}`,
+            warning: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.warning.surfaceDisabled}`,
+            danger: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.danger.surfaceDisabled}`,
+            neutral: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.neutral.surfaceHighlight}`,
+          },
+        },
+        focus: {
+          boxShadow: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.neutral.interactive}`,
+        },
+        disabled: { borderColor: vars.colors.neutral.interactiveHover },
+      },
+    },
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },

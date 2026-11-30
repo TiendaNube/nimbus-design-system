@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-11-27 `9.75.0`
+
+#### 🎉 New features
+
+- Slider: Adds the `components.slider` theme values (track, neutral and disabled fill, and thumb border and pressed ring per appearance, hover, focus and disabled border), plus the `thumbAppearance` classes. In `base`, `dark`, `next` and `next-dark` they reference the current Slider values, so the Slider looks exactly as before. In `next-norteui` and `next-norteui-dark` the track uses `neutral.interactive`, the disabled fill and thumb border `neutral.interactiveHover`, and the `neutral` fill `neutral.interactivePressed`, so none of them matches the track; the thumb border follows the appearance (`<tone>.interactive`, or `neutral.interactivePressed` for `neutral`) and its pressed ring uses `<tone>.surfaceDisabled` (`neutral.surfaceHighlight` for `neutral`), hover and focus a 2px `neutral.interactive` ring, aligned with the Norte UI Figma. Verified by `yarn check:base-invariance`. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-11-20 `9.74.0`
 
 #### 🛠 Breaking changes

@@ -256,6 +256,31 @@ export const vars = createGlobalThemeContract(
       progressBar: {
         background: "",
       },
+      slider: {
+        track: { background: "" },
+        fill: { neutral: "", disabledBackground: "" },
+        thumb: {
+          borderColor: {
+            primary: "",
+            success: "",
+            warning: "",
+            danger: "",
+            neutral: "",
+          },
+          hover: { boxShadow: "" },
+          pressed: {
+            boxShadow: {
+              primary: "",
+              success: "",
+              warning: "",
+              danger: "",
+              neutral: "",
+            },
+          },
+          focus: { boxShadow: "" },
+          disabled: { borderColor: "" },
+        },
+      },
       list: {
         markerColor: "",
       },

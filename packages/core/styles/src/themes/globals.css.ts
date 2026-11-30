@@ -395,6 +395,37 @@ export const globalTheme = {
       // their look. Norte UI overrides it.
       background: vars.colors.neutral.surfaceDisabled,
     },
+    slider: {
+      // Same values the Slider had before they were theme-driven, so base,
+      // dark, next and next-dark keep their look. Norte UI overrides them.
+      track: { background: vars.colors.neutral.surfaceDisabled },
+      fill: {
+        neutral: vars.colors.neutral.interactive,
+        disabledBackground: vars.colors.neutral.surfaceHighlight,
+      },
+      // The thumb stays primary for every appearance, as before.
+      thumb: {
+        borderColor: {
+          primary: vars.colors.primary.interactive,
+          success: vars.colors.primary.interactive,
+          warning: vars.colors.primary.interactive,
+          danger: vars.colors.primary.interactive,
+          neutral: vars.colors.primary.interactive,
+        },
+        hover: { boxShadow: `0 0 0 4px ${vars.colors.primary.surface}` },
+        pressed: {
+          boxShadow: {
+            primary: `0 0 0 6px ${vars.colors.primary.surface}`,
+            success: `0 0 0 6px ${vars.colors.primary.surface}`,
+            warning: `0 0 0 6px ${vars.colors.primary.surface}`,
+            danger: `0 0 0 6px ${vars.colors.primary.surface}`,
+            neutral: `0 0 0 6px ${vars.colors.primary.surface}`,
+          },
+        },
+        focus: { boxShadow: vars.utils.focus },
+        disabled: { borderColor: vars.colors.neutral.surfaceHighlight },
+      },
+    },
     list: {
       // Numbers and bullets. Same color as before it was theme-driven, so
       // base, dark, next and next-dark keep their look. Norte UI overrides it.

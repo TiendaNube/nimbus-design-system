@@ -156,6 +156,7 @@ export const SliderRange = forwardRef<HTMLDivElement, SliderRangeBaseProps>(
           >
             <SliderThumb
               type="min"
+              appearance={appearance}
               percentage={minPercentage}
               value={displayMinValue}
               minAriaValue={min}
@@ -168,6 +169,7 @@ export const SliderRange = forwardRef<HTMLDivElement, SliderRangeBaseProps>(
             />
             <SliderThumb
               type="max"
+              appearance={appearance}
               percentage={maxPercentage}
               value={displayMaxValue}
               minAriaValue={displayMinValue + step}

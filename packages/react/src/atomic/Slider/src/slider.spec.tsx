@@ -172,6 +172,19 @@ describe("GIVEN <Slider.Range />", () => {
       const fill = screen.getByTestId("slider-fill");
       expect(fill.className).toContain(appearance);
     });
+
+    test.each(appearances)(
+      "THEN both thumbs should use the %s appearance",
+      (appearance) => {
+        makeSut({ appearance });
+        expect(screen.getByTestId("slider-min-thumb").className).toContain(
+          `thumbAppearance_${appearance}`
+        );
+        expect(screen.getByTestId("slider-max-thumb").className).toContain(
+          `thumbAppearance_${appearance}`
+        );
+      }
+    );
   });
 
   describe("WHEN value constraints are tested", () => {
@@ -506,6 +519,22 @@ describe("GIVEN <Slider.Range />", () => {
 });
 
 describe("GIVEN <Slider /> in single value mode", () => {
+  describe("WHEN an appearance is set", () => {
+    it("THEN the thumb should use that appearance", () => {
+      makeSingleSut({ appearance: "success" });
+      expect(screen.getByTestId("slider-thumb").className).toContain(
+        "thumbAppearance_success"
+      );
+    });
+
+    it("THEN the thumb should default to the primary appearance", () => {
+      makeSingleSut();
+      expect(screen.getByTestId("slider-thumb").className).toContain(
+        "thumbAppearance_primary"
+      );
+    });
+  });
+
   describe("WHEN rendered with value prop", () => {
     it("THEN should render the slider container", () => {
       makeSingleSut();

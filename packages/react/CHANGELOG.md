@@ -3,6 +3,12 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-11-27 `5.69.0`
+
+#### 🎉 New features
+
+- Slider: In `next-norteui` and `next-norteui-dark` the track uses `neutral.interactive`, the disabled fill and thumb border `neutral.interactiveHover`, and the `neutral` fill `neutral.interactivePressed`, so none of them matches the track; the thumb border follows the appearance (`<tone>.interactive`, or `neutral.interactivePressed` for `neutral`) with a 2px `<tone>.surfaceDisabled` ring when pressed (`neutral.surfaceHighlight` for `neutral`), hover and focus a 2px `neutral.interactive` ring, through `@nimbus-ds/styles` theme values. Props are unchanged, and so is the look in other themes. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-11-20 `5.68.0`
 
 #### 🛠 Breaking changes
