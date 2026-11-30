@@ -101,6 +101,20 @@ describe("GIVEN <Avatar />", () => {
     });
   });
 
+  describe("WHEN a wrapper forwards tabIndex", () => {
+    it("THEN should not make the avatar focusable", () => {
+      const attrs: React.HTMLAttributes<HTMLElement> = { tabIndex: 0 };
+      render(
+        <Avatar data-testid="avatar-element" {...(attrs as AvatarProps)}>
+          A
+        </Avatar>
+      );
+      expect(
+        screen.getByTestId("avatar-element").hasAttribute("tabindex")
+      ).toBe(false);
+    });
+  });
+
   describe("WHEN rendered with a className", () => {
     it("THEN should keep it next to the avatar classes", () => {
       makeSut({ className: "custom-class" });

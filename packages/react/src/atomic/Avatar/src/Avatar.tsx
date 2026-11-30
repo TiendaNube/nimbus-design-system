@@ -1,4 +1,4 @@
-import React from "react";
+import React, { type HTMLAttributes } from "react";
 import { avatar } from "@nimbus-ds/styles";
 
 import { type AvatarProps, type AvatarComponents } from "./avatar.types";
@@ -21,10 +21,14 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
   ...rest
 }: AvatarProps) => {
   const isDecorative = !ariaLabel && !ariaLabelledBy;
+  // The types leave out tabIndex, but a wrapper can still forward it at
+  // runtime. The avatar is never focusable, so drop it before the span.
+  const spanProps: HTMLAttributes<HTMLElement> = { ...rest };
+  delete spanProps.tabIndex;
 
   return (
     <span
-      {...rest}
+      {...spanProps}
       role={isDecorative ? undefined : "img"}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledBy}
