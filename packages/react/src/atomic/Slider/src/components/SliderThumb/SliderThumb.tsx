@@ -9,7 +9,7 @@ import type { SliderAppearance } from "../../slider.types";
 interface SliderThumbProps {
   className?: string;
   type: "min" | "max" | "single";
-  appearance?: SliderAppearance;
+  appearance: SliderAppearance;
   percentage: number;
   value: number;
   minAriaValue: number;
@@ -24,7 +24,7 @@ interface SliderThumbProps {
 const SliderThumbComponent = ({
   className,
   type,
-  appearance = "primary",
+  appearance,
   percentage,
   value,
   minAriaValue,

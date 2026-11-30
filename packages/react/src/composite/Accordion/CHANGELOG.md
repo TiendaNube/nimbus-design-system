@@ -36,7 +36,7 @@ The Accordion component allows us to compress content into containers that can b
 
 #### 🎉 New features
 
-- Added controlled mode support allowing external state management of accordion selection. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@TBD](https://github.com/TBD))
+- Added controlled mode support allowing external state management of accordion selection. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@TBD](https://github.com/TBD))
 
 ## 2025-03-18 `1.5.0`
 
