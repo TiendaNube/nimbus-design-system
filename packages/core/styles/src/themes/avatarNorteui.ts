@@ -5,8 +5,9 @@ import { globalTheme } from "./globals.css";
  * Avatar values for next-norteui and next-norteui-dark: the same sizes and
  * color roles as the other themes, resolved to the Norte UI palette. The
  * medium initial keeps 14px instead of the 13px Norte UI body base, and
- * neutral uses interactive: surfaceHighlight is the pressed background of the
- * transparent Button, so the circle would vanish inside it.
+ * neutral uses interactiveHover: the transparent Button goes through
+ * surfaceHighlight on hover and interactive when pressed, so the circle needs
+ * the next step to stay visible inside it in every state.
  */
 export const avatarNorteui = {
   ...globalTheme.components.avatar,
@@ -16,6 +17,6 @@ export const avatarNorteui = {
   },
   neutral: {
     ...globalTheme.components.avatar.neutral,
-    background: vars.colors.neutral.interactive
+    background: vars.colors.neutral.interactiveHover
   }
 };
