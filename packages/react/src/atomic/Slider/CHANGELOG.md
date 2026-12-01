@@ -7,6 +7,7 @@ The Slider component allows users to select a range of values within a defined m
 #### 🎉 New features
 
 - In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
+- Declares `@nimbus-ds/styles` as a peer dependency, so installs get the styles version that includes the Slider changes. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-02-12 `1.1.0`
 
