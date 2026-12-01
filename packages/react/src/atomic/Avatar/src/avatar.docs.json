@@ -1,0 +1,82 @@
+{
+  "id": "avatar",
+  "name": "Avatar",
+  "totalProps": 5,
+  "packageName": "@nimbus-ds/avatar",
+  "version": "0.0.0",
+  "docLink": "https://nimbus.nuvemshop.com.br/documentation/atomic-components/avatar",
+  "props": [
+    {
+      "description": "Content of the avatar: a single initial or an Icon.",
+      "type": "React.ReactNode",
+      "title": "children",
+      "required": true
+    },
+    {
+      "description": "Size of the avatar.",
+      "default": "medium",
+      "enum": [
+        "large",
+        "medium",
+        "small"
+      ],
+      "type": "string",
+      "title": "size",
+      "required": false
+    },
+    {
+      "description": "Color scheme of the avatar.",
+      "default": "neutral",
+      "enum": [
+        "ai",
+        "neutral"
+      ],
+      "type": "string",
+      "title": "appearance",
+      "required": false
+    },
+    {
+      "description": "Accessible name of the avatar. Without it the avatar is decorative and\nhidden from assistive technologies, which is right when the name it\nrepresents is visible next to it.",
+      "type": "string",
+      "title": "aria-label",
+      "required": false
+    },
+    {
+      "description": "Id of the element that names the avatar. Like `aria-label`, it exposes the\navatar as an image with that name.",
+      "type": "string",
+      "title": "aria-labelledby",
+      "required": false
+    }
+  ],
+  "subComponents": [
+    {
+      "name": "Avatar.Skeleton",
+      "totalProps": 3,
+      "props": [
+        {
+          "type": "string",
+          "title": "className",
+          "required": false
+        },
+        {
+          "description": "Size of the avatar the skeleton stands in for.",
+          "default": "medium",
+          "enum": [
+            "large",
+            "medium",
+            "small"
+          ],
+          "type": "string",
+          "title": "size",
+          "required": false
+        },
+        {
+          "description": "This is an attribute used to identify a DOM node for testing purposes.",
+          "type": "string",
+          "title": "data-testid",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
