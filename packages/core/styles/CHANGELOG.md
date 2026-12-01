@@ -2,12 +2,17 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-01 `9.76.0`
+
+#### 🎉 New features
+
+- Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-11-27 `9.75.0`
 
 #### 🎉 New features
 
 - Avatar: Adds the styles and theme values for the new Avatar component in every theme, without changing existing ones. ([#674](https://github.com/TiendaNube/nimbus-design-system/pull/674) by [@noecondoleo](https://github.com/noecondoleo))
-- Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `9.74.1`
 

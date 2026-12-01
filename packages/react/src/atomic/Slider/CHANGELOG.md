@@ -2,7 +2,7 @@
 
 The Slider component allows users to select a range of values within a defined minimum and maximum.
 
-## 2026-11-27 `1.2.0`
+## 2026-12-01 `1.2.0`
 
 #### 🎉 New features
 
