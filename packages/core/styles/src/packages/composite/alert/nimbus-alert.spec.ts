@@ -122,7 +122,7 @@ describe("GIVEN the Alert theme values", () => {
         },
         skeleton: {
           height: "6.125rem",
-          borderRadius: vars.shape.border.radius[1],
+          borderRadius: vars.shape.border.radius[3],
         },
         neutral: {
           borderColor: vars.colors.neutral.interactive,
