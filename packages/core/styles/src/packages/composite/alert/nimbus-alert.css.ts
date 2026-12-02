@@ -1,6 +1,12 @@
-import { style as vanillaStyle, styleVariants } from "@vanilla-extract/css";
+import {
+  globalStyle,
+  style as vanillaStyle,
+  styleVariants,
+} from "@vanilla-extract/css";
 
 import { varsThemeBase } from "../../../themes";
+
+const alertVars = varsThemeBase.components.alert;
 
 const base = vanillaStyle({
   display: "flex",
@@ -10,7 +16,7 @@ const base = vanillaStyle({
   width: "100%",
   borderStyle: "solid",
   borderWidth: varsThemeBase.shape.border.width[1],
-  borderRadius: varsThemeBase.shape.border.radius[2],
+  borderRadius: alertVars.borderRadius,
 });
 
 export const appearance = styleVariants({
@@ -50,7 +56,7 @@ export const appearance = styleVariants({
     base,
     {
       backgroundColor: varsThemeBase.colors.neutral.surface,
-      borderColor: varsThemeBase.colors.neutral.surfaceHighlight,
+      borderColor: alertVars.neutral.borderColor,
       color: varsThemeBase.colors.neutral.textLow,
     },
   ],
@@ -60,26 +66,26 @@ export const container = vanillaStyle({
   display: "flex",
   alignItems: "flex-start",
   justifyContent: "flex-start",
-  paddingTop: varsThemeBase.spacing[4],
-  paddingBottom: varsThemeBase.spacing[4],
-  paddingLeft: varsThemeBase.spacing[4],
-  paddingRight: varsThemeBase.spacing[4],
+  paddingTop: alertVars.padding,
+  paddingBottom: alertVars.padding,
+  paddingLeft: alertVars.padding,
+  paddingRight: alertVars.padding,
   boxSizing: "border-box",
   flex: 1,
-  gap: varsThemeBase.spacing[4],
+  gap: alertVars.gap,
 });
 
 export const container__body = vanillaStyle({
   display: "flex",
   flexDirection: "column",
   flex: 1,
-  gap: varsThemeBase.spacing[2],
+  gap: alertVars.body.gap,
 });
 
 export const container__content = vanillaStyle({
   display: "flex",
   flexDirection: "column",
-  gap: varsThemeBase.spacing[4],
+  gap: alertVars.content.gap,
   lineHeight: varsThemeBase.lineWeight.body.base,
   fontSize: varsThemeBase.fontSize.body.base,
   fontFamily: varsThemeBase.fontFamily.sans,
@@ -92,7 +98,7 @@ const container__close = vanillaStyle({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: varsThemeBase.spacing[4],
+  padding: alertVars.close.padding,
   borderStyle: "solid",
   borderColor: "transparent",
   borderWidth: varsThemeBase.shape.border.width[1],
@@ -164,4 +170,25 @@ export const container__close_appearance = styleVariants({
       },
     },
   ],
+});
+
+// The Alert icon is always the first child of the container (the close icon
+// lives inside its button). The box only shows in themes that give it padding
+// and a background: by default it adds nothing around the icon.
+(["neutral", "primary", "success", "warning", "danger"] as const).forEach(
+  (tone) => {
+    globalStyle(`${appearance[tone]} > ${container} > :first-child`, {
+      padding: alertVars.icon.padding,
+      borderRadius: alertVars.icon.borderRadius,
+      backgroundColor: alertVars[tone].icon.background,
+    });
+  }
+);
+
+// Alert renders its title as an h6 Title. The extra selector weight lets the
+// theme set its size, line height and weight over the Title defaults.
+globalStyle(`${container__body} > h6`, {
+  fontSize: alertVars.title.fontSize,
+  lineHeight: alertVars.title.lineHeight,
+  fontWeight: alertVars.title.fontWeight,
 });

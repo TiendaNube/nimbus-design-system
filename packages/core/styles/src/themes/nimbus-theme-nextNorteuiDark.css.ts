@@ -2,6 +2,7 @@ import { createTheme } from "@vanilla-extract/css";
 import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 
 import { vars } from "./contract.css";
+import { alertNorteui } from "./alertNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { sliderNorteui } from "./sliderNorteui";
@@ -230,6 +231,7 @@ const nextNorteuiDarkTheme = {
       gap: vars.spacing["1-5"],
       paddingInlineEnd: vars.spacing[3],
     },
+    alert: alertNorteui,
   },
   gradients: {
     aiGenerative: aiGenerativeGradients,
