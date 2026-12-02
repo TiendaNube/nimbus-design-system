@@ -4,9 +4,12 @@ import type { KeyboardEvent, MouseEvent, TouchEvent } from "react";
 import { slider } from "@nimbus-ds/styles";
 import { assignInlineVars } from "@vanilla-extract/dynamic";
 
+import type { SliderAppearance } from "../../slider.types";
+
 interface SliderThumbProps {
   className?: string;
   type: "min" | "max" | "single";
+  appearance: SliderAppearance;
   percentage: number;
   value: number;
   minAriaValue: number;
@@ -21,6 +24,7 @@ interface SliderThumbProps {
 const SliderThumbComponent = ({
   className,
   type,
+  appearance,
   percentage,
   value,
   minAriaValue,
@@ -48,6 +52,7 @@ const SliderThumbComponent = ({
         type="button"
         className={[
           slider.classnames.thumb,
+          slider.classnames.thumbAppearance[appearance],
           disabled && slider.classnames.thumb_disabled,
         ]
           .filter(Boolean)

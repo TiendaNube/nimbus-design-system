@@ -4,6 +4,7 @@ import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 import { vars } from "./contract.css";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
+import { sliderNorteui } from "./sliderNorteui";
 import { globalTheme } from "./globals.css";
 import {
   aiInteractiveBorder,
@@ -123,6 +124,7 @@ export const variables = createTheme(vars, {
     progressBar: {
       background: vars.colors.neutral.surfaceHighlight,
     },
+    slider: sliderNorteui,
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },
