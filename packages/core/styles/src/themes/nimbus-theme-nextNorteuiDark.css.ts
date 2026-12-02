@@ -135,7 +135,10 @@ const nextNorteuiDarkTheme = {
       borderRadius: vars.shape.border.radius[3],
       // No Norte UI dark shadow design yet: keep the default Card shadow.
       boxShadow: globalTheme.components.card.boxShadow,
-      padding: { base: vars.spacing[3] },
+      // Figma uses 12px, but Norte UI keeps 16px: it matches the 16px gap
+      // between header, body and footer, and Admin content (dividers, inputs)
+      // that bleeds to the card edge relies on it.
+      padding: { base: vars.spacing[4] },
       header: {
         // Title on the left, children on the right, 16px apart.
         display: "flex",

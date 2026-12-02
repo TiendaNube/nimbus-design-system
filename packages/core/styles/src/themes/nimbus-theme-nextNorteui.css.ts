@@ -159,7 +159,10 @@ export const variables = createTheme(vars, {
       borderRadius: vars.shape.border.radius[3],
       // Shadow level 2 with the Norte UI interactiveHover, as in the Popover.
       boxShadow: `0px 0px 2px 0px ${vars.colors.neutral.interactiveHover}`,
-      padding: { base: vars.spacing[3] },
+      // Figma uses 12px, but Norte UI keeps 16px: it matches the 16px gap
+      // between header, body and footer, and Admin content (dividers, inputs)
+      // that bleeds to the card edge relies on it.
+      padding: { base: vars.spacing[4] },
       header: {
         // Title on the left, children on the right, 16px apart.
         display: "flex",
