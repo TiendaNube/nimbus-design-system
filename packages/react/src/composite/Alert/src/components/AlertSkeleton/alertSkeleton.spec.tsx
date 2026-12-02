@@ -14,11 +14,25 @@ describe("GIVEN <Alert.Skeleton />", () => {
       makeSut();
       const skeleton = screen.getByTestId("skeleton-element");
       expect(skeleton.getAttribute("style")).toMatch(/--width__\w{0,9}: 100%;/);
+      // The size comes from the theme, so Norte UI can make it 98px tall.
       expect(skeleton.getAttribute("style")).toMatch(
-        /--height__\w{0,9}: 4.875rem;/
+        /--height__\w{0,9}: var\(--nimbus-components-alert-skeleton-height\);/
       );
       expect(skeleton.getAttribute("style")).toMatch(
-        /--borderRadius__\w{0,9}: 0.5rem;/
+        /--borderRadius__\w{0,9}: var\(--nimbus-components-alert-skeleton-borderRadius\);/
+      );
+    });
+  });
+
+  describe("WHEN rendered with width and height", () => {
+    it("THEN the props win over the theme size", () => {
+      makeSut({ width: "10rem", height: "3rem" });
+      const skeleton = screen.getByTestId("skeleton-element");
+      expect(skeleton.getAttribute("style")).toMatch(
+        /--width__\w{0,9}: 10rem;/
+      );
+      expect(skeleton.getAttribute("style")).toMatch(
+        /--height__\w{0,9}: 3rem;/
       );
     });
   });
