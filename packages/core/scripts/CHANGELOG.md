@@ -2,6 +2,12 @@
 
 This package is intended for internal use in generating custom script builds at design system build time.
 
+## 2026-12-01 `1.12.2`
+
+#### 🔒 Security
+
+- Removed `PackageBuilder.triggerBuildGithubAction`, which had no callers and sent `GITHUB_TOKEN` to any caller-supplied URL. The publish workflows no longer write a personal access token to `.env`.
+
 ## 2026-11-25 `1.12.1`
 
 #### 🐛 Bug fixes

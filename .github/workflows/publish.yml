@@ -11,6 +11,12 @@ on:
       - "**/*.docs.json"
       - "packages/react/src/prototypes/**"
 
+# Serialize stable publishes so two pushes to master never publish to npm at
+# the same time. A queued run waits instead of being cancelled mid-publish.
+concurrency:
+  group: publish-release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   publish-packages-npm:
     runs-on: ubuntu-latest
@@ -29,13 +35,9 @@ jobs:
           sudo swapon --show
 
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - uses: ./.github/actions/setup-node-deps
-
-      - name: Create .env file
-        run: |
-          echo "GITHUB_TOKEN=${{ secrets.PAT_CHANGE_BRANCH_PROTECTION_RULES_FROM_USER_NIMBUS }}" > .env
 
       - name: Build tokens
         run: yarn build:tokens
@@ -62,7 +64,7 @@ jobs:
           YARN_NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTOMATION_PUBLISH }}
 
       - name: Create release PR
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: "feat: publish release [skip ci]"

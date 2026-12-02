@@ -32,9 +32,17 @@ on:
 permissions:
   contents: read
 
+# One RC publish per branch at a time; a queued run waits instead of racing.
+concurrency:
+  group: publish-rc-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   publish-rc-packages:
     runs-on: ubuntu-latest
+    # Each RC publish needs approval from a required reviewer configured on
+    # this environment (Settings → Environments → npm-rc).
+    environment: npm-rc
     timeout-minutes: 30
     outputs:
       published_packages: ${{ steps.publish.outputs.published_packages }}
@@ -52,13 +60,9 @@ jobs:
           sudo swapon --show
 
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
 
       - uses: ./.github/actions/setup-node-deps
-
-      - name: Create .env file
-        run: |
-          echo "GITHUB_TOKEN=${{ secrets.PAT_CHANGE_BRANCH_PROTECTION_RULES_FROM_USER_NIMBUS }}" > .env
 
       - name: Build tokens
         run: yarn build:tokens
@@ -84,17 +88,34 @@ jobs:
       - name: Publish RC packages
         id: publish
         run: |
-          IFS=',' read -ra PACKAGES <<< "${{ github.event.inputs.packages }}"
+          # Inputs arrive through env (never interpolated into the script) and
+          # are validated against an allow-list before being used.
+          case "$BUMP_TYPE" in
+            patch|minor|major) ;;
+            *) echo "❌ Invalid bump_type: must be patch, minor or major"; exit 1 ;;
+          esac
+          if [ -n "$STYLES_RC" ] && ! [[ "$STYLES_RC" =~ ^[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$ ]]; then
+            echo "❌ Invalid styles_rc: expected a version like 9.74.0-rc.2"
+            exit 1
+          fi
+          IFS=',' read -ra PACKAGES <<< "$PACKAGES_INPUT"
+          for package in "${PACKAGES[@]}"; do
+            package="${package//[[:space:]]/}"
+            if [ -n "$package" ] && ! [[ "$package" =~ ^@nimbus-ds/[a-z0-9-]+$ ]]; then
+              echo "❌ Invalid package name in packages input; expected @nimbus-ds/<name>"
+              exit 1
+            fi
+          done
           FAILED=0
           FAILED_PACKAGES=""
           PUBLISHED_PACKAGES="$RUNNER_TEMP/published-packages.md"
           : > "$PUBLISHED_PACKAGES"
           for package in "${PACKAGES[@]}"; do
-            package=$(echo "$package" | xargs)
+            package="${package//[[:space:]]/}"
             if [ -n "$package" ]; then
-              echo "📦 Publishing RC for $package with bump type: ${{ github.event.inputs.bump_type }}"
+              echo "📦 Publishing RC for $package with bump type: $BUMP_TYPE"
               set +e
-              echo "y" | yarn publish:rc "$package" "${{ github.event.inputs.bump_type }}" --skip-build ${STYLES_RC:+"--styles-rc=$STYLES_RC"} | tee "$RUNNER_TEMP/publish-rc.log"
+              echo "y" | yarn publish:rc "$package" "$BUMP_TYPE" --skip-build ${STYLES_RC:+"--styles-rc=$STYLES_RC"} | tee "$RUNNER_TEMP/publish-rc.log"
               EXIT_CODE=${PIPESTATUS[1]}
               set -e
               if [ $EXIT_CODE -ne 0 ]; then
@@ -126,6 +147,8 @@ jobs:
         env:
           YARN_NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTOMATION_PUBLISH }}
           STYLES_RC: ${{ github.event.inputs.styles_rc }}
+          PACKAGES_INPUT: ${{ github.event.inputs.packages }}
+          BUMP_TYPE: ${{ github.event.inputs.bump_type }}
 
   report-published-rc:
     needs: publish-rc-packages
