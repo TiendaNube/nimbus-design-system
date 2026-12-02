@@ -15,11 +15,11 @@ Nimbus Styles deprive all styles needed to build nimbus components.
   - The neutral border changes from `neutral.surfaceHighlight` to `neutral.interactive`. The other appearances keep their border.
   - The dismiss button padding changes from `16px` to `11px`, so the close icon sits `12px` from the edge.
 
-  Props, markup and the look in `base`, `dark`, `next` and `next-dark` are unchanged (verified by `yarn check:base-invariance`). Ships as `minor`: Norte UI themes are opt-in and this aligns Alert with its Figma contract.
+  Props, markup and the look in `base`, `dark`, `next` and `next-dark` are unchanged (verified by `yarn check:base-invariance`). Ships as `minor`: Norte UI themes are opt-in and this aligns Alert with its Figma contract. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
 #### 🎉 New features
 
-- Alert: Adds the `components.alert` theme values (padding, gap, border radius, icon box, title size, line height and weight, body and content gaps, dismiss padding, and the neutral border color). In `base`, `dark`, `next` and `next-dark` they reference the current Alert values and the icon box adds nothing, so the Alert looks exactly as before. `next-norteui` and `next-norteui-dark` use the Norte UI values, each with the colors of its own palette.
+- Alert: Adds the `components.alert` theme values (padding, gap, border radius, icon box, title size, line height and weight, body and content gaps, dismiss padding, and the neutral border color). In `base`, `dark`, `next` and `next-dark` they reference the current Alert values and the icon box adds nothing, so the Alert looks exactly as before. `next-norteui` and `next-norteui-dark` use the Norte UI values, each with the colors of its own palette. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 - Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `9.75.0`
