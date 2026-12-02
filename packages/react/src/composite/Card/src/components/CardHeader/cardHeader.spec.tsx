@@ -37,6 +37,24 @@ describe("GIVEN <Card.Header />", () => {
     });
   });
 
+  describe("WHEN rendered with a title and a numeric zero as children", () => {
+    it("THEN should apply the title row class", () => {
+      makeSut({ title: "Count", children: 0 });
+      expect(screen.getByTestId("header-element").className).toContain(
+        card.classnames.container__header__withTitle
+      );
+    });
+  });
+
+  describe("WHEN rendered with a title and children that render nothing", () => {
+    it("THEN should not apply the title row class", () => {
+      makeSut({ title: "My Title", children: false });
+      expect(screen.getByTestId("header-element").className).not.toContain(
+        card.classnames.container__header__withTitle
+      );
+    });
+  });
+
   describe("WHEN rendered with only a title or only children", () => {
     it("THEN should not apply the title row class", () => {
       makeSut({ title: "My Title" });

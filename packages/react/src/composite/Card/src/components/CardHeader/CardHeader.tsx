@@ -11,28 +11,34 @@ const CardHeader: React.FC<CardHeaderProps> = ({
   title,
   children,
   ...rest
-}) => (
-  <div
-    className={[
-      className,
-      card.subComponents.header.sprinkle({ padding }),
-      title && children && card.classnames.container__header__withTitle,
-    ]
-      .filter(Boolean)
-      .join(" ")}
-    {...rest}
-  >
-    {title && (
-      <Title
-        data-testid="header-title"
-        as="h4"
-        className={card.classnames.container__header__title}
-      >
-        {title}
-      </Title>
-    )}
-    {children}
-  </div>
-);
+}) => {
+  // Children.toArray drops null, undefined and booleans but keeps 0, so a
+  // numeric zero still counts as content for the title row.
+  const hasChildren = React.Children.toArray(children).length > 0;
+
+  return (
+    <div
+      className={[
+        className,
+        card.subComponents.header.sprinkle({ padding }),
+        title && hasChildren && card.classnames.container__header__withTitle,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      {...rest}
+    >
+      {title && (
+        <Title
+          data-testid="header-title"
+          as="h4"
+          className={card.classnames.container__header__title}
+        >
+          {title}
+        </Title>
+      )}
+      {children}
+    </div>
+  );
+};
 
 export { CardHeader };
