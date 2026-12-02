@@ -465,6 +465,7 @@ export const vars = createGlobalThemeContract(
         body: { gap: "" },
         content: { gap: "" },
         close: { padding: "" },
+        skeleton: { height: "", borderRadius: "" },
         neutral: { borderColor: "", icon: { background: "" } },
         primary: { icon: { background: "" } },
         success: { icon: { background: "" } },

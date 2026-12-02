@@ -29,6 +29,11 @@ export const alertNorteui = {
   close: {
     padding: `calc(${vars.spacing[3]} - ${vars.shape.border.width[1]})`,
   },
+  // 98px, the height of an Alert with title, description and a small button.
+  skeleton: {
+    height: "6.125rem",
+    borderRadius: vars.shape.border.radius[1],
+  },
   neutral: {
     borderColor: vars.colors.neutral.interactive,
     icon: { background: vars.colors.neutral.surfaceHighlight },

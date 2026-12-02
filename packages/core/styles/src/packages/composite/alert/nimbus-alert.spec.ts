@@ -76,6 +76,7 @@ describe("GIVEN the Alert theme values", () => {
         body: { gap: vars.spacing[2] },
         content: { gap: vars.spacing[4] },
         close: { padding: vars.spacing[4] },
+        skeleton: { height: "4.875rem", borderRadius: "0.5rem" },
         neutral: {
           borderColor: vars.colors.neutral.surfaceHighlight,
           icon: { background: "transparent" },
@@ -118,6 +119,10 @@ describe("GIVEN the Alert theme values", () => {
         content: { gap: vars.spacing[2] },
         close: {
           padding: `calc(${vars.spacing[3]} - ${vars.shape.border.width[1]})`,
+        },
+        skeleton: {
+          height: "6.125rem",
+          borderRadius: vars.shape.border.radius[1],
         },
         neutral: {
           borderColor: vars.colors.neutral.interactive,

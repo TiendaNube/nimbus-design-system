@@ -817,6 +817,7 @@ export const globalTheme = {
       body: { gap: vars.spacing[2] },
       content: { gap: vars.spacing[4] },
       close: { padding: vars.spacing[4] },
+      skeleton: { height: "4.875rem", borderRadius: "0.5rem" },
       neutral: {
         borderColor: vars.colors.neutral.surfaceHighlight,
         icon: { background: "transparent" },
