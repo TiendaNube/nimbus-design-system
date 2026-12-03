@@ -139,16 +139,6 @@ const nextNorteuiDarkTheme = {
       // between header, body and footer, and Admin content (dividers, inputs)
       // that bleeds to the card edge relies on it.
       padding: { base: vars.spacing[4] },
-      header: {
-        // Title on the left, children on the right, 16px apart.
-        display: "flex",
-        alignItems: "center",
-        gap: vars.spacing[4],
-        title: {
-          fontSize: vars.fontSize.title.h5,
-          lineHeight: vars.lineWeight.title.h5,
-        },
-      },
     },
     thumbnail: globalTheme.components.thumbnail,
     divider: {

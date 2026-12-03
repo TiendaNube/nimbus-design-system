@@ -499,18 +499,6 @@ export const globalTheme = {
       borderRadius: vars.shape.border.radius[2],
       boxShadow: vars.shadow.level[2],
       padding: { base: vars.spacing[4] },
-      header: {
-        // A Card.Header with a title and children keeps them stacked, as a
-        // plain block, and the title keeps the h4 size. Norte UI puts them
-        // in one row and uses the h5 size.
-        display: "block",
-        alignItems: "normal",
-        gap: "normal",
-        title: {
-          fontSize: vars.fontSize.title.h4,
-          lineHeight: vars.lineWeight.title.h4,
-        },
-      },
     },
     input: {
       // References the theme's own values so base, dark, next and next-dark

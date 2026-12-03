@@ -8,7 +8,7 @@ every day, with simplicity, accessibility, consistency and performance.
 #### 🎉 New features
 
 - Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
-- Card: Follows the Norte UI design with a 12px radius and a smaller `Card.Header` title that sits in one row with the header children; `next-norteui` also gets a lighter shadow, while `next-norteui-dark` keeps the current one. No change in other themes. ([#691](https://github.com/TiendaNube/nimbus-design-system/pull/691) by [@noecondoleo](https://github.com/noecondoleo))
+- Card: Follows the Norte UI design with a 12px radius and a smaller `Card.Header` title that sits in one row with the header children, wrapping to a second line when they do not fit; `next-norteui` also gets a lighter shadow, while `next-norteui-dark` keeps the current one. No change in other themes, where a custom `Card.Header` layout keeps working. `@nimbus-ds/card` now declares `@nimbus-ds/styles` as a peer dependency. ([#691](https://github.com/TiendaNube/nimbus-design-system/pull/691) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `5.69.0`
 

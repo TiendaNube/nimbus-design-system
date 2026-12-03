@@ -5,6 +5,8 @@ import {
   paddingProperties,
 } from "../../../properties";
 import { varsThemeBase } from "../../../themes";
+import { variables as nextNorteui } from "../../../themes/nimbus-theme-nextNorteui.css";
+import { variables as nextNorteuiDark } from "../../../themes/nimbus-theme-nextNorteuiDark.css";
 
 /* -------------------------------------------------------------------------------------------------
  * Style
@@ -27,26 +29,51 @@ const container__footer = style({
   gap: varsThemeBase.spacing[2],
 });
 
-// Applied only when Card.Header has both a title and children. The theme
-// decides the layout: a plain block in base, dark, next and next-dark (as
-// before) and one row in Norte UI. alignItems and gap do nothing on a block.
+/* -------------------------------------------------------------------------------------------------
+ * Norte UI (next-norteui / next-norteui-dark)
+ *
+ * Card.Header always renders these classes, so its DOM is the same in every
+ * theme, but their rules only match under a Norte UI theme class. In base,
+ * dark, next and next-dark they declare nothing, so a consumer's own header
+ * layout (display, gap, flex) keeps working there.
+ * -----------------------------------------------------------------------------------------------*/
+
+/** Prefixes a selector with each Norte UI theme class. */
+const inNorteUi = (selector: string) =>
+  [nextNorteui, nextNorteuiDark]
+    .map((themeClass) => `${themeClass} ${selector}`)
+    .join(", ");
+
+// Applied when Card.Header has both a title and children: title on the left,
+// children on the right, 16px apart. flexWrap is the fallback for narrow
+// cards: when the children do not fit next to the title's minimum width
+// (see container__header__title) they move to the next line, stacked as in
+// the other themes, instead of squeezing the title or the button text.
 const container__header__withTitle = style({
-  display: varsThemeBase.components.card.header.display,
-  alignItems: varsThemeBase.components.card.header.alignItems,
-  gap: varsThemeBase.components.card.header.gap,
+  selectors: {
+    [inNorteUi("&")]: {
+      display: "flex",
+      flexWrap: "wrap",
+      alignItems: "center",
+      columnGap: varsThemeBase.spacing[4],
+      rowGap: varsThemeBase.spacing[2],
+    },
+  },
 });
 
-// The header title keeps its h4 tag; the theme sets its size. "div > &"
-// (the Card.Header div) adds specificity so it wins over the Title's own h4
-// appearance class. flex and minWidth only apply inside the Norte UI row,
-// where the title takes the free space and pushes the children right.
+// The header title keeps its h4 tag and uses the h5 size. "div > &" (the
+// Card.Header div) adds specificity so it wins over the Title's own h4
+// appearance class. Inside the row the title takes the free space, wraps its
+// text before giving up its 10rem minimum, and breaks long words so they
+// never overlap the children.
 const container__header__title = style({
   selectors: {
-    "div > &": {
-      fontSize: varsThemeBase.components.card.header.title.fontSize,
-      lineHeight: varsThemeBase.components.card.header.title.lineHeight,
-      flex: "1 1 auto",
+    [inNorteUi("div > &")]: {
+      fontSize: varsThemeBase.fontSize.title.h5,
+      lineHeight: varsThemeBase.lineWeight.title.h5,
+      flex: "1 1 10rem",
       minWidth: 0,
+      overflowWrap: "anywhere",
     },
   },
 });
