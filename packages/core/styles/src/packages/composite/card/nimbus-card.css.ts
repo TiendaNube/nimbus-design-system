@@ -1,10 +1,13 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 import { defineProperties, createSprinkles } from "@vanilla-extract/sprinkles";
 import {
   backgroundColorProperties,
   paddingProperties,
 } from "../../../properties";
 import { varsThemeBase } from "../../../themes";
+import { variables as dark } from "../../../themes/nimbus-theme-dark.css";
+import { variables as next } from "../../../themes/nimbus-theme-next.css";
+import { variables as nextDark } from "../../../themes/nimbus-theme-nextDark.css";
 import { variables as nextNorteui } from "../../../themes/nimbus-theme-nextNorteui.css";
 import { variables as nextNorteuiDark } from "../../../themes/nimbus-theme-nextNorteuiDark.css";
 
@@ -33,22 +36,30 @@ const container__footer = style({
  * Norte UI (next-norteui / next-norteui-dark)
  *
  * Card.Header always renders these classes, so its DOM is the same in every
- * theme, but their rules only match under a Norte UI theme class. In base,
- * dark, next and next-dark they declare nothing, so a consumer's own header
- * layout (display, gap, flex) keeps working there.
+ * theme, but their rules only match when the closest theme is Norte UI. In
+ * base, dark, next and next-dark they declare nothing, so a consumer's own
+ * header layout (display, gap, flex) keeps working there.
  * -----------------------------------------------------------------------------------------------*/
 
-/** Prefixes a selector with each Norte UI theme class. */
+/**
+ * Scopes a selector to each Norte UI theme class. The :not() stops it at a
+ * nested theme boundary: a dark, next or next-dark ThemeProvider inside a
+ * Norte UI one keeps its own Card.Header. The base theme adds no class, so a
+ * base provider nested in Norte UI cannot be told apart.
+ */
 const inNorteUi = (selector: string) =>
   [nextNorteui, nextNorteuiDark]
-    .map((themeClass) => `${themeClass} ${selector}`)
+    .map(
+      (themeClass) =>
+        `${themeClass} ${selector}:not(${themeClass} :is(${dark}, ${next}, ${nextDark}) *)`
+    )
     .join(", ");
 
 // Applied when Card.Header has both a title and children: title on the left,
 // children on the right, 16px apart. flexWrap is the fallback for narrow
 // cards: when the children do not fit next to the title's minimum width
-// (see container__header__title) they move to the next line, stacked as in
-// the other themes, instead of squeezing the title or the button text.
+// (see the title row rule below) they move to the next line, stacked as
+// in the other themes, instead of squeezing the title or the button text.
 const container__header__withTitle = style({
   selectors: {
     [inNorteUi("&")]: {
@@ -63,20 +74,27 @@ const container__header__withTitle = style({
 
 // The header title keeps its h4 tag and uses the h5 size. "div > &" (the
 // Card.Header div) adds specificity so it wins over the Title's own h4
-// appearance class. Inside the row the title takes the free space, wraps its
-// text before giving up its 10rem minimum, and breaks long words so they
-// never overlap the children.
+// appearance class. Long words break so they never overlap the children.
 const container__header__title = style({
   selectors: {
     [inNorteUi("div > &")]: {
       fontSize: varsThemeBase.fontSize.title.h5,
       lineHeight: varsThemeBase.lineWeight.title.h5,
-      flex: "1 1 10rem",
-      minWidth: 0,
       overflowWrap: "anywhere",
     },
   },
 });
+
+// Only inside the title row: the title takes the free space and wraps its
+// text before giving up its 10rem minimum. A header with only a title never
+// matches, so a consumer's column flex keeps the title's own height.
+globalStyle(
+  inNorteUi(`${container__header__withTitle} > ${container__header__title}`),
+  {
+    flex: "1 1 10rem",
+    minWidth: 0,
+  }
+);
 
 export const styles = {
   container,

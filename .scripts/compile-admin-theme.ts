@@ -25,7 +25,7 @@ export const compileAdminTheme = async (
         themeCss += file.source;
       }
       return "";
-    }
+    },
   });
 
   const generatedRules: Rule[] = [];
@@ -48,12 +48,12 @@ export const compileAdminTheme = async (
     "nimbus-theme-next": "next",
     "nimbus-theme-nextDark": "next-dark",
     "nimbus-theme-nextNorteui": "next-norteui",
-    "nimbus-theme-nextNorteuiDark": "next-norteui-dark"
+    "nimbus-theme-nextNorteuiDark": "next-norteui-dark",
   };
   const outputs = [
     "index.css",
     "styles.css",
-    `themes/${themeFiles[themeName]}.css`
+    `themes/${themeFiles[themeName]}.css`,
   ];
   // Prepare every output before writing any file. Keep the webpack-generated
   // selector: its debug identifier differs from esbuild's identifier.
@@ -62,8 +62,13 @@ export const compileAdminTheme = async (
     const previous = fs.readFileSync(outputPath, "utf8");
     const css = postcss.parse(previous);
     let replaced = false;
+    // Only the theme's own variables rule (the bare theme class). Component
+    // rules scoped under the theme class, such as
+    // `.nimbus-theme-nextNorteui_variables__x .card-header`, share its prefix
+    // but are not part of the theme contract.
+    const themeSelector = new RegExp(`^\\.${themeName}_[\\w-]+$`);
     css.walkRules((rule) => {
-      if (!rule.selector.startsWith(`.${themeName}_`)) return;
+      if (!themeSelector.test(rule.selector)) return;
       if (
         JSON.stringify(declarations(rule)) !==
         JSON.stringify(declarations(generatedRule))
