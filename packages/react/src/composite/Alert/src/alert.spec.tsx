@@ -1,5 +1,6 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { ThemeProvider } from "@nimbus-ds/styles";
 
 import { Alert } from "./Alert";
 import { type AlertProps } from "./alert.types";
@@ -91,5 +92,39 @@ describe("GIVEN <Alert />", () => {
       makeSut({ show: false });
       expect(screen.queryByRole("status")).toBeNull();
     });
+  });
+
+  describe("WHEN it renders inside a theme", () => {
+    const renderInTheme = (
+      theme: React.ComponentProps<typeof ThemeProvider>["theme"]
+    ) =>
+      render(
+        <ThemeProvider theme={theme}>
+          <Alert title={alertTitle} data-testid="alert-element">
+            {alertChildren}
+          </Alert>
+        </ThemeProvider>
+      );
+
+    it.each(["next-norteui", "next-norteui-dark"] as const)(
+      "THEN in %s the icon sits in a row with the title",
+      (theme) => {
+        renderInTheme(theme);
+        const row = screen.getByRole("heading").parentElement as HTMLElement;
+        expect(row.getAttribute("class")).toContain("container__title");
+        expect(row.firstElementChild?.querySelector("svg")).toBeTruthy();
+        expect(row.contains(screen.getByText(alertChildren))).toBe(false);
+      }
+    );
+
+    it.each(["base", "dark", "next", "next-dark"] as const)(
+      "THEN in %s the icon stays in its own column beside the title",
+      (theme) => {
+        renderInTheme(theme);
+        const body = screen.getByRole("heading").parentElement as HTMLElement;
+        expect(body.getAttribute("class")).toContain("container__body");
+        expect(body.previousElementSibling?.querySelector("svg")).toBeTruthy();
+      }
+    );
   });
 });
