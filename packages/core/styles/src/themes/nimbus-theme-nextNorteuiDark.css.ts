@@ -109,6 +109,30 @@ const nextNorteuiDarkTheme = {
       filter: globalTheme.components.popover.filter,
       padding: { base: vars.spacing[3] },
     },
+    modal: {
+      borderRadius: vars.shape.border.radius[4],
+      // No Norte UI dark shadow or backdrop design yet: keep the defaults.
+      boxShadow: globalTheme.components.modal.boxShadow,
+      overlay: globalTheme.components.modal.overlay,
+      title: {
+        fontSize: vars.fontSize.title.h5,
+        lineHeight: vars.lineWeight.title.h5,
+      },
+      // 28px IconButton (16px icon, 6px padding including the 1px border),
+      // centered on the 24px title line that starts 16px from the top.
+      close: {
+        top: vars.spacing["3-5"],
+        right: vars.spacing[4],
+        padding: `calc(${vars.spacing["1-5"]} - ${vars.shape.border.width[1]})`,
+        borderRadius: vars.shape.border.radius.base,
+      },
+      // Full-width divider above Modal.Footer, with 16px under it.
+      footer: {
+        paddingTop: `calc(${vars.spacing[4]} + ${vars.shape.border.width[1]})`,
+        dividerWidth: vars.shape.border.width[1],
+        dividerColor: vars.colors.neutral.interactive,
+      },
+    },
     // No Norte UI dark FileUploader design yet: the Norte UI color roles on
     // the dark palette. Input keeps its default dark colors here, so the
     // borders name the colors instead of reusing components.input.

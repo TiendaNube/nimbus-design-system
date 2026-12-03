@@ -2,6 +2,16 @@
 
 The Modal component allows us to call the user's attention to a floating box that can have text, actions or forms to perform tasks by changing the focus from the background. It is an intrusive component as it interrupts the user's operation to present a message or content.
 
+## 2026-12-02 `1.11.0`
+
+#### 🎉 New features
+
+- Reads its radius, shadow, overlay color, `Modal.Header` title size, close button position and size, and the divider above `Modal.Footer` from the `components.modal` theme values of `@nimbus-ds/styles`. In `next-norteui` and `next-norteui-dark` the radius is 16px, the title uses the h5 size (16px, weight 500) and keeps its `h4` tag, the close button is 28px and centered on the title line, and `Modal.Footer` has a full-width `neutral.interactive` divider above it with 16px under it. In `next-norteui` the shadow is the Figma level 6 (12px offset and 16px blur in `neutral.textLow`) and the overlay is `neutral.textHigh` at 60%; `next-norteui-dark` keeps the current shadow and overlay. The API, the padding props and the look in the other themes are unchanged. (by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- The close button now shows its focus ring only on keyboard focus (`:focus-visible`), so it no longer looks focused when the Modal is opened with the mouse. Focus still moves to the close button on open. (by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-02-12 `1.9.0`
 
 #### 🎉 New features

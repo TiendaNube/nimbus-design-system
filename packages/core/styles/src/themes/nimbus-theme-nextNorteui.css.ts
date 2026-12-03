@@ -134,6 +134,32 @@ export const variables = createTheme(vars, {
       filter: `drop-shadow(0px 0px 2px ${vars.colors.neutral.interactiveHover})`,
       padding: { base: vars.spacing[3] },
     },
+    modal: {
+      borderRadius: vars.shape.border.radius[4],
+      // Figma shadow-light/level-6: the level 4 offset and blur in
+      // neutral.textLow, so it reads as a shadow over the dark overlay.
+      boxShadow: `0px 12px 16px 0px ${vars.colors.neutral.textLow}`,
+      // Figma overlay/backdrop: neutral.textHigh at 60%.
+      overlay: { backgroundColor: fade(neutralTextHigh, "60%") },
+      title: {
+        fontSize: vars.fontSize.title.h5,
+        lineHeight: vars.lineWeight.title.h5,
+      },
+      // 28px IconButton (16px icon, 6px padding including the 1px border),
+      // centered on the 24px title line that starts 16px from the top.
+      close: {
+        top: vars.spacing["3-5"],
+        right: vars.spacing[4],
+        padding: `calc(${vars.spacing["1-5"]} - ${vars.shape.border.width[1]})`,
+        borderRadius: vars.shape.border.radius.base,
+      },
+      // Full-width divider above Modal.Footer, with 16px under it.
+      footer: {
+        paddingTop: `calc(${vars.spacing[4]} + ${vars.shape.border.width[1]})`,
+        dividerWidth: vars.shape.border.width[1],
+        dividerColor: vars.colors.neutral.interactive,
+      },
+    },
     fileUploader: {
       borderWidth: vars.shape.border.width[1],
       padding: vars.spacing[2],

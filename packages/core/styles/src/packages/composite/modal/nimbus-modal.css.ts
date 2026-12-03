@@ -1,4 +1,9 @@
-import { style, styleVariants, keyframes } from "@vanilla-extract/css";
+import {
+  globalStyle,
+  style,
+  styleVariants,
+  keyframes,
+} from "@vanilla-extract/css";
 import {
   defineProperties as defineSprinkleProperties,
   createSprinkles,
@@ -26,7 +31,8 @@ export const container = style({
 
   gap: varsThemeBase.spacing[4],
   backgroundColor: varsThemeBase.colors.neutral.background,
-  borderRadius: varsThemeBase.shape.border.radius[2],
+  borderRadius: varsThemeBase.components.modal.borderRadius,
+  boxShadow: varsThemeBase.components.modal.boxShadow,
   boxSizing: "border-box",
 });
 
@@ -44,14 +50,14 @@ const container__close = style({
   cursor: "pointer",
   margin: 0,
   position: "absolute",
-  top: 0,
-  right: 0,
+  top: varsThemeBase.components.modal.close.top,
+  right: varsThemeBase.components.modal.close.right,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: varsThemeBase.spacing[4],
-  borderRadius: varsThemeBase.shape.border.radius[2],
-  ":focus": {
+  padding: varsThemeBase.components.modal.close.padding,
+  borderRadius: varsThemeBase.components.modal.close.borderRadius,
+  ":focus-visible": {
     boxShadow: varsThemeBase.utils.focus,
   },
   ":hover": {
@@ -62,10 +68,29 @@ const container__close = style({
   },
 });
 
+const { footer: footerVars } = varsThemeBase.components.modal;
+
 const container__footer = style({
   display: "flex",
   gap: varsThemeBase.spacing[2],
   justifyContent: "flex-end",
+  // Divider above the footer, edge to edge of the Modal whatever its padding:
+  // it is positioned against the container and sits at the footer's top edge.
+  "::before": {
+    content: "",
+    position: "absolute",
+    left: 0,
+    right: 0,
+    height: footerVars.dividerWidth,
+    marginTop: `calc(-1 * ${footerVars.paddingTop})`,
+    backgroundColor: footerVars.dividerColor,
+  },
+  selectors: {
+    // Wins over the footer padding prop, which only sets padding-top to 0.
+    [`${container} &`]: {
+      paddingTop: footerVars.paddingTop,
+    },
+  },
 });
 
 const overlayAnimation = keyframes({
@@ -85,7 +110,7 @@ const baseOverlay = style({
   bottom: 0,
   left: 0,
   right: 0,
-  backgroundColor: "rgba(0, 0, 0, 0.5)",
+  backgroundColor: varsThemeBase.components.modal.overlay.backgroundColor,
   animation: `${overlayAnimation} 0.5s ease`,
 });
 
@@ -171,6 +196,13 @@ const modalHeaderContent = style({
   display: "flex",
   alignItems: "center",
   gap: varsThemeBase.spacing[2],
+});
+
+// Title size of the Modal.Header title, so Norte UI can use a smaller one
+// while it still renders as an h4.
+globalStyle(`${modalHeaderContent} > h4`, {
+  fontSize: varsThemeBase.components.modal.title.fontSize,
+  lineHeight: varsThemeBase.components.modal.title.lineHeight,
 });
 
 export const modalHeaderSprinkle = {
