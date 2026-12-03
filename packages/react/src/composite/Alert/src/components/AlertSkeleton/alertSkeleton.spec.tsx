@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 
 import { AlertSkeleton } from "./AlertSkeleton";
 import { type AlertSkeletonProps } from "./alertSkeleton.types";
+import { getSkeletonSize } from "./alertSkeleton.definitions";
 
 const makeSut = (props?: AlertSkeletonProps) => {
   render(<AlertSkeleton {...props} data-testid="skeleton-element" />);
@@ -34,6 +35,27 @@ describe("GIVEN <Alert.Skeleton />", () => {
       expect(skeleton.getAttribute("style")).toMatch(
         /--height__\w{0,9}: 3rem;/
       );
+    });
+  });
+
+  describe("WHEN @nimbus-ds/styles has no Alert theme values", () => {
+    it("THEN should keep the previous height and border radius", () => {
+      expect(getSkeletonSize({})).toEqual({
+        height: "4.875rem",
+        borderRadius: "0.5rem",
+      });
+    });
+  });
+
+  describe("WHEN the theme has Alert skeleton values", () => {
+    it("THEN should use them", () => {
+      expect(
+        getSkeletonSize({
+          components: {
+            alert: { skeleton: { height: "6rem", borderRadius: "0.75rem" } },
+          },
+        })
+      ).toEqual({ height: "6rem", borderRadius: "0.75rem" });
     });
   });
 });
