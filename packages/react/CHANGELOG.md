@@ -8,7 +8,7 @@ every day, with simplicity, accessibility, consistency and performance.
 #### 🎉 New features
 
 - Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
-- Modal: Follows the Norte UI design with a 16px radius, a `neutral.textLow` shadow, a softer overlay, a smaller `Modal.Header` title, a 28px close button aligned with the title and a divider above `Modal.Footer`, with no change in other themes. (by [@noecondoleo](https://github.com/noecondoleo))
+- Modal: Follows the Norte UI design with a 16px radius, a `neutral.textLow` shadow, a softer overlay, a smaller `Modal.Header` title, a 28px close button aligned with the title and a divider above `Modal.Footer`, with no change in other themes. `@nimbus-ds/modal` now declares `@nimbus-ds/styles` as a peer dependency. (by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 

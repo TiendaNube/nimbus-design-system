@@ -7,6 +7,7 @@ The Modal component allows us to call the user's attention to a floating box tha
 #### 🎉 New features
 
 - Reads its radius, shadow, overlay color, `Modal.Header` title size, close button position and size, and the divider above `Modal.Footer` from the `components.modal` theme values of `@nimbus-ds/styles`. In `next-norteui` and `next-norteui-dark` the radius is 16px, the title uses the h5 size (16px, weight 500) and keeps its `h4` tag, the close button is 28px and centered on the title line, and `Modal.Footer` has a full-width `neutral.interactive` divider above it with 16px under it. In `next-norteui` the shadow is the Figma level 6 (12px offset and 16px blur in `neutral.textLow`) and the overlay is `neutral.textHigh` at 60%; `next-norteui-dark` keeps the current shadow and overlay. The API, the padding props and the look in the other themes are unchanged. (by [@noecondoleo](https://github.com/noecondoleo))
+- Declares `@nimbus-ds/styles` as a peer dependency, because Modal now needs the `components.modal` theme values added in `@nimbus-ds/styles` 9.76.0. (by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 
