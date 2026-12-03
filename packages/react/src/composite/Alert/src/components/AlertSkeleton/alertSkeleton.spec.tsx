@@ -14,7 +14,7 @@ describe("GIVEN <Alert.Skeleton />", () => {
       makeSut();
       const skeleton = screen.getByTestId("skeleton-element");
       expect(skeleton.getAttribute("style")).toMatch(/--width__\w{0,9}: 100%;/);
-      // The size comes from the theme, so Norte UI can make it 98px tall.
+      // The size comes from the theme, so Norte UI can make it 96px tall.
       expect(skeleton.getAttribute("style")).toMatch(
         /--height__\w{0,9}: var\(--nimbus-components-alert-skeleton-height\);/
       );
