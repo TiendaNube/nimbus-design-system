@@ -15,7 +15,7 @@ const base = vanillaStyle({
   position: "relative",
   width: "100%",
   borderStyle: "solid",
-  borderWidth: varsThemeBase.shape.border.width[1],
+  borderWidth: alertVars.borderWidth,
   borderRadius: alertVars.borderRadius,
 });
 
@@ -23,7 +23,7 @@ export const appearance = styleVariants({
   primary: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.primary.surface,
+      backgroundColor: alertVars.primary.background,
       borderColor: varsThemeBase.colors.primary.surfaceHighlight,
       color: varsThemeBase.colors.primary.textLow,
     },
@@ -31,7 +31,7 @@ export const appearance = styleVariants({
   success: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.success.surface,
+      backgroundColor: alertVars.success.background,
       borderColor: varsThemeBase.colors.success.surfaceHighlight,
       color: varsThemeBase.colors.success.textLow,
     },
@@ -39,7 +39,7 @@ export const appearance = styleVariants({
   warning: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.warning.surface,
+      backgroundColor: alertVars.warning.background,
       borderColor: varsThemeBase.colors.warning.surfaceHighlight,
       color: varsThemeBase.colors.warning.textLow,
     },
@@ -47,7 +47,7 @@ export const appearance = styleVariants({
   danger: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.danger.surface,
+      backgroundColor: alertVars.danger.background,
       borderColor: varsThemeBase.colors.danger.surfaceHighlight,
       color: varsThemeBase.colors.danger.textLow,
     },
@@ -55,8 +55,8 @@ export const appearance = styleVariants({
   neutral: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.neutral.surface,
-      borderColor: alertVars.neutral.borderColor,
+      backgroundColor: alertVars.neutral.background,
+      borderColor: varsThemeBase.colors.neutral.surfaceHighlight,
       color: varsThemeBase.colors.neutral.textLow,
     },
   ],
@@ -82,12 +82,20 @@ export const container__body = vanillaStyle({
   gap: alertVars.body.gap,
 });
 
+// Row with the icon next to the title. Alert only renders it in the Norte UI
+// themes, where the content sits below at the full width.
+export const container__title = vanillaStyle({
+  display: "flex",
+  alignItems: "center",
+  gap: varsThemeBase.spacing[2],
+});
+
 export const container__content = vanillaStyle({
   display: "flex",
   flexDirection: "column",
   gap: alertVars.content.gap,
-  lineHeight: varsThemeBase.lineWeight.body.base,
-  fontSize: varsThemeBase.fontSize.body.base,
+  lineHeight: alertVars.content.lineHeight,
+  fontSize: alertVars.content.fontSize,
   fontFamily: varsThemeBase.fontFamily.sans,
 });
 
@@ -172,22 +180,10 @@ export const container__close_appearance = styleVariants({
   ],
 });
 
-// The Alert icon is always the first child of the container (the close icon
-// lives inside its button). The box only shows in themes that give it padding
-// and a background: by default it adds nothing around the icon.
-(["neutral", "primary", "success", "warning", "danger"] as const).forEach(
-  (tone) => {
-    globalStyle(`${appearance[tone]} > ${container} > :first-child`, {
-      padding: alertVars.icon.padding,
-      borderRadius: alertVars.icon.borderRadius,
-      backgroundColor: alertVars[tone].icon.background,
-    });
-  }
-);
-
-// Alert renders its title as an h6 Title. The extra selector weight lets the
-// theme set its size, line height and weight over the Title defaults.
-globalStyle(`${container__body} > h6`, {
+// Alert renders its title as an h6 Title, directly in the body or inside the
+// title row. The extra selector weight lets the theme set its size, line
+// height and weight over the Title defaults.
+globalStyle(`${container__body} > h6, ${container__title} > h6`, {
   fontSize: alertVars.title.fontSize,
   lineHeight: alertVars.title.lineHeight,
   fontWeight: alertVars.title.fontWeight,

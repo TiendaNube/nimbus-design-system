@@ -56,8 +56,6 @@ const alertOf = (themeClassName: string): unknown => {
   return isRecord(components) ? components.alert : undefined;
 };
 
-const tones = ["neutral", "primary", "success", "warning", "danger"] as const;
-
 const alertVars = vars.components.alert;
 
 describe("GIVEN the Alert theme values", () => {
@@ -67,24 +65,25 @@ describe("GIVEN the Alert theme values", () => {
         padding: vars.spacing[4],
         gap: vars.spacing[4],
         borderRadius: vars.shape.border.radius[2],
-        icon: { padding: "0", borderRadius: "0" },
+        borderWidth: vars.shape.border.width[1],
         title: {
           fontSize: vars.fontSize.title.h6,
           lineHeight: vars.spacing[4],
           fontWeight: vars.fontWeight.title,
         },
         body: { gap: vars.spacing[2] },
-        content: { gap: vars.spacing[4] },
+        content: {
+          gap: vars.spacing[4],
+          fontSize: vars.fontSize.body.base,
+          lineHeight: vars.lineWeight.body.base,
+        },
         close: { padding: vars.spacing[4] },
         skeleton: { height: "4.875rem", borderRadius: "0.5rem" },
-        neutral: {
-          borderColor: vars.colors.neutral.surfaceHighlight,
-          icon: { background: "transparent" },
-        },
-        primary: { icon: { background: "transparent" } },
-        success: { icon: { background: "transparent" } },
-        warning: { icon: { background: "transparent" } },
-        danger: { icon: { background: "transparent" } },
+        neutral: { background: vars.colors.neutral.surface },
+        primary: { background: vars.colors.primary.surface },
+        success: { background: vars.colors.success.surface },
+        warning: { background: vars.colors.warning.surface },
+        danger: { background: vars.colors.danger.surface },
       });
     });
 
@@ -98,63 +97,63 @@ describe("GIVEN the Alert theme values", () => {
   });
 
   describe("WHEN the theme is next-norteui or next-norteui-dark", () => {
-    it.each([
-      ["next-norteui", nextNorteui],
-      ["next-norteui-dark", nextNorteuiDark],
-    ])("THEN %s uses the Norte UI Alert values", (_name, themeClassName) => {
-      expect(alertOf(themeClassName)).toEqual({
-        padding: vars.spacing[3],
-        gap: vars.spacing[3],
+    const norteShape = {
+      padding: vars.spacing[3],
+      gap: vars.spacing[3],
+      borderRadius: vars.shape.border.radius[3],
+      borderWidth: "0",
+      title: {
+        fontSize: vars.fontSize.body.base,
+        lineHeight: vars.lineWeight.body.base,
+        fontWeight: vars.fontWeight.medium,
+      },
+      body: { gap: vars.spacing[1] },
+      content: {
+        gap: vars.spacing[2],
+        fontSize: vars.fontSize.body.caption,
+        lineHeight: vars.lineWeight.body.caption,
+      },
+      close: {
+        padding: `calc(${vars.spacing[3]} - ${vars.shape.border.width[1]})`,
+      },
+      skeleton: {
+        height: "6rem",
         borderRadius: vars.shape.border.radius[3],
-        icon: {
-          padding: vars.spacing[1],
-          borderRadius: vars.shape.border.radius[2],
-        },
-        title: {
-          fontSize: vars.fontSize.body.base,
-          lineHeight: vars.lineWeight.body.base,
-          fontWeight: vars.fontWeight.bold,
-        },
-        body: { gap: "0" },
-        content: { gap: vars.spacing[2] },
-        close: {
-          padding: `calc(${vars.spacing[3]} - ${vars.shape.border.width[1]})`,
-        },
-        skeleton: {
-          height: "6.125rem",
-          borderRadius: vars.shape.border.radius[3],
-        },
-        neutral: {
-          borderColor: vars.colors.neutral.interactive,
-          icon: { background: vars.colors.neutral.surfaceHighlight },
-        },
-        primary: { icon: { background: vars.colors.primary.surfaceHighlight } },
-        success: { icon: { background: vars.colors.success.surfaceHighlight } },
-        warning: { icon: { background: vars.colors.warning.surfaceHighlight } },
-        danger: { icon: { background: vars.colors.danger.surfaceHighlight } },
+      },
+    };
+
+    it("THEN next-norteui uses the Norte UI Alert values and backgrounds", () => {
+      expect(alertOf(nextNorteui)).toEqual({
+        ...norteShape,
+        neutral: { background: vars.colors.neutral.surfaceHighlight },
+        primary: { background: vars.colors.primary.surfaceDisabled },
+        success: { background: vars.colors.success.surfaceDisabled },
+        warning: { background: vars.colors.warning.surfaceDisabled },
+        danger: { background: vars.colors.danger.surfaceDisabled },
+      });
+    });
+
+    it("THEN next-norteui-dark uses the Norte UI Alert values with the default backgrounds", () => {
+      expect(alertOf(nextNorteuiDark)).toEqual({
+        ...norteShape,
+        neutral: { background: vars.colors.neutral.surface },
+        primary: { background: vars.colors.primary.surface },
+        success: { background: vars.colors.success.surface },
+        warning: { background: vars.colors.warning.surface },
+        danger: { background: vars.colors.danger.surface },
       });
     });
   });
 });
 
 describe("GIVEN the Alert styles", () => {
-  describe("WHEN styling the icon of each appearance", () => {
-    it.each(tones)(
-      "THEN the %s icon box reads its padding, radius and background from the theme",
-      (tone) => {
-        const selector = `${styles.appearance[tone]} > ${styles.container} > :first-child`;
-        expect(captured.globalRules[selector]).toEqual({
-          padding: alertVars.icon.padding,
-          borderRadius: alertVars.icon.borderRadius,
-          backgroundColor: alertVars[tone].icon.background,
-        });
-      }
-    );
-  });
-
   describe("WHEN styling the title", () => {
-    it("THEN the h6 title reads its size, line height and weight from the theme", () => {
-      expect(captured.globalRules[`${styles.container__body} > h6`]).toEqual({
+    it("THEN the h6 title reads its size, line height and weight from the theme, in the body or in the title row", () => {
+      expect(
+        captured.globalRules[
+          `${styles.container__body} > h6, ${styles.container__title} > h6`
+        ]
+      ).toEqual({
         fontSize: alertVars.title.fontSize,
         lineHeight: alertVars.title.lineHeight,
         fontWeight: alertVars.title.fontWeight,
