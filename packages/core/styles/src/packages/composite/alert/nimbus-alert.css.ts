@@ -180,9 +180,10 @@ export const container__close_appearance = styleVariants({
   ],
 });
 
-// Alert renders its title as an h6 Title. The extra selector weight lets the
-// theme set its size, line height and weight over the Title defaults.
-globalStyle(`${container__body} > h6`, {
+// Alert renders its title as an h6 Title, directly in the body or inside the
+// title row. The extra selector weight lets the theme set its size, line
+// height and weight over the Title defaults.
+globalStyle(`${container__body} > h6, ${container__title} > h6`, {
   fontSize: alertVars.title.fontSize,
   lineHeight: alertVars.title.lineHeight,
   fontWeight: alertVars.title.fontWeight,
