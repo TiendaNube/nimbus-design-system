@@ -36,9 +36,9 @@ const container__footer = style({
  * Norte UI (next-norteui / next-norteui-dark)
  *
  * Card.Header always renders these classes, so its DOM is the same in every
- * theme, but their rules only match when the closest theme is Norte UI. In
- * base, dark, next and next-dark they declare nothing, so a consumer's own
- * header layout (display, gap, flex) keeps working there.
+ * theme, but their rules only match under a Norte UI theme. In base, dark,
+ * next and next-dark they declare nothing, so a consumer's own header layout
+ * (display, gap, flex) keeps working there (see inNorteUi for nested themes).
  * -----------------------------------------------------------------------------------------------*/
 
 /**
