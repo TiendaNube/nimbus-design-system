@@ -41,18 +41,32 @@ const container__footer = style({
  * (display, gap, flex) keeps working there (see inNorteUi for nested themes).
  * -----------------------------------------------------------------------------------------------*/
 
+const norteUiTheme = `:is(${nextNorteui}, ${nextNorteuiDark})`;
+const otherTheme = `:is(${dark}, ${next}, ${nextDark})`;
+
 /**
- * Scopes a selector to each Norte UI theme class. The :not() stops it at a
- * nested theme boundary: a dark, next or next-dark ThemeProvider inside a
- * Norte UI one keeps its own Card.Header. The base theme adds no class, so a
- * base provider nested in Norte UI cannot be told apart.
+ * Builds the selector list for a Norte UI rule: `target` (the class the rule
+ * styles, written last) only matches when the closest theme around it is Norte
+ * UI. Each entry walks a chain of nested themes that ends in Norte UI, and the
+ * :not() drops the element when a dark, next or next-dark theme sits after that
+ * chain. So Norte UI > next keeps the next header, and Norte UI > next >
+ * Norte UI gets the Norte UI header again. Chains cover up to three Norte UI
+ * levels. The base theme adds no class, so a base provider nested in Norte UI
+ * cannot be told apart.
+ *
+ * The :not() goes before `target` so every selector still ends in the class:
+ * cssHashRemoverPlugin only strips hashes from classes right before the
+ * declaration block when it writes the hash-free styles.css.
  */
-const inNorteUi = (selector: string) =>
-  [nextNorteui, nextNorteuiDark]
-    .map(
-      (themeClass) =>
-        `${themeClass} ${selector}:not(${themeClass} :is(${dark}, ${next}, ${nextDark}) *)`
-    )
+const inNorteUi = (target: string, combinator = " ") =>
+  [0, 1, 2]
+    .map((nested) => {
+      const chain = [
+        norteUiTheme,
+        ...Array<string>(nested).fill(`${otherTheme} ${norteUiTheme}`),
+      ].join(" ");
+      return `${chain}${combinator}:not(${chain} ${otherTheme} *)${target}`;
+    })
     .join(", ");
 
 // Applied when Card.Header has both a title and children: title on the left,
@@ -77,7 +91,7 @@ const container__header__withTitle = style({
 // appearance class. Long words break so they never overlap the children.
 const container__header__title = style({
   selectors: {
-    [inNorteUi("div > &")]: {
+    [inNorteUi("&", " div > ")]: {
       fontSize: varsThemeBase.fontSize.title.h5,
       lineHeight: varsThemeBase.lineWeight.title.h5,
       overflowWrap: "anywhere",
@@ -89,7 +103,7 @@ const container__header__title = style({
 // text before giving up its 10rem minimum. A header with only a title never
 // matches, so a consumer's column flex keeps the title's own height.
 globalStyle(
-  inNorteUi(`${container__header__withTitle} > ${container__header__title}`),
+  inNorteUi(container__header__title, ` ${container__header__withTitle} > `),
   {
     flex: "1 1 10rem",
     minWidth: 0,
