@@ -82,6 +82,14 @@ export const container__body = vanillaStyle({
   gap: alertVars.body.gap,
 });
 
+// Row with the icon next to the title. Alert only renders it in the Norte UI
+// themes, where the content sits below at the full width.
+export const container__title = vanillaStyle({
+  display: "flex",
+  alignItems: "center",
+  gap: varsThemeBase.spacing[2],
+});
+
 export const container__content = vanillaStyle({
   display: "flex",
   flexDirection: "column",
