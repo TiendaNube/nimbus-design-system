@@ -231,7 +231,17 @@ const nextNorteuiDarkTheme = {
       gap: vars.spacing["1-5"],
       paddingInlineEnd: vars.spacing[3],
     },
-    alert: alertNorteui,
+    // No Norte UI dark Alert colors yet: the Norte UI shape and text sizes
+    // with the default backgrounds, because in this theme every appearance
+    // shares one surfaceDisabled color.
+    alert: {
+      ...alertNorteui,
+      neutral: globalTheme.components.alert.neutral,
+      primary: globalTheme.components.alert.primary,
+      success: globalTheme.components.alert.success,
+      warning: globalTheme.components.alert.warning,
+      danger: globalTheme.components.alert.danger,
+    },
   },
   gradients: {
     aiGenerative: aiGenerativeGradients,
