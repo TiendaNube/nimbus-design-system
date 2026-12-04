@@ -77,7 +77,10 @@ describe("GIVEN the Alert theme values", () => {
           fontSize: vars.fontSize.body.base,
           lineHeight: vars.lineWeight.body.base,
         },
-        close: { padding: vars.spacing[4] },
+        close: {
+          padding: vars.spacing[4],
+          neutral: { hoverBackground: vars.colors.neutral.surfaceHighlight },
+        },
         skeleton: { height: "4.875rem", borderRadius: "0.5rem" },
         neutral: { background: vars.colors.neutral.surface },
         primary: { background: vars.colors.primary.surface },
@@ -97,6 +100,7 @@ describe("GIVEN the Alert theme values", () => {
   });
 
   describe("WHEN the theme is next-norteui or next-norteui-dark", () => {
+    const closePadding = `calc(${vars.spacing[3]} - ${vars.shape.border.width[1]})`;
     const norteShape = {
       padding: vars.spacing[3],
       gap: vars.spacing[3],
@@ -113,9 +117,6 @@ describe("GIVEN the Alert theme values", () => {
         fontSize: vars.fontSize.body.caption,
         lineHeight: vars.lineWeight.body.caption,
       },
-      close: {
-        padding: `calc(${vars.spacing[3]} - ${vars.shape.border.width[1]})`,
-      },
       skeleton: {
         height: "6rem",
         borderRadius: vars.shape.border.radius[3],
@@ -125,6 +126,10 @@ describe("GIVEN the Alert theme values", () => {
     it("THEN next-norteui uses the Norte UI Alert values and backgrounds", () => {
       expect(alertOf(nextNorteui)).toEqual({
         ...norteShape,
+        close: {
+          padding: closePadding,
+          neutral: { hoverBackground: vars.colors.neutral.interactive },
+        },
         neutral: { background: vars.colors.neutral.surfaceHighlight },
         primary: { background: vars.colors.primary.surfaceDisabled },
         success: { background: vars.colors.success.surfaceDisabled },
@@ -136,6 +141,10 @@ describe("GIVEN the Alert theme values", () => {
     it("THEN next-norteui-dark uses the Norte UI Alert values with the default backgrounds", () => {
       expect(alertOf(nextNorteuiDark)).toEqual({
         ...norteShape,
+        close: {
+          padding: closePadding,
+          neutral: { hoverBackground: vars.colors.neutral.surfaceHighlight },
+        },
         neutral: { background: vars.colors.neutral.surface },
         primary: { background: vars.colors.primary.surface },
         success: { background: vars.colors.success.surface },
