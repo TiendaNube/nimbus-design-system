@@ -82,6 +82,14 @@ export const container__body = vanillaStyle({
   gap: alertVars.body.gap,
 });
 
+// Row with the icon next to the title. Alert only renders it in the Norte UI
+// themes, where the content sits below at the full width.
+export const container__title = vanillaStyle({
+  display: "flex",
+  alignItems: "center",
+  gap: varsThemeBase.spacing[2],
+});
+
 export const container__content = vanillaStyle({
   display: "flex",
   flexDirection: "column",
@@ -172,10 +180,10 @@ export const container__close_appearance = styleVariants({
   ],
 });
 
-// Alert renders its title as an h6 Title directly in the body. The extra
-// selector weight lets the theme set its size, line height and weight over
-// the Title defaults.
-globalStyle(`${container__body} > h6`, {
+// Alert renders its title as an h6 Title, directly in the body or inside the
+// title row. The extra selector weight lets the theme set its size, line
+// height and weight over the Title defaults.
+globalStyle(`${container__body} > h6, ${container__title} > h6`, {
   fontSize: alertVars.title.fontSize,
   lineHeight: alertVars.title.lineHeight,
   fontWeight: alertVars.title.fontWeight,
