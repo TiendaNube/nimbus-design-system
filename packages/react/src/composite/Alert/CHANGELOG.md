@@ -2,6 +2,12 @@
 
 The Alert component allows us to communicate about changes or special conditions in pages or sections.
 
+## 2026-12-02 `2.6.0`
+
+#### 🎉 New features
+
+- `Alert.Skeleton` reads its height and border radius from the `components.alert.skeleton` theme values. In `base`, `dark`, `next` and `next-dark` it keeps `4.875rem` and `0.5rem`; in `next-norteui` and `next-norteui-dark` it is `96px` tall with the same `12px` radius as the Alert, as in the Norte UI Figma. The `width` and `height` props still win over the theme.
+
 ## 2026-02-12 `2.5.0`
 
 #### 🎉 New features
