@@ -314,6 +314,11 @@ export const vars = createGlobalThemeContract(
         disabled: { background: "", borderColor: "" },
         overlay: { borderWidth: "" },
       },
+      card: {
+        borderRadius: "",
+        boxShadow: "",
+        padding: { base: "" },
+      },
       input: {
         height: "",
         padding: "",

@@ -2984,6 +2984,7 @@ __metadata:
     "@nimbus-ds/text": "workspace:^"
     "@nimbus-ds/webpack": "workspace:^"
   peerDependencies:
+    "@nimbus-ds/styles": "workspace:^"
     "@nimbus-ds/title": "workspace:^"
     react: ^16.8 || ^17.0 || ^18.0 || ^19.0
     react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0
