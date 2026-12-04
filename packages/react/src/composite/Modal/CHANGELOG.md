@@ -2,12 +2,12 @@
 
 The Modal component allows us to call the user's attention to a floating box that can have text, actions or forms to perform tasks by changing the focus from the background. It is an intrusive component as it interrupts the user's operation to present a message or content.
 
-## 2026-12-02 `1.11.0`
+## 2026-12-04 `1.11.0`
 
 #### 🎉 New features
 
 - Reads its radius, shadow, overlay color, `Modal.Header` title size, close button position and size, and the divider above `Modal.Footer` from the `components.modal` theme values of `@nimbus-ds/styles`. In `next-norteui` and `next-norteui-dark` the radius is 16px, the title uses the h5 size (16px, weight 500) and keeps its `h4` tag, the close button is 28px and centered on the title line, and `Modal.Footer` has a `neutral.interactive` divider above it with 16px under it. The divider follows the edges of the Modal even when the footer is inside a wrapper, such as a positioned form. A heading passed in the `tag` slot keeps its own typography in every theme. The title size and the footer divider only apply under a Norte UI theme, so a custom `Modal.Footer` padding keeps working in the other themes. In `next-norteui` the shadow is the Figma level 6 (12px offset and 16px blur in `neutral.textLow`) and the overlay is `neutral.textHigh` at 60%; `next-norteui-dark` keeps the current shadow and overlay. The API, the padding props and the look in the other themes are unchanged. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
-- Declares `@nimbus-ds/styles` as a peer dependency, because Modal now needs the `components.modal` theme values added in `@nimbus-ds/styles` 9.76.0. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
+- Declares `@nimbus-ds/styles` as a peer dependency, because Modal now needs the `components.modal` theme values added in `@nimbus-ds/styles` 9.77.0. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 
