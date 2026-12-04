@@ -21,6 +21,7 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 #### 🎉 New features
 
 - Alert: Adds the `components.alert` theme values (padding, gap, border radius and width, the background of each appearance, title size, line height and weight, body gap, content gap, font size and line height, dismiss padding, the hover background of the neutral dismiss button, and the `Alert.Skeleton` height and radius). In `base`, `dark`, `next` and `next-dark` they reference the current Alert values, so the Alert looks exactly as before. `next-norteui` and `next-norteui-dark` use the Norte UI values and a `96px` tall skeleton with a `12px` radius, which `Alert.Skeleton` shows once it reads these values. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Alert: Adds the `container__title` class, a row for the icon next to the title that Alert renders in the Norte UI themes, and extends the title rule to the `h6` inside it. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 - Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `9.75.0`

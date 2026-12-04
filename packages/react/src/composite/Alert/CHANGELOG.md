@@ -2,6 +2,12 @@
 
 The Alert component allows us to communicate about changes or special conditions in pages or sections.
 
+## 2026-12-03 `2.6.0`
+
+#### 🛠 Breaking changes
+
+- Visual change for screens rendered with `next-norteui` or `next-norteui-dark`, to match the Norte UI Figma: the icon moves into a row with the title, so the content now starts at the left edge of the Alert instead of beside the icon. The markup changes only in those two themes; props and the markup in `base`, `dark`, `next` and `next-dark` are unchanged. Ships as `minor`: Norte UI themes are opt-in.
+
 ## 2026-02-12 `2.5.0`
 
 #### 🎉 New features

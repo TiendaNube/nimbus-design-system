@@ -157,8 +157,12 @@ describe("GIVEN the Alert theme values", () => {
 
 describe("GIVEN the Alert styles", () => {
   describe("WHEN styling the title", () => {
-    it("THEN the h6 title reads its size, line height and weight from the theme", () => {
-      expect(captured.globalRules[`${styles.container__body} > h6`]).toEqual({
+    it("THEN the h6 title reads its size, line height and weight from the theme, in the body or in the title row", () => {
+      expect(
+        captured.globalRules[
+          `${styles.container__body} > h6, ${styles.container__title} > h6`
+        ]
+      ).toEqual({
         fontSize: alertVars.title.fontSize,
         lineHeight: alertVars.title.lineHeight,
         fontWeight: alertVars.title.fontWeight,
