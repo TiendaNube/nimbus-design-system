@@ -476,7 +476,8 @@ export const globalTheme = {
       borderRadius: vars.shape.border.radius[2],
       boxShadow: "none",
       overlay: { backgroundColor: "rgba(0, 0, 0, 0.5)" },
-      // The Modal.Header title renders as an h4.
+      // The Modal.Header title renders as an h4. The Modal only reads these
+      // values under a Norte UI theme.
       title: {
         fontSize: vars.fontSize.title.h4,
         lineHeight: vars.lineWeight.title.h4,
@@ -487,7 +488,8 @@ export const globalTheme = {
         padding: vars.spacing[4],
         borderRadius: vars.shape.border.radius[2],
       },
-      // No divider above Modal.Footer: a zero width hides it.
+      // No divider above Modal.Footer. The Modal only reads these values
+      // under a Norte UI theme, so they are the fallback for the other themes.
       footer: {
         paddingTop: "0",
         dividerWidth: "0",
