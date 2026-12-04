@@ -464,7 +464,7 @@ export const vars = createGlobalThemeContract(
         title: { fontSize: "", lineHeight: "", fontWeight: "" },
         body: { gap: "" },
         content: { gap: "", fontSize: "", lineHeight: "" },
-        close: { padding: "" },
+        close: { padding: "", neutral: { hoverBackground: "" } },
         skeleton: { height: "", borderRadius: "" },
         neutral: { background: "" },
         primary: { background: "" },

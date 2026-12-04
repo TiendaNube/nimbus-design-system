@@ -820,7 +820,10 @@ export const globalTheme = {
         fontSize: vars.fontSize.body.base,
         lineHeight: vars.lineWeight.body.base,
       },
-      close: { padding: vars.spacing[4] },
+      close: {
+        padding: vars.spacing[4],
+        neutral: { hoverBackground: vars.colors.neutral.surfaceHighlight },
+      },
       skeleton: { height: "4.875rem", borderRadius: "0.5rem" },
       neutral: { background: vars.colors.neutral.surface },
       primary: { background: vars.colors.primary.surface },

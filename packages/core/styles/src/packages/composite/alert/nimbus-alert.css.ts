@@ -170,7 +170,7 @@ export const container__close_appearance = styleVariants({
     container__close,
     {
       ":hover": {
-        backgroundColor: varsThemeBase.colors.neutral.surfaceHighlight,
+        backgroundColor: alertVars.close.neutral.hoverBackground,
       },
 
       ":active": {
