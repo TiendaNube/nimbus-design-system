@@ -267,6 +267,8 @@ export const vars = createGlobalThemeContract(
           gap: "",
           iconOffset: "",
           firstBorderTopWidth: "",
+          textMinWidth: "",
+          titleOverflowWrap: "",
           active: { background: "" },
         },
         body: { background: "" },

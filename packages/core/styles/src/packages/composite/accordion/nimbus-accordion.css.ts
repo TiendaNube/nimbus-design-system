@@ -74,12 +74,15 @@ const header__description = style({
   display: "flex",
   alignItems: "flex-start",
   gap: accordionVars.header.gap,
+  minWidth: accordionVars.header.textMinWidth,
 });
 
 const header__title = style({
   display: "flex",
   flexDirection: "column",
   gap: varsThemeBase.spacing[1],
+  minWidth: accordionVars.header.textMinWidth,
+  overflowWrap: accordionVars.header.titleOverflowWrap,
 });
 
 const body = style({

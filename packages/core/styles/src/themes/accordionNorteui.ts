@@ -15,6 +15,10 @@ export const accordionNorteui = {
     gap: vars.spacing[2],
     iconOffset: vars.spacing["0-5"],
     firstBorderTopWidth: "0",
+    /** Lets the icon and title row shrink below its longest word in a narrow container. */
+    textMinWidth: "0",
+    /** Breaks a long word in the title so the chevron stays inside the header. */
+    titleOverflowWrap: "anywhere",
     active: { background: vars.colors.neutral.background },
   },
   body: { background: vars.colors.neutral.background },

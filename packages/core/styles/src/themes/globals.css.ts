@@ -429,6 +429,8 @@ export const globalTheme = {
         gap: vars.spacing["2-5"],
         iconOffset: "0",
         firstBorderTopWidth: "1px",
+        textMinWidth: "auto",
+        titleOverflowWrap: "normal",
         active: { background: vars.colors.neutral.surface },
       },
       body: { background: vars.colors.neutral.surface },

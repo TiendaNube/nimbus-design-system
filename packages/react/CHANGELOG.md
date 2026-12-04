@@ -7,7 +7,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 🎉 New features
 
-- Accordion: Follows the Norte UI design with a more compact header, no line above the first item, dividers in the Norte UI neutral color, and an open item that keeps the component background instead of turning gray. No change in other themes. `@nimbus-ds/accordion` now declares `@nimbus-ds/styles` as a peer dependency. ([#705](https://github.com/TiendaNube/nimbus-design-system/pull/705) by [@noecondoleo](https://github.com/noecondoleo))
+- Accordion: Follows the Norte UI design with a more compact header, no line above the first item, dividers in the Norte UI neutral color, and an open item that keeps the component background instead of turning gray; a long word in the title now breaks instead of pushing the chevron out of a narrow Accordion. No change in other themes. `@nimbus-ds/accordion` now declares `@nimbus-ds/styles` as a peer dependency. ([#705](https://github.com/TiendaNube/nimbus-design-system/pull/705) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-01 `5.70.0`
 
