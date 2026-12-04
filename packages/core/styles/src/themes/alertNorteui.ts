@@ -25,8 +25,11 @@ export const alertNorteui = {
   },
   // The close button keeps its 1px transparent border, so the padding gives it
   // back to leave the icon exactly at the Alert padding from the edge.
+  // The neutral background is surfaceHighlight, the default hover color of its
+  // close button, so the hover moves one step up to stay visible.
   close: {
     padding: `calc(${vars.spacing[3]} - ${vars.shape.border.width[1]})`,
+    neutral: { hoverBackground: vars.colors.neutral.interactive },
   },
   // 96px, the height of an Alert with title, description and a small button,
   // with the same radius as the Alert.
