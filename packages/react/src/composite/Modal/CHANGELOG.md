@@ -11,7 +11,7 @@ The Modal component allows us to call the user's attention to a floating box tha
 
 #### 🐛 Bug fixes
 
-- The close button now shows its focus ring only on keyboard focus (`:focus-visible`), so it no longer looks focused when the Modal is opened with the mouse. Focus still moves to the first focusable control of the Modal on open: the close button when nothing comes before it, or the first action when the content has one. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
+- The close button now shows its focus ring only on keyboard focus (`:focus-visible`), so it no longer looks focused when the Modal is opened with the mouse. Focus still moves to the first focusable control of the Modal on open: the first one in the content (a form field or an action), or the close button when the content has none. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-02-12 `1.9.0`
 

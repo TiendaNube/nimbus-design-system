@@ -12,7 +12,7 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 
 #### 🐛 Bug fixes
 
-- Modal: The close button now shows its focus ring only on keyboard focus (`:focus-visible`), so it no longer looks focused when the Modal is opened with the mouse. Focus still moves to the first focusable control of the Modal on open: the close button when nothing comes before it, or the first action when the content has one. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
+- Modal: The close button now shows its focus ring only on keyboard focus (`:focus-visible`), so it no longer looks focused when the Modal is opened with the mouse. Focus still moves to the first focusable control of the Modal on open: the first one in the content (a form field or an action), or the close button when the content has none. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `9.75.0`
 
