@@ -63,7 +63,7 @@ const inNorteUi = (target: string, combinator = " ") =>
     .map((nested) => {
       const chain = [
         norteUiTheme,
-        ...Array<string>(nested).fill(`${otherTheme} ${norteUiTheme}`),
+        ...new Array<string>(nested).fill(`${otherTheme} ${norteUiTheme}`),
       ].join(" ");
       return `${chain}${combinator}:not(${chain} ${otherTheme} *)${target}`;
     })
