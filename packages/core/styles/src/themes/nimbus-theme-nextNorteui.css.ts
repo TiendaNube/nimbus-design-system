@@ -2,6 +2,7 @@ import { createTheme } from "@vanilla-extract/css";
 import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 
 import { vars } from "./contract.css";
+import { alertNorteui } from "./alertNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { sliderNorteui } from "./sliderNorteui";
@@ -569,6 +570,7 @@ export const variables = createTheme(vars, {
       // Hover darkens toward textHigh so it no longer reads as disabled.
       neutral: { hoverColor: vars.colors.neutral.textHigh },
     },
+    alert: alertNorteui,
   },
   gradients: {
     aiGenerative: aiGenerativeGradients,

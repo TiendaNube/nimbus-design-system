@@ -1,6 +1,12 @@
-import { style as vanillaStyle, styleVariants } from "@vanilla-extract/css";
+import {
+  globalStyle,
+  style as vanillaStyle,
+  styleVariants,
+} from "@vanilla-extract/css";
 
 import { varsThemeBase } from "../../../themes";
+
+const alertVars = varsThemeBase.components.alert;
 
 const base = vanillaStyle({
   display: "flex",
@@ -9,15 +15,15 @@ const base = vanillaStyle({
   position: "relative",
   width: "100%",
   borderStyle: "solid",
-  borderWidth: varsThemeBase.shape.border.width[1],
-  borderRadius: varsThemeBase.shape.border.radius[2],
+  borderWidth: alertVars.borderWidth,
+  borderRadius: alertVars.borderRadius,
 });
 
 export const appearance = styleVariants({
   primary: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.primary.surface,
+      backgroundColor: alertVars.primary.background,
       borderColor: varsThemeBase.colors.primary.surfaceHighlight,
       color: varsThemeBase.colors.primary.textLow,
     },
@@ -25,7 +31,7 @@ export const appearance = styleVariants({
   success: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.success.surface,
+      backgroundColor: alertVars.success.background,
       borderColor: varsThemeBase.colors.success.surfaceHighlight,
       color: varsThemeBase.colors.success.textLow,
     },
@@ -33,7 +39,7 @@ export const appearance = styleVariants({
   warning: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.warning.surface,
+      backgroundColor: alertVars.warning.background,
       borderColor: varsThemeBase.colors.warning.surfaceHighlight,
       color: varsThemeBase.colors.warning.textLow,
     },
@@ -41,7 +47,7 @@ export const appearance = styleVariants({
   danger: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.danger.surface,
+      backgroundColor: alertVars.danger.background,
       borderColor: varsThemeBase.colors.danger.surfaceHighlight,
       color: varsThemeBase.colors.danger.textLow,
     },
@@ -49,7 +55,7 @@ export const appearance = styleVariants({
   neutral: [
     base,
     {
-      backgroundColor: varsThemeBase.colors.neutral.surface,
+      backgroundColor: alertVars.neutral.background,
       borderColor: varsThemeBase.colors.neutral.surfaceHighlight,
       color: varsThemeBase.colors.neutral.textLow,
     },
@@ -60,28 +66,28 @@ export const container = vanillaStyle({
   display: "flex",
   alignItems: "flex-start",
   justifyContent: "flex-start",
-  paddingTop: varsThemeBase.spacing[4],
-  paddingBottom: varsThemeBase.spacing[4],
-  paddingLeft: varsThemeBase.spacing[4],
-  paddingRight: varsThemeBase.spacing[4],
+  paddingTop: alertVars.padding,
+  paddingBottom: alertVars.padding,
+  paddingLeft: alertVars.padding,
+  paddingRight: alertVars.padding,
   boxSizing: "border-box",
   flex: 1,
-  gap: varsThemeBase.spacing[4],
+  gap: alertVars.gap,
 });
 
 export const container__body = vanillaStyle({
   display: "flex",
   flexDirection: "column",
   flex: 1,
-  gap: varsThemeBase.spacing[2],
+  gap: alertVars.body.gap,
 });
 
 export const container__content = vanillaStyle({
   display: "flex",
   flexDirection: "column",
-  gap: varsThemeBase.spacing[4],
-  lineHeight: varsThemeBase.lineWeight.body.base,
-  fontSize: varsThemeBase.fontSize.body.base,
+  gap: alertVars.content.gap,
+  lineHeight: alertVars.content.lineHeight,
+  fontSize: alertVars.content.fontSize,
   fontFamily: varsThemeBase.fontFamily.sans,
 });
 
@@ -92,7 +98,7 @@ const container__close = vanillaStyle({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: varsThemeBase.spacing[4],
+  padding: alertVars.close.padding,
   borderStyle: "solid",
   borderColor: "transparent",
   borderWidth: varsThemeBase.shape.border.width[1],
@@ -156,7 +162,7 @@ export const container__close_appearance = styleVariants({
     container__close,
     {
       ":hover": {
-        backgroundColor: varsThemeBase.colors.neutral.surfaceHighlight,
+        backgroundColor: alertVars.close.neutral.hoverBackground,
       },
 
       ":active": {
@@ -164,4 +170,13 @@ export const container__close_appearance = styleVariants({
       },
     },
   ],
+});
+
+// Alert renders its title as an h6 Title directly in the body. The extra
+// selector weight lets the theme set its size, line height and weight over
+// the Title defaults.
+globalStyle(`${container__body} > h6`, {
+  fontSize: alertVars.title.fontSize,
+  lineHeight: alertVars.title.lineHeight,
+  fontWeight: alertVars.title.fontWeight,
 });

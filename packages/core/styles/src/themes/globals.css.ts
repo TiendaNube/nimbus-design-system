@@ -810,6 +810,35 @@ export const globalTheme = {
       // next-dark keep the exact neutral Link hover they had. Norte UI overrides it.
       neutral: { hoverColor: vars.colors.neutral.textDisabled },
     },
+    alert: {
+      // Keeps the exact Alert shape, border, spacing, text sizes and
+      // backgrounds base, dark, next and next-dark had. Norte UI overrides them.
+      padding: vars.spacing[4],
+      gap: vars.spacing[4],
+      borderRadius: vars.shape.border.radius[2],
+      borderWidth: vars.shape.border.width[1],
+      title: {
+        fontSize: vars.fontSize.title.h6,
+        lineHeight: vars.spacing[4],
+        fontWeight: vars.fontWeight.title,
+      },
+      body: { gap: vars.spacing[2] },
+      content: {
+        gap: vars.spacing[4],
+        fontSize: vars.fontSize.body.base,
+        lineHeight: vars.lineWeight.body.base,
+      },
+      close: {
+        padding: vars.spacing[4],
+        neutral: { hoverBackground: vars.colors.neutral.surfaceHighlight },
+      },
+      skeleton: { height: "4.875rem", borderRadius: "0.5rem" },
+      neutral: { background: vars.colors.neutral.surface },
+      primary: { background: vars.colors.primary.surface },
+      success: { background: vars.colors.success.surface },
+      warning: { background: vars.colors.warning.surface },
+      danger: { background: vars.colors.danger.surface },
+    },
   },
   gradients: {
     aiGenerative: aiGenerativeGradientsBase,
