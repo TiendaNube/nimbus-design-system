@@ -260,6 +260,18 @@ export const vars = createGlobalThemeContract(
           focus: { borderColor: "", boxShadow: "" },
         },
       },
+      accordion: {
+        header: {
+          paddingY: "",
+          paddingX: "",
+          gap: "",
+          iconOffset: "",
+          firstBorderTopWidth: "",
+          active: { background: "" },
+        },
+        body: { background: "" },
+        dividerColor: "",
+      },
       progressBar: {
         background: "",
       },

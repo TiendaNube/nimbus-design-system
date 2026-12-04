@@ -3,6 +3,12 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-12-04 `5.71.0`
+
+#### 🎉 New features
+
+- Accordion: Follows the Norte UI design with a more compact header, no line above the first item, dividers in the Norte UI neutral color, and an open item that keeps the component background instead of turning gray. No change in other themes. `@nimbus-ds/accordion` now declares `@nimbus-ds/styles` as a peer dependency. ([#PRNUM](https://github.com/TiendaNube/nimbus-design-system/pull/PRNUM) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-01 `5.70.0`
 
 #### 🎉 New features

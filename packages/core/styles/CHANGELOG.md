@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-04 `9.77.0`
+
+#### 🎉 New features
+
+- Accordion: Adds the `components.accordion` theme values (header padding, icon gap and offset, the top border of the first header, the open header and body background, and the divider color). In `base`, `dark`, `next` and `next-dark` they reference the current Accordion values, so the Accordion looks exactly as before. In `next-norteui` and `next-norteui-dark` the header padding is 8px by 12px with an 8px gap to the icon, the icon moves 2px down to line up with the title, the first header has no top border, the open header and body keep `neutral.background`, and dividers use `neutral.interactive`. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Accordion (verified by `yarn check:base-invariance`). ([#PRNUM](https://github.com/TiendaNube/nimbus-design-system/pull/PRNUM) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-01 `9.76.0`
 
 #### 🎉 New features
