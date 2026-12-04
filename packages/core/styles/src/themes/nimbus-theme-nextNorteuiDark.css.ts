@@ -4,6 +4,7 @@ import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 import { vars } from "./contract.css";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
+import { modalNorteui } from "./modalNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -108,6 +109,12 @@ const nextNorteuiDarkTheme = {
       // No Norte UI dark shadow design yet: keep the default Popover shadow.
       filter: globalTheme.components.popover.filter,
       padding: { base: vars.spacing[3] },
+    },
+    modal: {
+      ...modalNorteui,
+      // No Norte UI dark shadow or backdrop design yet: keep the defaults.
+      boxShadow: globalTheme.components.modal.boxShadow,
+      overlay: globalTheme.components.modal.overlay,
     },
     // No Norte UI dark FileUploader design yet: the Norte UI color roles on
     // the dark palette. Input keeps its default dark colors here, so the

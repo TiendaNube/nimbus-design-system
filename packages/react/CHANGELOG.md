@@ -3,12 +3,22 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-12-04 `5.71.0`
+
+#### 🎉 New features
+
+- Card: Follows the Norte UI design with a 12px radius and a smaller `Card.Header` title that sits in one row with the header children, wrapping to a second line when they do not fit; `next-norteui` also gets a lighter shadow, while `next-norteui-dark` keeps the current one. No change in other themes, where a custom `Card.Header` layout keeps working. `@nimbus-ds/card` now declares `@nimbus-ds/styles` as a peer dependency. ([#691](https://github.com/TiendaNube/nimbus-design-system/pull/691) by [@noecondoleo](https://github.com/noecondoleo))
+- Modal: In `next-norteui` and `next-norteui-dark` follows the Norte UI design with a 16px radius, a smaller `Modal.Header` title, a 28px close button aligned with the title and a divider above `Modal.Footer`. `next-norteui` also gets a `neutral.textLow` shadow and a softer overlay, while `next-norteui-dark` keeps the current shadow and overlay. The look in `base`, `dark`, `next` and `next-dark` does not change, and in those themes a custom `Modal.Footer` padding keeps working. A heading in the `tag` slot keeps its own typography in every theme. `@nimbus-ds/modal` now declares `@nimbus-ds/styles` as a peer dependency. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Modal: The close button now shows its focus ring with `:focus-visible`, which browsers typically match on keyboard focus, so it usually no longer looks focused when the Modal is opened with the mouse. Focus still moves to the first tabbable control of the Modal on open: the first one in the content (a form field or an action that can be reached with Tab), or the close button when the content has none and the button is rendered (`onDismiss` is set and `renderDismissButton` is not `false`). ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-01 `5.70.0`
 
 #### 🎉 New features
 
 - Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
-- Card: Follows the Norte UI design with a 12px radius and a smaller `Card.Header` title that sits in one row with the header children, wrapping to a second line when they do not fit; `next-norteui` also gets a lighter shadow, while `next-norteui-dark` keeps the current one. No change in other themes, where a custom `Card.Header` layout keeps working. `@nimbus-ds/card` now declares `@nimbus-ds/styles` as a peer dependency. ([#691](https://github.com/TiendaNube/nimbus-design-system/pull/691) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `5.69.0`
 
