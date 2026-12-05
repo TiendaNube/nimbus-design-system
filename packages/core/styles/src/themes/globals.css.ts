@@ -420,6 +420,22 @@ export const globalTheme = {
         },
       },
     },
+    accordion: {
+      // Same values the Accordion had before they were theme-driven, so base,
+      // dark, next and next-dark keep their look. Norte UI overrides them.
+      header: {
+        paddingY: vars.spacing[4],
+        paddingX: vars.spacing[4],
+        gap: vars.spacing["2-5"],
+        iconOffset: "0",
+        firstBorderTopWidth: "1px",
+        textMinWidth: "auto",
+        titleOverflowWrap: "normal",
+        active: { background: vars.colors.neutral.surface },
+      },
+      body: { background: vars.colors.neutral.surface },
+      dividerColor: vars.colors.neutral.surfaceHighlight,
+    },
     progressBar: {
       // Default track (backgroundColor="neutral-surfaceDisabled"). Same color
       // as before it was theme-driven, so base, dark, next and next-dark keep

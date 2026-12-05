@@ -2,6 +2,16 @@
 
 The Accordion component allows us to compress content into containers that can be opened or closed.
 
+## 2026-12-04 `1.9.0`
+
+#### 🎉 New features
+
+- Reads its header padding, icon spacing, first-header border, open background and divider color from the `components.accordion` theme values of `@nimbus-ds/styles`. In `next-norteui` and `next-norteui-dark` the header padding is 8px by 12px with an 8px gap between icon and title, the icon lines up with the first line of the title, the first item has no top border, the open header and body keep the component background, dividers use `neutral.interactive`, and a long word in the title breaks so the chevron stays inside a narrow header. The API and the look in the other themes are unchanged. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Accordion (verified by `yarn check:base-invariance`). ([#705](https://github.com/TiendaNube/nimbus-design-system/pull/705) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 💡 Others
+
+- Declares `@nimbus-ds/styles` as a peer dependency, because Accordion now needs the `components.accordion` theme values added in `@nimbus-ds/styles` 9.77.0. ([#705](https://github.com/TiendaNube/nimbus-design-system/pull/705) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-11-04 `1.8.3`
 
 #### 💡 Others
