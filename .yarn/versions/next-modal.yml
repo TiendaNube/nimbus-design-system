@@ -1,5 +1,6 @@
 releases:
   "@nimbus-ds/styles": minor
+  "@nimbus-ds/modal": minor
   "@nimbus-ds/accordion": minor
   "@nimbus-ds/components": minor
 

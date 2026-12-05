@@ -5,11 +5,7 @@ import {
   paddingProperties,
 } from "../../../properties";
 import { varsThemeBase } from "../../../themes";
-import { variables as dark } from "../../../themes/nimbus-theme-dark.css";
-import { variables as next } from "../../../themes/nimbus-theme-next.css";
-import { variables as nextDark } from "../../../themes/nimbus-theme-nextDark.css";
-import { variables as nextNorteui } from "../../../themes/nimbus-theme-nextNorteui.css";
-import { variables as nextNorteuiDark } from "../../../themes/nimbus-theme-nextNorteuiDark.css";
+import { inNorteUi } from "../../../themes/inNorteUi";
 
 /* -------------------------------------------------------------------------------------------------
  * Style
@@ -40,34 +36,6 @@ const container__footer = style({
  * next and next-dark they declare nothing, so a consumer's own header layout
  * (display, gap, flex) keeps working there (see inNorteUi for nested themes).
  * -----------------------------------------------------------------------------------------------*/
-
-const norteUiTheme = `:is(${nextNorteui}, ${nextNorteuiDark})`;
-const otherTheme = `:is(${dark}, ${next}, ${nextDark})`;
-
-/**
- * Builds the selector list for a Norte UI rule: `target` (the class the rule
- * styles, written last) only matches when the closest theme around it is Norte
- * UI. Each entry walks a chain of nested themes that ends in Norte UI, and the
- * :not() drops the element when a dark, next or next-dark theme sits after that
- * chain. So Norte UI > next keeps the next header, and Norte UI > next >
- * Norte UI gets the Norte UI header again. Chains cover up to three Norte UI
- * levels. The base theme adds no class, so a base provider nested in Norte UI
- * cannot be told apart.
- *
- * The :not() goes before `target` so every selector still ends in the class:
- * cssHashRemoverPlugin only strips hashes from classes right before the
- * declaration block when it writes the hash-free styles.css.
- */
-const inNorteUi = (target: string, combinator = " ") =>
-  [0, 1, 2]
-    .map((nested) => {
-      const chain = [
-        norteUiTheme,
-        ...new Array<string>(nested).fill(`${otherTheme} ${norteUiTheme}`),
-      ].join(" ");
-      return `${chain}${combinator}:not(${chain} ${otherTheme} *)${target}`;
-    })
-    .join(", ");
 
 // Applied when Card.Header has both a title and children: title on the left,
 // children on the right, 16px apart. flexWrap is the fallback for narrow

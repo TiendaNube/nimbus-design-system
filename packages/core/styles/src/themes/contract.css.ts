@@ -310,6 +310,14 @@ export const vars = createGlobalThemeContract(
         filter: "",
         padding: { base: "" },
       },
+      modal: {
+        borderRadius: "",
+        boxShadow: "",
+        overlay: { backgroundColor: "" },
+        title: { fontSize: "", lineHeight: "" },
+        close: { top: "", right: "", padding: "", borderRadius: "" },
+        footer: { paddingTop: "", dividerWidth: "", dividerColor: "" },
+      },
       fileUploader: {
         borderWidth: "",
         padding: "",
