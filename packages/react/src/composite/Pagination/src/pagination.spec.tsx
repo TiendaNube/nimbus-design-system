@@ -733,4 +733,60 @@ describe("GIVEN <Pagination /> with the go to page input", () => {
       expect(compactAnnouncement()).toHaveTextContent("Page 4 of 20");
     });
   });
+  describe("WHEN reading the Norte UI classes", () => {
+    it("THEN marks the current page and the pages that are not", () => {
+      makeSut({ activePage: 2, pageCount: 3 });
+      const { classnames } = pagination;
+      expect(screen.getByTestId("button-pagination-page-2")).toHaveClass(
+        classnames.button,
+        classnames.button__current
+      );
+      expect(screen.getByTestId("button-pagination-page-2")).not.toHaveClass(
+        classnames.button__page
+      );
+      expect(screen.getByTestId("button-pagination-page-3")).toHaveClass(
+        classnames.button,
+        classnames.button__page
+      );
+    });
+
+    it("AND marks the dots and the arrows", () => {
+      makeSut({ activePage: 1, pageCount: 20 });
+      const { classnames } = pagination;
+      expect(screen.getByTestId("button-pagination-page-dots")).toHaveClass(
+        classnames.button,
+        classnames.button__dots
+      );
+      expect(screen.getByTestId("button-pagination-prev")).toHaveClass(classnames.button);
+      expect(screen.getByTestId("button-pagination-next")).toHaveClass(classnames.button);
+    });
+
+    it("AND removes the gap only when there are just the two arrows", () => {
+      const { classnames } = pagination;
+      const { unmount } = render(
+        <Pagination
+          activePage={1}
+          pageCount={3}
+          showNumbers={false}
+          onPageChange={mockedOnPageChange}
+          data-testid="alert-element"
+        />
+      );
+      expect(screen.getByTestId("alert-element")).toHaveClass(
+        classnames.container__arrowsOnly
+      );
+      unmount();
+      makeSut({ activePage: 1, pageCount: 3 });
+      expect(screen.getByTestId("alert-element")).not.toHaveClass(
+        classnames.container__arrowsOnly
+      );
+    });
+
+    it("AND keeps the compact layout gap when there are 6 pages or more", () => {
+      makeSut({ activePage: 1, pageCount: 20, showNumbers: false });
+      expect(screen.getByTestId("alert-element")).not.toHaveClass(
+        pagination.classnames.container__arrowsOnly
+      );
+    });
+  });
 });

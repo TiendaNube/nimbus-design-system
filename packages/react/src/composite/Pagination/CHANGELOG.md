@@ -2,6 +2,13 @@
 
 The Pagination component allows us to navigate between a very large list of entries.
 
+## 2026-12-09 `2.7.0`
+
+#### 🎉 New features
+
+- Follows the Norte UI design in `next-norteui` and `next-norteui-dark`: the arrows, page numbers and dots are sized as in Figma, the pages that are not the current one fill with `primary.interactivePressed` on hover (the current page keeps its color), the "go to page" row has 8px before the text and 12px between the text and the input, and a list with only the two arrows has no gap between them. Every default button now has a class from `@nimbus-ds/styles` whose rules only match under those themes, so the other themes look exactly as before and the DOM only gains class names. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@noecondoleo](https://github.com/noecondoleo))
+- Declares `@nimbus-ds/styles` as a peer dependency, because `Pagination` now needs the `pagination` classes added in `@nimbus-ds/styles` 9.78.0. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-10-05 `2.6.0`
 
 #### 🎉 New features

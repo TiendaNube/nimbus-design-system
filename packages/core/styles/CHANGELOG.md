@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-09 `9.78.0`
+
+#### 🎉 New features
+
+- Pagination: Adds the Norte UI rules for `Pagination`, which only match under `next-norteui` and `next-norteui-dark` and follow the closest theme, as in Card and Modal. Every button is sized as in the Norte UI Figma (at least 32px wide, with the Button border taken out of the horizontal padding, so the arrows are 40px wide), the current page and the dots use the narrower `spacing-2` padding, the pages that are not the current one fill with `primary.interactivePressed` and a `neutral.background` label on hover, and the current page keeps `primary.interactive` on hover. The `showInput` row has 8px between the arrows and the text and 12px between the text and the input, and a list with only the two arrows (no numbers and fewer than 6 pages) has no gap between them. The new classes are `button`, `button__current`, `button__page`, `button__dots` and `container__arrowsOnly`; in `base`, `dark`, `next` and `next-dark` they declare nothing, so `Pagination` looks exactly as before. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-04 `9.77.0`
 
 #### 🎉 New features
