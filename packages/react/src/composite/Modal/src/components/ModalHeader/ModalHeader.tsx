@@ -22,7 +22,11 @@ const ModalHeader: React.FC<ModalHeaderProps> = ({
     {(title || tag) && (
       <div className={modal.subComponents.header.content}>
         {title && (
-          <Title data-testid="header-title" as="h4">
+          <Title
+            data-testid="header-title"
+            as="h4"
+            className={modal.subComponents.header.title}
+          >
             {title}
           </Title>
         )}

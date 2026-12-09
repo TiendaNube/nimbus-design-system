@@ -5,6 +5,7 @@ import {
 } from "@vanilla-extract/css";
 
 import { varsThemeBase } from "../../../themes";
+import { inNorteUi } from "../../../themes/inNorteUi";
 
 const alertVars = varsThemeBase.components.alert;
 
@@ -172,10 +173,12 @@ export const container__close_appearance = styleVariants({
   ],
 });
 
-// Alert renders its title as an h6 Title directly in the body. The extra
-// selector weight lets the theme set its size, line height and weight over
-// the Title defaults.
-globalStyle(`${container__body} > h6`, {
+// Alert renders its title as an h6 Title directly in the body. This rule only
+// matches under a Norte UI theme (see inNorteUi for nested themes), where its
+// selector weight lets the theme set the size, line height and weight over
+// the Title defaults. In base, dark, next and next-dark it declares nothing,
+// so the title keeps the Title styles it had.
+globalStyle(inNorteUi(`${container__body} > h6`), {
   fontSize: alertVars.title.fontSize,
   lineHeight: alertVars.title.lineHeight,
   fontWeight: alertVars.title.fontWeight,

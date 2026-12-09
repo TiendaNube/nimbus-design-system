@@ -16,6 +16,7 @@ export const alertNorteui = {
     fontSize: vars.fontSize.body.base,
     lineHeight: vars.lineWeight.body.base,
     fontWeight: vars.fontWeight.medium,
+    gap: vars.spacing[2],
   },
   body: { gap: vars.spacing[1] },
   content: {

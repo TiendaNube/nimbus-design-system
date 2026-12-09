@@ -5,6 +5,7 @@ import { vars } from "./contract.css";
 import { alertNorteui } from "./alertNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
+import { modalNorteui } from "./modalNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -135,6 +136,14 @@ export const variables = createTheme(vars, {
       filter: `drop-shadow(0px 0px 2px ${vars.colors.neutral.interactiveHover})`,
       padding: { base: vars.spacing[3] },
     },
+    modal: {
+      ...modalNorteui,
+      // Figma shadow-light/level-6: the level 4 offset and blur in
+      // neutral.textLow, so it reads as a shadow over the dark overlay.
+      boxShadow: `0px 12px 16px 0px ${vars.colors.neutral.textLow}`,
+      // Figma overlay/backdrop: neutral.textHigh at 60%.
+      overlay: { backgroundColor: fade(neutralTextHigh, "60%") },
+    },
     fileUploader: {
       borderWidth: vars.shape.border.width[1],
       padding: vars.spacing[2],
@@ -155,6 +164,15 @@ export const variables = createTheme(vars, {
         borderColor: vars.components.input.disabled.borderColor,
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
+    },
+    card: {
+      borderRadius: vars.shape.border.radius[3],
+      // Shadow level 2 with the Norte UI interactiveHover, as in the Popover.
+      boxShadow: `0px 0px 2px 0px ${vars.colors.neutral.interactiveHover}`,
+      // Figma uses 12px, but Norte UI keeps 16px: it matches the 16px gap
+      // between header, body and footer, and Admin content (dividers, inputs)
+      // that bleeds to the card edge relies on it.
+      padding: { base: vars.spacing[4] },
     },
     thumbnail: {
       background: vars.colors.neutral.surfaceHighlight,
