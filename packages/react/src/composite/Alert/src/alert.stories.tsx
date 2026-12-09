@@ -113,11 +113,14 @@ export const withActions: Story = {
         >
           Alert content
           <Box display="flex" alignItems="center" gap="2" flexWrap="wrap">
-            <Button appearance={button} size="small">
+            {/* type="button" on both: inside a form, a button without a
+                type submits it. */}
+            <Button type="button" appearance={button} size="small">
               Button
             </Button>
             <LinkComponent
               as="button"
+              type="button"
               appearance="neutral"
               fontSize="caption"
               lineHeight="caption"
