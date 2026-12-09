@@ -3,6 +3,12 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-12-09 `5.72.0`
+
+#### 🎉 New features
+
+- SegmentedControl: In `next-norteui` and `next-norteui-dark` follows the Norte UI design: a 28px control (32px when full width) with a bordered `neutral.surfaceDisabled` container, 20px segments with caption text, a `neutral.background` selected segment (with a soft shadow in `next-norteui`), background changes on hover and pressed, and a 2px `neutral.interactive` focus ring. `SegmentedControl.ButtonSkeleton` follows the segment height and radius. The API and the look in `base`, `dark`, `next` and `next-dark` do not change. ([#PR](https://github.com/TiendaNube/nimbus-design-system/pull/PR) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-04 `5.71.0`
 
 #### 🎉 New features

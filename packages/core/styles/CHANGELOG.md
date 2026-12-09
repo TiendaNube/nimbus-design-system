@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-09 `9.78.0`
+
+#### 🎉 New features
+
+- SegmentedControl: Adds the `components.segmentedControl` theme values (segment height, padding, radius, border width, typography, focus ring, full-width size, the background of each state, the selected shadow and text, and the skeleton size) and a container class whose rule only matches under a Norte UI theme and follows the closest theme, as in Card and Modal. In `base`, `dark`, `next` and `next-dark` the values reference the current SegmentedControl ones and the container class declares nothing, so it looks exactly as before. In `next-norteui` and `next-norteui-dark` the container has a `neutral.surfaceDisabled` background, a 1px `neutral.surfaceHighlight` border and 4px around the segments; segments are 20px tall (24px when full width) with a 4px radius, caption text and no border; the selected segment is a `neutral.background` pill with `primary.interactive` text; hover and pressed change the background instead of the border; and the focus ring is 2px `neutral.interactive`. In `next-norteui` the selected segment also has the level 2 shadow in `neutral.interactiveHover`; `next-norteui-dark` has no shadow. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous SegmentedControl. ([#PR](https://github.com/TiendaNube/nimbus-design-system/pull/PR) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-04 `9.77.0`
 
 #### 🎉 New features

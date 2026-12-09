@@ -518,6 +518,47 @@ export const globalTheme = {
       },
       overlay: { borderWidth: vars.shape.border.width[2] },
     },
+    segmentedControl: {
+      // Same values the SegmentedControl had before they were theme-driven, so
+      // base, dark, next and next-dark keep their look. Norte UI overrides
+      // them. Hover only changes the border here, so its background repeats
+      // the rest one.
+      button: {
+        height: "2rem",
+        padding: `${vars.spacing[2]} ${vars.spacing[2]}`,
+        borderRadius: vars.shape.border.radius[2],
+        borderWidth: vars.shape.border.width[1],
+        fontSize: vars.fontSize.body.base,
+        lineHeight: vars.lineWeight.body.base,
+        fontWeight: vars.fontWeight.medium,
+        focus: { boxShadow: vars.utils.focus },
+        // A full-width segment has the same height and padding.
+        fullWidth: {
+          height: "2rem",
+          padding: `${vars.spacing[2]} ${vars.spacing[2]}`,
+        },
+        default: {
+          background: vars.colors.neutral.surface,
+          hover: { background: vars.colors.neutral.surface },
+          pressed: { background: vars.colors.neutral.surfaceHighlight },
+          disabled: { background: vars.colors.neutral.surface },
+        },
+        selected: {
+          background: vars.colors.primary.surface,
+          boxShadow: "none",
+          hover: {
+            background: vars.colors.primary.surface,
+            color: vars.colors.primary.interactiveHover,
+          },
+          pressed: {
+            background: vars.colors.primary.surfaceHighlight,
+            color: vars.colors.primary.interactivePressed,
+          },
+          disabled: { background: vars.colors.neutral.surface },
+        },
+      },
+      skeleton: { height: "2rem", borderRadius: "0.5rem" },
+    },
     card: {
       // Same radius, shadow and base padding the Card had before they were
       // theme-driven, so base, dark, next and next-dark keep their look.

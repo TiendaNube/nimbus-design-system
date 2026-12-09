@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useMemo, useRef } from "react";
 
 import { Box, type BoxProps } from "@nimbus-ds/box";
+import { segmentedControl } from "@nimbus-ds/styles";
 
 import {
   type SegmentedControlProps,
@@ -14,6 +15,12 @@ import {
   SegmentedControlContext,
   type SegmentedControlContextValue,
 } from "./contexts/SegmentedControlContext";
+
+// The optional access keeps the container without the class if an older
+// @nimbus-ds/styles without `segmentedControl.classnames` is installed.
+const containerClassName = (
+  segmentedControl as { classnames?: { container?: string } }
+).classnames?.container;
 
 /**
  * SegmentedControl component for grouped selection controls
@@ -101,6 +108,7 @@ const SegmentedControl: React.FC<SegmentedControlProps> &
   const {
     onSegmentsSelect,
     selectedSegments: _,
+    className,
     ...boxProps
   } = rest as BoxProps & Partial<ControlledSegmentedControlProperties>;
 
@@ -115,6 +123,7 @@ const SegmentedControl: React.FC<SegmentedControlProps> &
         justifyContent="center"
         flexWrap="nowrap"
         {...boxProps}
+        className={[className, containerClassName].filter(Boolean).join(" ")}
         // Properties that can't be changed by the consumer
         display="flex"
         gap="1"

@@ -5,6 +5,7 @@ import { vars } from "./contract.css";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
+import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -138,6 +139,9 @@ const nextNorteuiDarkTheme = {
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
     },
+    // No Norte UI dark SegmentedControl design yet: the Norte UI color roles
+    // on the dark palette, without the selected shadow.
+    segmentedControl: segmentedControlNorteui,
     card: {
       borderRadius: vars.shape.border.radius[3],
       // No Norte UI dark shadow design yet: keep the default Card shadow.
