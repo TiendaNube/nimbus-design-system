@@ -43,7 +43,7 @@ export const button__current = vanillaStyle({
     },
     // The current page keeps its fill on hover: the Button primary hover
     // would darken it, but it is already the selected page.
-    [inNorteUi("&:hover:not(:disabled)")]: {
+    [inNorteUi("&:hover")]: {
       background: varsThemeBase.colors.primary.interactive,
       borderColor: varsThemeBase.colors.primary.interactive,
     },
@@ -59,10 +59,14 @@ export const button__dots = vanillaStyle({
   },
 });
 
-/** A page that is not the current one: hover fills it as in Figma. */
+/**
+ * A page that is not the current one: hover fills it as in Figma. It is never
+ * disabled, and the selector ends in a single `:hover` so the hash-removal step
+ * of the build (cssHashRemoverPlugin) can find this class and strip its hash.
+ */
 export const button__page = vanillaStyle({
   selectors: {
-    [inNorteUi("&:hover:not(:disabled)")]: {
+    [inNorteUi("&:hover")]: {
       background: varsThemeBase.colors.primary.interactivePressed,
       borderColor: varsThemeBase.colors.primary.interactivePressed,
       color: varsThemeBase.colors.neutral.background,

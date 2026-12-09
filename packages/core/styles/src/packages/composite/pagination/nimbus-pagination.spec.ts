@@ -73,13 +73,24 @@ describe("GIVEN the Pagination Norte UI styles", () => {
   });
 
   describe("WHEN reading the hover rules", () => {
-    const hover = inNorteUi("&:hover:not(:disabled)");
+    const hover = inNorteUi("&:hover");
 
     it("THEN fills a page that is not the current one with primary.interactivePressed", () => {
       expect(selectorsOf(styles.button__page)).toEqual([hover]);
       expect(declarationsOf(styles.button__page, hover)).toMatchObject({
         background: "var(--nimbus-colors-primary-interactivePressed)",
         color: "var(--nimbus-colors-neutral-background)",
+      });
+    });
+
+    it("THEN ends each hover selector in a single :hover, which the hash-removal step can find", () => {
+      [styles.button__page, styles.button__current].forEach((className) => {
+        selectorsOf(className)
+          .filter((selector) => selector.includes(":hover"))
+          .forEach((selector) => {
+            expect(selector).toMatch(/:hover(, |$)/);
+            expect(selector).not.toContain(":hover:");
+          });
       });
     });
 
