@@ -2,6 +2,23 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-09 `9.78.0`
+
+#### 🎉 New features
+
+- Alert: Adds the `components.alert` theme values (padding, gap, border radius and width, the background of each appearance, title size, line height and weight, body gap, content gap, font size and line height, dismiss padding, the hover background of the neutral dismiss button, and the `Alert.Skeleton` height and radius). In `base`, `dark`, `next` and `next-dark` they reference the current Alert values, so the Alert looks exactly as before. In `next-norteui` and `next-norteui-dark` the Alert matches the Norte UI Figma:
+
+  - The padding and the gap change from `16px` (`spacing[4]`) to `12px` (`spacing[3]`), and the border radius from `8px` (`radius[2]`) to `12px` (`radius[3]`).
+  - The `1px` border is removed.
+  - In `next-norteui` the background changes from the `surface` of the appearance to its `surfaceDisabled`, and to `neutral.surfaceHighlight` for neutral. `next-norteui-dark` keeps the `surface` backgrounds.
+  - The title changes from `14px` / `16px` line height to `13px` / `20px`, in medium weight, through a rule that only matches under a Norte UI theme and follows the closest theme, as in Card, and the gap between title and content from `8px` to `4px`.
+  - The content text changes from `13px` / `20px` to `12px` / `16px` (caption), and the gap between its elements from `16px` (`spacing[4]`) to `8px` (`spacing[2]`).
+  - The dismiss button padding changes from `16px` to `11px`, so the close icon sits `12px` from the edge.
+  - In `next-norteui` the hover of the neutral dismiss button changes from `neutral.surfaceHighlight`, now the Alert background, to `neutral.interactive`. `next-norteui-dark` keeps `neutral.surfaceHighlight`.
+  - The skeleton values are `96px` tall with a `12px` radius, which `Alert.Skeleton` shows once it reads them.
+
+  Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Alert (verified by `yarn check:base-invariance`); the title rule declares nothing in those themes. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
 ## 2026-12-04 `9.77.0`
 
 #### 🎉 New features
@@ -15,23 +32,8 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 
 ## 2026-12-01 `9.76.0`
 
-#### 🛠 Breaking changes
-
-- Alert: Visual change for screens rendered with `next-norteui` or `next-norteui-dark`, to match the Norte UI Figma:
-
-  - The padding and the gap change from `16px` (`spacing[4]`) to `12px` (`spacing[3]`), and the border radius from `8px` (`radius[2]`) to `12px` (`radius[3]`).
-  - The `1px` border is removed.
-  - In `next-norteui` the background changes from the `surface` of the appearance to its `surfaceDisabled`, and to `neutral.surfaceHighlight` for neutral. `next-norteui-dark` keeps the `surface` backgrounds.
-  - The title changes from `14px` / `16px` line height to `13px` / `20px`, in medium weight, and the gap between title and content from `8px` to `4px`.
-  - The content text changes from `13px` / `20px` to `12px` / `16px` (caption), and the gap between its elements from `16px` (`spacing[4]`) to `8px` (`spacing[2]`).
-  - The dismiss button padding changes from `16px` to `11px`, so the close icon sits `12px` from the edge.
-  - In `next-norteui` the hover of the neutral dismiss button changes from `neutral.surfaceHighlight`, now the Alert background, to `neutral.interactive`. `next-norteui-dark` keeps `neutral.surfaceHighlight`.
-
-  Props, markup and the look in `base`, `dark`, `next` and `next-dark` are unchanged (verified by `yarn check:base-invariance`). Ships as `minor`: Norte UI themes are opt-in and this aligns Alert with its Figma contract. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
-
 #### 🎉 New features
 
-- Alert: Adds the `components.alert` theme values (padding, gap, border radius and width, the background of each appearance, title size, line height and weight, body gap, content gap, font size and line height, dismiss padding, the hover background of the neutral dismiss button, and the `Alert.Skeleton` height and radius). In `base`, `dark`, `next` and `next-dark` they reference the current Alert values, so the Alert looks exactly as before. `next-norteui` and `next-norteui-dark` use the Norte UI values and a `96px` tall skeleton with a `12px` radius, which `Alert.Skeleton` shows once it reads these values. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 - Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `9.75.0`
