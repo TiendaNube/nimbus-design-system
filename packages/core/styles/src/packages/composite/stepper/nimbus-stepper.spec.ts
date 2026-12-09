@@ -77,6 +77,9 @@ describe("GIVEN the Stepper styles", () => {
       );
       expect(captured.globals[selector]).toEqual({
         boxShadow: stepperVars.icon.focus.boxShadow,
+        "@media": {
+          "(forced-colors: active)": { outline: "2px solid Highlight" },
+        },
       });
     });
 

@@ -102,7 +102,18 @@ const nextNorteuiDarkTheme = {
       background: vars.colors.neutral.surfaceHighlight,
     },
     slider: sliderNorteui,
-    stepper: stepperNorteui,
+    stepper: {
+      ...stepperNorteui,
+      icon: {
+        ...stepperNorteui.icon,
+        // On the dark neutral.surfaceHighlight the neutral.textLow number is
+        // 2.71:1. neutral.surface brings it to 4.6:1.
+        pending: {
+          ...stepperNorteui.icon.pending,
+          background: vars.colors.neutral.surface,
+        },
+      },
+    },
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },

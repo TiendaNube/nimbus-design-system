@@ -198,6 +198,9 @@ globalStyle(
   interactiveStateVariants.started.icon.focus
 );
 
+/** Focus indicator that forced-colors mode keeps (it drops box shadows). */
+const FORCED_COLORS_OUTLINE = "2px solid Highlight";
+
 /* -------------------------------------------------------------------------------------------------
  * Norte UI (next-norteui / next-norteui-dark)
  *
@@ -212,9 +215,13 @@ globalStyle(inNorteUi(item), {
 });
 
 // Every focusable step shows the ring, including the pending and selected
-// ones, which have no other focus style.
+// ones, which have no other focus style. Forced-colors mode drops box shadows,
+// so the icon gets an outline there.
 globalStyle(inNorteUi(item__icon, ` ${item}:focus-visible `), {
   boxShadow: stepperVars.icon.focus.boxShadow,
+  "@media": {
+    "(forced-colors: active)": { outline: FORCED_COLORS_OUTLINE },
+  },
 });
 
 // The label of the current step is medium weight.
