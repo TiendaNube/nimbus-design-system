@@ -1,7 +1,11 @@
 import React from "react";
 
 import { Skeleton } from "@nimbus-ds/skeleton";
+import { themeVars } from "@nimbus-ds/styles";
 import { type AlertSkeletonProps } from "./alertSkeleton.types";
+import { getSkeletonSize } from "./alertSkeleton.definitions";
+
+const skeleton = getSkeletonSize(themeVars);
 
 const AlertSkeleton: React.FC<AlertSkeletonProps> = ({
   className,
@@ -12,8 +16,8 @@ const AlertSkeleton: React.FC<AlertSkeletonProps> = ({
   <Skeleton
     className={className}
     width={width ?? "100%"}
-    height={height ?? "4.875rem"}
-    borderRadius="0.5rem"
+    height={height ?? skeleton.height}
+    borderRadius={skeleton.borderRadius}
     data-testid={dataTestId}
   />
 );
