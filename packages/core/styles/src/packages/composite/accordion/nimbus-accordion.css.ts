@@ -80,7 +80,9 @@ const header__description = style({
 const header__title = style({
   display: "flex",
   flexDirection: "column",
-  gap: varsThemeBase.spacing[1],
+  gap: accordionVars.header.titleGap,
+  alignSelf: accordionVars.header.titleAlignSelf,
+  justifyContent: accordionVars.header.titleJustifyContent,
   minWidth: accordionVars.header.textMinWidth,
   overflowWrap: accordionVars.header.titleOverflowWrap,
 });
@@ -96,11 +98,31 @@ const body = style({
 });
 
 /**
- * Moves the leading icon down so it lines up with the first line of the title. The offset is 0
- * outside Norte UI.
+ * The leading icon. Norte UI puts it in a box and moves it down so it lines up with the first line
+ * of the title; in the other themes it keeps its color and has no box or offset.
  */
 globalStyle(`${header__description} > :not(${header__title})`, {
-  paddingTop: accordionVars.header.iconOffset,
+  marginTop: accordionVars.header.iconOffset,
+  color: accordionVars.header.icon.color,
+  backgroundColor: accordionVars.header.icon.background,
+  padding: accordionVars.header.icon.padding,
+  borderRadius: accordionVars.header.icon.borderRadius,
+});
+
+/** Title size: h5 by default, h6 in Norte UI. The title keeps its `h5` tag in every theme. */
+globalStyle(`${header__title} > h5`, {
+  fontSize: accordionVars.header.titleFontSize,
+  lineHeight: accordionVars.header.titleLineHeight,
+});
+
+/** Description line height: the `Text` default, or the caption line height in Norte UI. */
+globalStyle(`${header__title} > :not(h5)`, {
+  lineHeight: accordionVars.header.descriptionLineHeight,
+});
+
+/** The open/close chevron, the last child of the header row. */
+globalStyle(`${header__content} > :last-child:not(${header__description})`, {
+  color: accordionVars.header.toggleColor,
 });
 
 export const styles = {

@@ -171,6 +171,9 @@ export const ThemeNimbusProvider: React.FC<ThemeNimbusProviderProps> = ({
       ? "next-norteui-dark"
       : "next-norteui";
 
+    // Each story sits in a plain <div> inside the rounded panel, so components that
+    // inherit their parent's radius (e.g. Accordion inside a Card) do not pick up
+    // the panel's 8px and render square, as they would on a page.
     return (
       <div
         data-nimbus-theme={selectedTheme}
@@ -191,7 +194,7 @@ export const ThemeNimbusProvider: React.FC<ThemeNimbusProviderProps> = ({
             borderRadius: "8px",
           }}
         >
-          {children}
+          <div>{children}</div>
         </ThemeProvider>
         <ThemeProvider
           theme={rightTheme}
@@ -203,7 +206,7 @@ export const ThemeNimbusProvider: React.FC<ThemeNimbusProviderProps> = ({
             borderRadius: "8px",
           }}
         >
-          {children}
+          <div>{children}</div>
         </ThemeProvider>
       </div>
     );
