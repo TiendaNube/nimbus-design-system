@@ -6,6 +6,7 @@ import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
 import { sliderNorteui } from "./sliderNorteui";
+import { stepperNorteui } from "./stepperNorteui";
 import { globalTheme } from "./globals.css";
 import {
   createAiGenerativeGradientsNorteui,
@@ -101,6 +102,7 @@ const nextNorteuiDarkTheme = {
       background: vars.colors.neutral.surfaceHighlight,
     },
     slider: sliderNorteui,
+    stepper: stepperNorteui,
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },

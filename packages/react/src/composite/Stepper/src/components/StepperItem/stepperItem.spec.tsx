@@ -1,8 +1,19 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { ThemeProvider } from "@nimbus-ds/styles";
 import { StepperItem } from "./StepperItem";
 import { type StepperItemProps } from "./stepperItem.types";
 import { StepperContext } from "../StepperContext";
+
+// The global setup mocks every icon as the same empty <svg />, so the two
+// checks are told apart here. The actual module is kept because jest maps
+// "@nimbus-ds/icons" onto the Icon component source.
+jest.mock("@nimbus-ds/icons", () => ({
+  __esModule: true,
+  ...jest.requireActual("@nimbus-ds/icons"),
+  CheckCircleIcon: () => <svg data-icon="check-circle" />,
+  CheckIcon: () => <svg data-icon="check" />,
+}));
 
 const makeSut = (
   props: StepperItemProps,
@@ -571,5 +582,35 @@ describe("GIVEN <Stepper.Item />", () => {
       const stepperItem = screen.getByTestId("stepper-item");
       expect(() => fireEvent.click(stepperItem)).not.toThrow();
     });
+  });
+  describe("WHEN a completed step is rendered under a theme", () => {
+    type Theme = React.ComponentProps<typeof ThemeProvider>["theme"];
+
+    const completedStepIcon = (theme: Theme) => {
+      const { container } = render(
+        <ThemeProvider theme={theme}>
+          <StepperContext.Provider
+            value={{ totalSteps: 3, activeStep: 2, selectedStep: 2 }}
+          >
+            <StepperItem step={0} label="Completed step" />
+          </StepperContext.Provider>
+        </ThemeProvider>
+      );
+      return container.querySelector("svg")?.getAttribute("data-icon");
+    };
+
+    it.each<Theme>(["next-norteui", "next-norteui-dark"])(
+      "THEN %s shows the plain check",
+      (theme) => {
+        expect(completedStepIcon(theme)).toBe("check");
+      }
+    );
+
+    it.each<Theme>(["base", "dark", "next", "next-dark"])(
+      "THEN %s keeps the circled check",
+      (theme) => {
+        expect(completedStepIcon(theme)).toBe("check-circle");
+      }
+    );
   });
 });

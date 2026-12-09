@@ -1,12 +1,16 @@
 import React, { useCallback, useContext, useMemo } from "react";
 import { Icon } from "@nimbus-ds/icon";
 import { Text } from "@nimbus-ds/text";
-import { CheckCircleIcon } from "@nimbus-ds/icons";
-import { stepper } from "@nimbus-ds/styles";
+import { CheckCircleIcon, CheckIcon } from "@nimbus-ds/icons";
+import { stepper, useTheme } from "@nimbus-ds/styles";
 
 import { type StepperItemProps } from "./stepperItem.types";
 import { StepperContext } from "../StepperContext";
-import { joinClassNames, StepperItemState } from "./StepperItem.definitions";
+import {
+  isNorteUiTheme,
+  joinClassNames,
+  StepperItemState,
+} from "./StepperItem.definitions";
 
 /**
  * StepperItem represents a single step in the stepper component.
@@ -21,6 +25,8 @@ const StepperItem: React.FC<StepperItemProps> = ({
 }: StepperItemProps) => {
   const { totalSteps, activeStep, selectedStep, onSelect } =
     useContext(StepperContext);
+  const { currentTheme } = useTheme();
+  const norteUi = isNorteUiTheme(currentTheme);
 
   // Determine step state based on context
   const stepState = useMemo(() => {
@@ -50,8 +56,15 @@ const StepperItem: React.FC<StepperItemProps> = ({
     if (isCompletedStep) {
       return (
         <Icon
-          source={<CheckCircleIcon size="small" />}
-          color="success-textHigh"
+          // Norte UI uses the plain check; other themes keep the circled one.
+          source={
+            norteUi ? (
+              <CheckIcon size="small" />
+            ) : (
+              <CheckCircleIcon size="small" />
+            )
+          }
+          color="currentColor" // Inherits the theme color from the completed icon class
         />
       );
     }
@@ -66,7 +79,7 @@ const StepperItem: React.FC<StepperItemProps> = ({
         {step + 1}
       </Text>
     );
-  }, [isCompletedStep, step]);
+  }, [isCompletedStep, norteUi, step]);
 
   return (
     <>

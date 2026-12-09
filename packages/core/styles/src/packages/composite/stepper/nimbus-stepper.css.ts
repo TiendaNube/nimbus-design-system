@@ -1,6 +1,9 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 import { defineProperties, createSprinkles } from "@vanilla-extract/sprinkles";
 import { varsThemeBase } from "../../../themes";
+import { inNorteUi } from "../../../themes/inNorteUi";
+
+const stepperVars = varsThemeBase.components.stepper;
 
 /* -------------------------------------------------------------------------------------------------
  * Style
@@ -47,7 +50,7 @@ const item__label_completed = style({
 });
 
 const item__label_pending = style({
-  color: varsThemeBase.colors.neutral.interactiveHover,
+  color: stepperVars.label.pending.color,
 });
 
 // State variants for the icon
@@ -57,7 +60,7 @@ const item__icon = style({
   justifyContent: "center",
   width: varsThemeBase.spacing[6],
   height: varsThemeBase.spacing[6],
-  borderRadius: varsThemeBase.shape.border.radius.full,
+  borderRadius: stepperVars.icon.borderRadius,
   fontSize: varsThemeBase.fontSize.body.caption,
   fontWeight: varsThemeBase.fontWeight.medium,
   flexShrink: 0,
@@ -77,12 +80,13 @@ const item__icon_selected = style({
 const item__icon_completed = style({
   backgroundColor: varsThemeBase.colors.success.surfaceHighlight,
   transition: `background-color ${varsThemeBase.motion.speed.slow} ease`,
-  color: varsThemeBase.colors.neutral.background,
+  // Color of the check icon, which inherits it through currentColor.
+  color: stepperVars.icon.completed.color,
 });
 
 const item__icon_pending = style({
-  backgroundColor: varsThemeBase.colors.neutral.surfaceDisabled,
-  color: varsThemeBase.colors.neutral.textDisabled,
+  backgroundColor: stepperVars.icon.pending.background,
+  color: stepperVars.icon.pending.color,
 });
 
 const item__line = style({
@@ -113,7 +117,7 @@ const interactiveStateVariants = {
       },
       focus: {
         backgroundColor: varsThemeBase.colors.success.surfaceHighlight,
-        boxShadow: varsThemeBase.utils.focus,
+        boxShadow: stepperVars.icon.focus.boxShadow,
       },
     },
   },
@@ -129,8 +133,8 @@ const interactiveStateVariants = {
         backgroundColor: varsThemeBase.colors.neutral.interactiveHover,
       },
       focus: {
-        backgroundColor: varsThemeBase.colors.neutral.surfaceDisabled,
-        boxShadow: varsThemeBase.utils.focus,
+        backgroundColor: stepperVars.icon.started.focus.background,
+        boxShadow: stepperVars.icon.focus.boxShadow,
       },
     },
   },
@@ -193,6 +197,30 @@ globalStyle(
   `${item}:focus-visible ${item__icon_started}`,
   interactiveStateVariants.started.icon.focus
 );
+
+/* -------------------------------------------------------------------------------------------------
+ * Norte UI (next-norteui / next-norteui-dark)
+ *
+ * These rules only match under a Norte UI theme. In base, dark, next and
+ * next-dark they declare nothing, so the Stepper keeps its look there.
+ * -----------------------------------------------------------------------------------------------*/
+
+// The focus ring is drawn on the step icon, so the item drops the browser
+// outline that wraps the number and the label.
+globalStyle(inNorteUi(item), {
+  outline: "none",
+});
+
+// Every focusable step shows the ring, including the pending and selected
+// ones, which have no other focus style.
+globalStyle(inNorteUi(item__icon, ` ${item}:focus-visible `), {
+  boxShadow: stepperVars.icon.focus.boxShadow,
+});
+
+// The label of the current step is medium weight.
+globalStyle(inNorteUi(item__label_selected), {
+  fontWeight: varsThemeBase.fontWeight.medium,
+});
 
 export const styles = {
   container,
