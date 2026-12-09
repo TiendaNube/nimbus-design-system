@@ -19,11 +19,8 @@ export const stepperNorteui = {
     started: {
       focus: { background: vars.colors.neutral.surfaceHighlight },
     },
-    // 2px ring in neutral.textLow, as in the Norte UI Button focus ring. The
-    // Figma neutral.interactive is below 3:1 against the page background.
-    focus: {
-      boxShadow: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.neutral.textLow}`,
-    },
+    // Same focus ring as the Input, so both stay in sync in each theme.
+    focus: { boxShadow: vars.components.input.neutral.focus.boxShadow },
   },
   label: { pending: { color: vars.colors.neutral.textLow } },
 };
