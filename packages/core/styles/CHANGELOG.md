@@ -19,6 +19,8 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 
   Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Alert (verified by `yarn check:base-invariance`); the title rule declares nothing in those themes. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
+- Alert: Adds the `container__title` class, a row for the icon next to the title that Alert renders in the Norte UI themes. Its gap comes from `components.alert.title.gap`, the title inside it gets the Norte UI title values and wraps long words, and the icon keeps its size. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
 ## 2026-12-04 `9.77.0`
 
 #### 🎉 New features

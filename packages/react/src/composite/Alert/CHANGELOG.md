@@ -2,6 +2,12 @@
 
 The Alert component allows us to communicate about changes or special conditions in pages or sections.
 
+## 2026-12-03 `2.6.0`
+
+#### 🎉 New features
+
+- In `next-norteui` and `next-norteui-dark` the Alert matches the Norte UI Figma: the icon moves into a row with the title, so the content now starts at the left edge of the Alert instead of beside the icon. An Alert without a title keeps the icon in its own column, and so does an Alert used with an older `@nimbus-ds/styles` that does not have the row class. The markup changes only in those two themes; props and the markup in `base`, `dark`, `next` and `next-dark` are unchanged. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
 ## 2026-02-12 `2.5.0`
 
 #### 🎉 New features

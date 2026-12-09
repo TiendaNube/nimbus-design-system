@@ -246,6 +246,14 @@ describe("GIVEN the Alert styles", () => {
       });
     });
 
+    it("THEN the title row reads its gap from the theme", () => {
+      expect(captured.styleRules[styles.container__title]).toMatchObject({
+        display: "flex",
+        alignItems: "center",
+        gap: alertVars.title.gap,
+      });
+    });
+
     it("THEN the body reads its gap from the theme", () => {
       expect(captured.styleRules[styles.container__body]).toMatchObject({
         gap: alertVars.body.gap,
@@ -343,6 +351,26 @@ describe("GIVEN the Alert styles", () => {
       ["next inside next-norteui", [nextNorteui, next]],
     ])("THEN the rule does not match under %s", (_name, themes) => {
       expect(titleMatchesIn(themes)).toBe(false);
+    });
+  });
+
+  describe("WHEN styling the title inside the title row", () => {
+    it("THEN the h6 title reads the theme values and can wrap, only under Norte UI", () => {
+      expect(
+        captured.globalRules[inNorteUi(`${styles.container__title} > h6`)]
+      ).toEqual({
+        fontSize: alertVars.title.fontSize,
+        lineHeight: alertVars.title.lineHeight,
+        fontWeight: alertVars.title.fontWeight,
+        minWidth: 0,
+        overflowWrap: "anywhere",
+      });
+    });
+
+    it("THEN the icon keeps its size", () => {
+      expect(
+        captured.globalRules[`${styles.container__title} > :not(h6)`]
+      ).toEqual({ flexShrink: 0 });
     });
   });
 });
