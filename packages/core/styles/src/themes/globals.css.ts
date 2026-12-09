@@ -440,6 +440,7 @@ export const globalTheme = {
         icon: {
           color: vars.colors.primary.textHigh,
           background: "transparent",
+          size: "auto",
           padding: "0",
           borderRadius: "0",
         },

@@ -31,6 +31,9 @@ const roundedEdges = {
 /**
  * The first header drops its top divider where the theme asks for it (Norte UI), so dividers
  * only sit between items. In other themes the width stays 1px, the same as the `base` border.
+ * `:first-child` is more specific than the `borderTop` sprinkle, so in Norte UI it also wins over
+ * an explicit `borderTop="base"` on the first header. It relies on each `Accordion.Item` being a
+ * direct child of the Accordion, which holds because Item renders no element of its own.
  */
 const headerEdges = {
   ...roundedEdges,
@@ -98,13 +101,18 @@ const body = style({
 });
 
 /**
- * The leading icon. Norte UI puts it in a box and moves it down so it lines up with the first line
- * of the title; in the other themes it keeps its color and has no box or offset.
+ * The leading icon. Norte UI puts it in a fixed 32px box, whatever the icon size, and moves it down
+ * so it lines up with the first line of the title; in the other themes the size is `auto` with no
+ * padding, so the icon keeps its own size and color with no box or offset.
  */
 globalStyle(`${header__description} > :not(${header__title})`, {
   marginTop: accordionVars.header.iconOffset,
   color: accordionVars.header.icon.color,
   backgroundColor: accordionVars.header.icon.background,
+  boxSizing: "border-box",
+  width: accordionVars.header.icon.size,
+  height: accordionVars.header.icon.size,
+  justifyContent: "center",
   padding: accordionVars.header.icon.padding,
   borderRadius: accordionVars.header.icon.borderRadius,
 });
