@@ -1,6 +1,6 @@
 {
   "name": "@nimbus-ds/accordion",
-  "version": "1.8.3",
+  "version": "1.9.0",
   "license": "MIT",
   "main": "dist/index.js",
   "files": [
