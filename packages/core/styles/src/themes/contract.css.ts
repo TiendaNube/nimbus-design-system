@@ -296,6 +296,14 @@ export const vars = createGlobalThemeContract(
         filter: "",
         padding: { base: "" },
       },
+      modal: {
+        borderRadius: "",
+        boxShadow: "",
+        overlay: { backgroundColor: "" },
+        title: { fontSize: "", lineHeight: "" },
+        close: { top: "", right: "", padding: "", borderRadius: "" },
+        footer: { paddingTop: "", dividerWidth: "", dividerColor: "" },
+      },
       fileUploader: {
         borderWidth: "",
         padding: "",
@@ -305,6 +313,11 @@ export const vars = createGlobalThemeContract(
         dragging: { background: "", borderColor: "" },
         disabled: { background: "", borderColor: "" },
         overlay: { borderWidth: "" },
+      },
+      card: {
+        borderRadius: "",
+        boxShadow: "",
+        padding: { base: "" },
       },
       input: {
         height: "",

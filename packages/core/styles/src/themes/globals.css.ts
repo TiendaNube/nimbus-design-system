@@ -470,6 +470,32 @@ export const globalTheme = {
       filter: "drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.2))",
       padding: { base: vars.spacing[4] },
     },
+    modal: {
+      // Same values the Modal had before they were theme-driven, so base,
+      // dark, next and next-dark keep their look. Norte UI overrides them.
+      borderRadius: vars.shape.border.radius[2],
+      boxShadow: "none",
+      overlay: { backgroundColor: "rgba(0, 0, 0, 0.5)" },
+      // The Modal.Header title renders as an h4. The Modal only reads these
+      // values under a Norte UI theme.
+      title: {
+        fontSize: vars.fontSize.title.h4,
+        lineHeight: vars.lineWeight.title.h4,
+      },
+      close: {
+        top: "0",
+        right: "0",
+        padding: vars.spacing[4],
+        borderRadius: vars.shape.border.radius[2],
+      },
+      // No divider above Modal.Footer. The Modal only reads these values
+      // under a Norte UI theme, so they are the fallback for the other themes.
+      footer: {
+        paddingTop: "0",
+        dividerWidth: "0",
+        dividerColor: vars.colors.neutral.interactive,
+      },
+    },
     fileUploader: {
       // Same values the FileUploader had before they were theme-driven, so
       // base, dark, next and next-dark keep their look: no padding and hover
@@ -491,6 +517,14 @@ export const globalTheme = {
         borderColor: vars.colors.neutral.interactive,
       },
       overlay: { borderWidth: vars.shape.border.width[2] },
+    },
+    card: {
+      // Same radius, shadow and base padding the Card had before they were
+      // theme-driven, so base, dark, next and next-dark keep their look.
+      // Norte UI overrides them.
+      borderRadius: vars.shape.border.radius[2],
+      boxShadow: vars.shadow.level[2],
+      padding: { base: vars.spacing[4] },
     },
     input: {
       // References the theme's own values so base, dark, next and next-dark
