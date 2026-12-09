@@ -5,6 +5,7 @@ import {
 } from "@vanilla-extract/css";
 
 import { varsThemeBase } from "../../../themes";
+import { inNorteUi } from "../../../themes/inNorteUi";
 
 const alertVars = varsThemeBase.components.alert;
 
@@ -83,11 +84,11 @@ export const container__body = vanillaStyle({
 });
 
 // Row with the icon next to the title. Alert only renders it in the Norte UI
-// themes, where the content sits below at the full width.
+// themes, when it has a title; the content sits below at the full width.
 export const container__title = vanillaStyle({
   display: "flex",
   alignItems: "center",
-  gap: varsThemeBase.spacing[2],
+  gap: alertVars.title.gap,
 });
 
 export const container__content = vanillaStyle({
@@ -180,11 +181,29 @@ export const container__close_appearance = styleVariants({
   ],
 });
 
-// Alert renders its title as an h6 Title, directly in the body or inside the
-// title row. The extra selector weight lets the theme set its size, line
-// height and weight over the Title defaults.
-globalStyle(`${container__body} > h6, ${container__title} > h6`, {
+// Alert renders its title as an h6 Title directly in the body. This rule only
+// matches under a Norte UI theme (see inNorteUi for nested themes), where its
+// selector weight lets the theme set the size, line height and weight over
+// the Title defaults. In base, dark, next and next-dark it declares nothing,
+// so the title keeps the Title styles it had.
+globalStyle(inNorteUi(`${container__body} > h6`), {
   fontSize: alertVars.title.fontSize,
   lineHeight: alertVars.title.lineHeight,
   fontWeight: alertVars.title.fontWeight,
+});
+
+// Inside the title row the title gets the same theme values. It can shrink
+// and break long words, so a title without spaces (a URL, an id) wraps instead
+// of overflowing the Alert.
+globalStyle(inNorteUi(`${container__title} > h6`), {
+  fontSize: alertVars.title.fontSize,
+  lineHeight: alertVars.title.lineHeight,
+  fontWeight: alertVars.title.fontWeight,
+  minWidth: 0,
+  overflowWrap: "anywhere",
+});
+
+// The icon keeps its size when the title wraps.
+globalStyle(`${container__title} > :not(h6)`, {
+  flexShrink: 0,
 });

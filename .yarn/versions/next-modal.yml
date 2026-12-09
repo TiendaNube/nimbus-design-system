@@ -1,6 +1,6 @@
 releases:
   "@nimbus-ds/styles": minor
-  "@nimbus-ds/slider": minor
+  "@nimbus-ds/modal": minor
   "@nimbus-ds/components": minor
 
 declined:

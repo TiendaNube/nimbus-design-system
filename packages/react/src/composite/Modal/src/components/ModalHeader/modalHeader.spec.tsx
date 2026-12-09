@@ -27,6 +27,18 @@ describe("GIVEN <Modal.Header />", () => {
       expect(screen.getByTestId("header-tag")).toBeDefined();
       expect(screen.getByText("Tag")).toBeDefined();
     });
+    it("THEN should style only the title it renders, not a heading in the tag", () => {
+      makeSut({
+        title: "My Title",
+        tag: <h4 data-testid="header-tag">Tag</h4>,
+      });
+      expect(
+        screen.getByTestId("header-title").getAttribute("class")
+      ).toContain("modalHeaderTitle");
+      expect(
+        screen.getByTestId("header-tag").getAttribute("class") ?? ""
+      ).not.toContain("modalHeaderTitle");
+    });
     it("THEN should render tag without title", () => {
       makeSut({ tag: <span data-testid="header-tag">Tag</span> });
       expect(screen.getByTestId("header-tag")).toBeDefined();

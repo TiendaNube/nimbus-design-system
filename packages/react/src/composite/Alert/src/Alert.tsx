@@ -33,8 +33,12 @@ const Alert: React.FC<AlertProps> & AlertComponents = ({
   );
   // Norte UI puts the icon in a row with the title, so the content starts at
   // the left edge of the Alert. The other themes keep the icon in its own
-  // column beside the title and the content.
-  const norteUi = isNorteUiTheme(currentTheme);
+  // column beside the title and the content. So does an Alert without a title,
+  // which would leave the icon alone in the row, and an older @nimbus-ds/styles
+  // that does not have the row class yet.
+  const titleRowClass: string | undefined = alert.classnames.container__title;
+  const titleRow =
+    isNorteUiTheme(currentTheme) && Boolean(title) && Boolean(titleRowClass);
 
   return (
     <div
@@ -46,10 +50,10 @@ const Alert: React.FC<AlertProps> & AlertComponents = ({
         .join(" ")}
     >
       <div className={alert.classnames.container}>
-        {!norteUi && icon}
+        {!titleRow && icon}
         <div className={alert.classnames.container__body}>
-          {norteUi ? (
-            <div className={alert.classnames.container__title}>
+          {titleRow ? (
+            <div className={titleRowClass}>
               {icon}
               {heading}
             </div>
