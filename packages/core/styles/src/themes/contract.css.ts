@@ -497,6 +497,22 @@ export const vars = createGlobalThemeContract(
         boxShadow: "",
         primary: { background: "" },
       },
+      alert: {
+        padding: "",
+        gap: "",
+        borderRadius: "",
+        borderWidth: "",
+        title: { fontSize: "", lineHeight: "", fontWeight: "", gap: "" },
+        body: { gap: "" },
+        content: { gap: "", fontSize: "", lineHeight: "" },
+        close: { padding: "", neutral: { hoverBackground: "" } },
+        skeleton: { height: "", borderRadius: "" },
+        neutral: { background: "" },
+        primary: { background: "" },
+        success: { background: "" },
+        warning: { background: "" },
+        danger: { background: "" },
+      },
     },
     gradients: {
       aiGenerative: {

@@ -3,6 +3,7 @@ import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 
 import { vars } from "./contract.css";
 import { accordionNorteui } from "./accordionNorteui";
+import { alertNorteui } from "./alertNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
@@ -247,6 +248,22 @@ const nextNorteuiDarkTheme = {
       borderRadius: vars.shape.border.radius.full,
       gap: vars.spacing["1-5"],
       paddingInlineEnd: vars.spacing[3],
+    },
+    // No Norte UI dark Alert colors yet: the Norte UI shape and text sizes
+    // with the default backgrounds, because in this theme every appearance
+    // shares one surfaceDisabled color. The neutral close button keeps its
+    // default hover for the same reason.
+    alert: {
+      ...alertNorteui,
+      close: {
+        ...alertNorteui.close,
+        neutral: globalTheme.components.alert.close.neutral,
+      },
+      neutral: globalTheme.components.alert.neutral,
+      primary: globalTheme.components.alert.primary,
+      success: globalTheme.components.alert.success,
+      warning: globalTheme.components.alert.warning,
+      danger: globalTheme.components.alert.danger,
     },
   },
   gradients: {
