@@ -22,9 +22,8 @@ export const segmentedControlNorteui = {
     fontSize: vars.fontSize.body.caption,
     lineHeight: vars.lineWeight.body.caption,
     fontWeight: vars.fontWeight.regular,
-    focus: {
-      boxShadow: `0 0 0 ${vars.shape.border.width[2]} ${neutral.interactive}`,
-    },
+    // Same focus ring as the Input, so both stay in sync in each theme.
+    focus: { boxShadow: vars.components.input.neutral.focus.boxShadow },
     fullWidth: {
       height: "1.5rem",
       padding: `${vars.spacing[1]} ${vars.spacing[4]}`,
