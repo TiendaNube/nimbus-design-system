@@ -6,7 +6,7 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 
 #### 🎉 New features
 
-- Alert: Adds the `components.alert` theme values (padding, gap, border radius and width, the background of each appearance, title size, line height and weight, body gap, content gap, font size and line height, dismiss padding, the hover background of the neutral dismiss button, and the `Alert.Skeleton` height and radius). In `base`, `dark`, `next` and `next-dark` they reference the current Alert values, so the Alert looks exactly as before. In `next-norteui` and `next-norteui-dark` the Alert matches the Norte UI Figma:
+- Alert: Adds the `components.alert` theme values (padding, gap, border radius and width, the background of each appearance, title size, line height and weight, the gap between the icon and the title when they share a row, body gap, content gap, font size and line height, dismiss padding, the hover background of the neutral dismiss button, and the `Alert.Skeleton` height and radius). In `base`, `dark`, `next` and `next-dark` they reference the current Alert values, so the Alert looks exactly as before. In `next-norteui` and `next-norteui-dark` the Alert matches the Norte UI Figma:
 
   - The padding and the gap change from `16px` (`spacing[4]`) to `12px` (`spacing[3]`), and the border radius from `8px` (`radius[2]`) to `12px` (`radius[3]`).
   - The `1px` border is removed.

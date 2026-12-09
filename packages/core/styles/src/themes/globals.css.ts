@@ -847,6 +847,9 @@ export const globalTheme = {
         fontSize: vars.fontSize.title.h6,
         lineHeight: vars.spacing[4],
         fontWeight: vars.fontWeight.title,
+        // Gap between the icon and the title when they share a row, which
+        // only the Norte UI themes render.
+        gap: vars.spacing[2],
       },
       body: { gap: vars.spacing[2] },
       content: {

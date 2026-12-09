@@ -110,6 +110,7 @@ describe("GIVEN the Alert theme values", () => {
           fontSize: vars.fontSize.title.h6,
           lineHeight: vars.spacing[4],
           fontWeight: vars.fontWeight.title,
+          gap: vars.spacing[2],
         },
         body: { gap: vars.spacing[2] },
         content: {
@@ -150,6 +151,7 @@ describe("GIVEN the Alert theme values", () => {
         fontSize: vars.fontSize.body.base,
         lineHeight: vars.lineWeight.body.base,
         fontWeight: vars.fontWeight.medium,
+        gap: vars.spacing[2],
       },
       body: { gap: vars.spacing[1] },
       content: {
