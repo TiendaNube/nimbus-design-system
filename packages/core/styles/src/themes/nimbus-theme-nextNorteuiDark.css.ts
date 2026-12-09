@@ -5,6 +5,7 @@ import { vars } from "./contract.css";
 import { alertNorteui } from "./alertNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
+import { modalNorteui } from "./modalNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -110,6 +111,12 @@ const nextNorteuiDarkTheme = {
       filter: globalTheme.components.popover.filter,
       padding: { base: vars.spacing[3] },
     },
+    modal: {
+      ...modalNorteui,
+      // No Norte UI dark shadow or backdrop design yet: keep the defaults.
+      boxShadow: globalTheme.components.modal.boxShadow,
+      overlay: globalTheme.components.modal.overlay,
+    },
     // No Norte UI dark FileUploader design yet: the Norte UI color roles on
     // the dark palette. Input keeps its default dark colors here, so the
     // borders name the colors instead of reusing components.input.
@@ -131,6 +138,15 @@ const nextNorteuiDarkTheme = {
         borderColor: vars.colors.neutral.interactive,
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
+    },
+    card: {
+      borderRadius: vars.shape.border.radius[3],
+      // No Norte UI dark shadow design yet: keep the default Card shadow.
+      boxShadow: globalTheme.components.card.boxShadow,
+      // Figma uses 12px, but Norte UI keeps 16px: it matches the 16px gap
+      // between header, body and footer, and Admin content (dividers, inputs)
+      // that bleeds to the card edge relies on it.
+      padding: { base: vars.spacing[4] },
     },
     thumbnail: globalTheme.components.thumbnail,
     divider: {

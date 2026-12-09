@@ -1,7 +1,9 @@
 import type {
   GlobalStyleRule,
+  StyleRule,
   createTheme as CreateTheme,
   globalStyle as GlobalStyle,
+  style as Style,
 } from "@vanilla-extract/css";
 import { vars } from "../../../themes/contract.css";
 import { globalTheme } from "../../../themes/globals.css";
@@ -15,21 +17,59 @@ import * as styles from "./nimbus-alert.css";
 type VanillaExtract = {
   createTheme: typeof CreateTheme;
   globalStyle: typeof GlobalStyle;
+  style: typeof Style;
 };
 
 type Captured = {
   themeTokens: Record<string, unknown>;
   globalRules: Record<string, GlobalStyleRule>;
+  // Every rule passed to style() or composed in styleVariants(), merged by
+  // the class name it produced.
+  styleRules: Record<string, StyleRule>;
 };
 
 // jest.mock is hoisted above the imports, so the captured values live inside
 // the mock factory and are read back with jest.requireMock.
 jest.mock("@vanilla-extract/css", () => {
   const actual = jest.requireActual<VanillaExtract>("@vanilla-extract/css");
-  const captured: Captured = { themeTokens: {}, globalRules: {} };
+  const captured: Captured = {
+    themeTokens: {},
+    globalRules: {},
+    styleRules: {},
+  };
+  // style() takes a rule or a list of class names and rules. The merged rule
+  // keeps the declarations of the classes it composes, so a variant can be
+  // checked as the Alert renders it.
+  const mergeRules = (input: unknown): StyleRule =>
+    (Array.isArray(input) ? input : [input]).reduce<StyleRule>(
+      (merged, part) => ({
+        ...merged,
+        ...(typeof part === "string"
+          ? captured.styleRules[part]
+          : (part as StyleRule)),
+      }),
+      {}
+    );
   return {
     ...actual,
     captured,
+    style: (...args: Parameters<typeof actual.style>) => {
+      const className = actual.style(...args);
+      captured.styleRules[className] = mergeRules(args[0]);
+      return className;
+    },
+    // styleVariants keeps its own reference to style(), so the variants are
+    // built here to capture each one.
+    styleVariants: (variants: Record<string, unknown>) =>
+      Object.fromEntries(
+        Object.entries(variants).map(([name, rule]) => {
+          const className = actual.style(
+            rule as Parameters<typeof actual.style>[0]
+          );
+          captured.styleRules[className] = mergeRules(rule);
+          return [name, className];
+        })
+      ),
     createTheme: (...args: Parameters<typeof actual.createTheme>) => {
       const className = actual.createTheme(...args);
       const [, tokens] = args;
@@ -70,6 +110,7 @@ describe("GIVEN the Alert theme values", () => {
           fontSize: vars.fontSize.title.h6,
           lineHeight: vars.spacing[4],
           fontWeight: vars.fontWeight.title,
+          gap: vars.spacing[2],
         },
         body: { gap: vars.spacing[2] },
         content: {
@@ -110,6 +151,7 @@ describe("GIVEN the Alert theme values", () => {
         fontSize: vars.fontSize.body.base,
         lineHeight: vars.lineWeight.body.base,
         fontWeight: vars.fontWeight.medium,
+        gap: vars.spacing[2],
       },
       body: { gap: vars.spacing[1] },
       content: {
@@ -155,14 +197,152 @@ describe("GIVEN the Alert theme values", () => {
   });
 });
 
+// The selector list a Norte UI rule must use, as inNorteUi builds it.
+// vanilla-extract adds the "." to known class names when it writes the CSS,
+// so the rules hold bare names; `dot` builds the CSS form for matches().
+const buildInNorteUi = (dot: string) => {
+  const norteUiTheme = `:is(${dot}${nextNorteui}, ${dot}${nextNorteuiDark})`;
+  const otherTheme = `:is(${dot}${dark}, ${dot}${next}, ${dot}${nextDark})`;
+  return (target: string) =>
+    [0, 1, 2]
+      .map((nested) => {
+        const chain = [
+          norteUiTheme,
+          ...Array<string>(nested).fill(`${otherTheme} ${norteUiTheme}`),
+        ].join(" ");
+        return `${chain} :not(${chain} ${otherTheme} *)${target}`;
+      })
+      .join(", ");
+};
+const inNorteUi = buildInNorteUi("");
+const cssInNorteUi = buildInNorteUi(".");
+
+const tones = ["primary", "success", "warning", "danger", "neutral"] as const;
+
 describe("GIVEN the Alert styles", () => {
+  describe("WHEN reading the rules of each appearance", () => {
+    it.each(tones)(
+      "THEN %s reads the border width, radius and background from the theme",
+      (tone) => {
+        expect(captured.styleRules[styles.appearance[tone]]).toMatchObject({
+          borderWidth: alertVars.borderWidth,
+          borderRadius: alertVars.borderRadius,
+          backgroundColor: alertVars[tone].background,
+          borderColor: vars.colors[tone].surfaceHighlight,
+          color: vars.colors[tone].textLow,
+        });
+      }
+    );
+  });
+
+  describe("WHEN reading the container, body and content rules", () => {
+    it("THEN the container reads its padding and gap from the theme", () => {
+      expect(captured.styleRules[styles.container]).toMatchObject({
+        paddingTop: alertVars.padding,
+        paddingBottom: alertVars.padding,
+        paddingLeft: alertVars.padding,
+        paddingRight: alertVars.padding,
+        gap: alertVars.gap,
+      });
+    });
+
+    it("THEN the body reads its gap from the theme", () => {
+      expect(captured.styleRules[styles.container__body]).toMatchObject({
+        gap: alertVars.body.gap,
+      });
+    });
+
+    it("THEN the content reads its gap, font size and line height from the theme", () => {
+      expect(captured.styleRules[styles.container__content]).toMatchObject({
+        gap: alertVars.content.gap,
+        fontSize: alertVars.content.fontSize,
+        lineHeight: alertVars.content.lineHeight,
+      });
+    });
+  });
+
+  describe("WHEN reading the dismiss button rules", () => {
+    it.each(tones)("THEN %s reads its padding from the theme", (tone) => {
+      expect(
+        captured.styleRules[styles.container__close_appearance[tone]]
+      ).toMatchObject({ padding: alertVars.close.padding });
+    });
+
+    it.each(["primary", "success", "warning", "danger"] as const)(
+      "THEN %s uses its surfaceHighlight on hover",
+      (tone) => {
+        expect(
+          captured.styleRules[styles.container__close_appearance[tone]]
+        ).toMatchObject({
+          ":hover": { backgroundColor: vars.colors[tone].surfaceHighlight },
+        });
+      }
+    );
+
+    it("THEN neutral reads its hover background from the theme", () => {
+      expect(
+        captured.styleRules[styles.container__close_appearance.neutral]
+      ).toMatchObject({
+        ":hover": {
+          backgroundColor: alertVars.close.neutral.hoverBackground,
+        },
+      });
+    });
+  });
+
   describe("WHEN styling the title", () => {
+    const titleSelector = inNorteUi(`${styles.container__body} > h6`);
+
     it("THEN the h6 title reads its size, line height and weight from the theme", () => {
-      expect(captured.globalRules[`${styles.container__body} > h6`]).toEqual({
+      expect(captured.globalRules[titleSelector]).toEqual({
         fontSize: alertVars.title.fontSize,
         lineHeight: alertVars.title.lineHeight,
         fontWeight: alertVars.title.fontWeight,
       });
+    });
+
+    it("THEN no other rule targets the title, so the other themes keep the Title styles", () => {
+      expect(
+        Object.keys(captured.globalRules).filter((selector) =>
+          selector.includes(styles.container__body)
+        )
+      ).toEqual([titleSelector]);
+    });
+
+    // Builds nested theme wrappers (outermost first) around an Alert body
+    // with a title, and says whether the title rule matches it.
+    const titleMatchesIn = (themes: string[]) => {
+      document.body.innerHTML = "";
+      const parent = themes.reduce<HTMLElement>((outer, themeClass) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = themeClass;
+        outer.appendChild(wrapper);
+        return wrapper;
+      }, document.body);
+      const body = document.createElement("div");
+      body.className = styles.container__body;
+      const title = document.createElement("h6");
+      body.appendChild(title);
+      parent.appendChild(body);
+      return title.matches(cssInNorteUi(`.${styles.container__body} > h6`));
+    };
+
+    it.each([
+      ["next-norteui", [nextNorteui]],
+      ["next-norteui-dark", [nextNorteuiDark]],
+      ["next-norteui inside next", [next, nextNorteui]],
+    ])("THEN the rule matches under %s", (_name, themes) => {
+      expect(titleMatchesIn(themes)).toBe(true);
+    });
+
+    it.each([
+      ["base", []],
+      ["dark", [dark]],
+      ["next", [next]],
+      ["next-dark", [nextDark]],
+      ["next inside next-norteui", [nextNorteui, next]],
+    ])("THEN the rule does not match under %s", (_name, themes) => {
+      expect(titleMatchesIn(themes)).toBe(false);
     });
   });
 });

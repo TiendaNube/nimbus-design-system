@@ -2,6 +2,17 @@
 
 The Card component allows us to group contents and related actions, making it easier to identify groups of information.
 
+## 2026-11-19 `3.3.0`
+
+#### 🎉 New features
+
+- Reads its radius, shadow and `base` padding from the `components.card` theme values of `@nimbus-ds/styles`. In `next-norteui` and `next-norteui-dark` the radius is 12px; the `base` padding stays at 16px, so it keeps matching the 16px gap between header, body and footer. In `next-norteui` the shadow is level 2 with the Norte UI `neutral.interactiveHover`; `next-norteui-dark` keeps the current shadow. `small` and `none` padding, the API and the look in the other themes are unchanged. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Card (verified by `yarn check:base-invariance`). ([#691](https://github.com/TiendaNube/nimbus-design-system/pull/691) by [@noecondoleo](https://github.com/noecondoleo))
+- `Card.Header` follows Norte UI only in `next-norteui` and `next-norteui-dark`: the title uses the h5 size (16px, weight 500) and, when the header has both `title` and `children`, they sit in one row 16px apart with the children on the right. The title wraps long words, and when the children do not fit next to it they move to a second line instead of squeezing. The title keeps its `h4` tag, and a header with only `title` or only `children` keeps its layout. Those rules only match under a Norte UI theme, so in `base`, `dark`, `next` and `next-dark` a header the consumer lays out with its own `className` keeps that layout, and a header with only a title never gets the row's flex. The header follows the closest theme: a `dark`, `next` or `next-dark` `ThemeProvider` nested inside Norte UI keeps its own header, and a Norte UI one nested inside those gets the Norte UI header again; a nested `base` one does not, because `base` adds no theme class to tell it apart. ([#691](https://github.com/TiendaNube/nimbus-design-system/pull/691) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 💡 Others
+
+- Declares `@nimbus-ds/styles` as a peer dependency, because Card now needs the `components.card` theme values and the `Card.Header` classes added in `@nimbus-ds/styles` 9.76.0. ([#691](https://github.com/TiendaNube/nimbus-design-system/pull/691) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-02-12 `3.2.0`
 
 #### 🎉 New features
