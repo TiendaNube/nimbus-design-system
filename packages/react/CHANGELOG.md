@@ -3,6 +3,12 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-12-09 `5.72.0`
+
+#### 🎉 New features
+
+- Tabs: In `next-norteui` and `next-norteui-dark` follows the Norte UI design with a 37px row over a 1px divider, a lighter inactive label, neutral hover and pressed backgrounds with rounded top corners, an active indicator as wide as the tab content with rounded top corners, and a darker border on keyboard focus. The props and the look in `base`, `dark`, `next` and `next-dark` do not change. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-04 `5.71.0`
 
 #### 🎉 New features

@@ -319,6 +319,21 @@ export const vars = createGlobalThemeContract(
         boxShadow: "",
         padding: { base: "" },
       },
+      tabs: {
+        borderWidth: "",
+        borderColor: "",
+        button: {
+          maxHeight: "",
+          paddingTop: "",
+          paddingBottom: "",
+          paddingX: "",
+          borderRadius: "",
+          color: "",
+          hover: { background: "" },
+          pressed: { background: "" },
+          focus: { boxShadow: "" },
+        },
+      },
       input: {
         height: "",
         padding: "",

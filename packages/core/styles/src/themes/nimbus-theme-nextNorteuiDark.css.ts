@@ -6,6 +6,7 @@ import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
 import { sliderNorteui } from "./sliderNorteui";
+import { tabsNorteui } from "./tabsNorteui";
 import { globalTheme } from "./globals.css";
 import {
   createAiGenerativeGradientsNorteui,
@@ -138,6 +139,7 @@ const nextNorteuiDarkTheme = {
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
     },
+    tabs: tabsNorteui,
     card: {
       borderRadius: vars.shape.border.radius[3],
       // No Norte UI dark shadow design yet: keep the default Card shadow.

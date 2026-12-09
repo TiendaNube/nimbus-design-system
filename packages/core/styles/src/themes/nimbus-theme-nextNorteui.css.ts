@@ -6,6 +6,7 @@ import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
 import { sliderNorteui } from "./sliderNorteui";
+import { tabsNorteui } from "./tabsNorteui";
 import { globalTheme } from "./globals.css";
 import {
   aiInteractiveBorder,
@@ -164,6 +165,7 @@ export const variables = createTheme(vars, {
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
     },
+    tabs: tabsNorteui,
     card: {
       borderRadius: vars.shape.border.radius[3],
       // Shadow level 2 with the Norte UI interactiveHover, as in the Popover.

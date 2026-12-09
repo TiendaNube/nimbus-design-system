@@ -2,6 +2,12 @@
 
 The Tabs component allows us to separate content from the same hierarchy into different tabs.
 
+## 2026-12-09 `2.7.0`
+
+#### 🎉 New features
+
+- Reads the divider, the tab height, padding, radius and label color, and the hover, pressed and focus styles from the `components.tabs` theme values of `@nimbus-ds/styles`. In `next-norteui` and `next-norteui-dark` the row is 37px tall (a 36px tab over a 1px `neutral.interactive` divider), the inactive label is `neutral.textLow` and turns `neutral.textHigh` on hover, the hover background is `neutral.surfaceDisabled` with 4px top corners, and the active indicator sits on the divider, as wide as the tab without its padding, with 2px top corners. On hover and keyboard focus the active label and the indicator use `primary.interactiveHover`. Keyboard focus shows a 2px `neutral.textLow` border inside the tab and a 2px ring, and a tab clicked with the mouse shows no ring. The API and the look in the other themes are unchanged. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-02-12 `2.6.0`
 
 #### 🎉 New features
