@@ -15,7 +15,10 @@ export const stepperNorteui = {
       background: vars.colors.neutral.surfaceHighlight,
       color: vars.colors.neutral.textLow,
     },
-    completed: { color: vars.colors.success.textLow },
+    completed: {
+      color: vars.colors.success.textLow,
+      hover: { color: vars.colors.success.textLow },
+    },
     started: {
       focus: { background: vars.colors.neutral.surfaceHighlight },
     },

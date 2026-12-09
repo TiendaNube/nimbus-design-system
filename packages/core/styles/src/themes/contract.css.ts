@@ -323,7 +323,7 @@ export const vars = createGlobalThemeContract(
         icon: {
           borderRadius: "",
           pending: { background: "", color: "" },
-          completed: { color: "" },
+          completed: { color: "", hover: { color: "" } },
           started: { focus: { background: "" } },
           focus: { boxShadow: "" },
         },

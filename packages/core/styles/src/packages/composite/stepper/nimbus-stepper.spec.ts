@@ -83,6 +83,16 @@ describe("GIVEN the Stepper styles", () => {
       });
     });
 
+    it("THEN a hovered or pressed completed step takes the hover check color", () => {
+      const selector = inNorteUi(
+        styles.item__icon_completed,
+        ` ${styles.item}:is(:hover, :active):not(:focus-visible) `
+      );
+      expect(captured.globals[selector]).toEqual({
+        color: stepperVars.icon.completed.hover.color,
+      });
+    });
+
     it("THEN the label of the current step is medium weight", () => {
       expect(captured.globals[inNorteUi(styles.item__label_selected)]).toEqual({
         fontWeight: varsThemeBase.fontWeight.medium,

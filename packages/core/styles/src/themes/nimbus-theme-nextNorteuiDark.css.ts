@@ -112,6 +112,12 @@ const nextNorteuiDarkTheme = {
           ...stepperNorteui.icon.pending,
           background: vars.colors.neutral.surface,
         },
+        // The dark hover and pressed fills are light greens, where
+        // success.textLow is 1.57:1. success.surface is 7.7:1 or more.
+        completed: {
+          ...stepperNorteui.icon.completed,
+          hover: { color: vars.colors.success.surface },
+        },
       },
     },
     list: {

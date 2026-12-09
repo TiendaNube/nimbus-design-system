@@ -536,7 +536,11 @@ export const globalTheme = {
           background: vars.colors.neutral.surfaceDisabled,
           color: vars.colors.neutral.textDisabled,
         },
-        completed: { color: vars.colors.success.textHigh },
+        completed: {
+          color: vars.colors.success.textHigh,
+          // Only read by the Norte UI rules; other themes keep the rest color.
+          hover: { color: vars.colors.success.textHigh },
+        },
         started: {
           focus: { background: vars.colors.neutral.surfaceDisabled },
         },

@@ -223,6 +223,19 @@ globalStyle(inNorteUi(item__icon, ` ${item}:focus-visible `), {
   },
 });
 
+// The check of a hovered or pressed completed step takes a color that reads
+// on the hover and pressed fills. A focused step keeps its rest fill, so it
+// keeps the rest check color too.
+globalStyle(
+  inNorteUi(
+    item__icon_completed,
+    ` ${item}:is(:hover, :active):not(:focus-visible) `
+  ),
+  {
+    color: stepperVars.icon.completed.hover.color,
+  }
+);
+
 // The label of the current step is medium weight.
 globalStyle(inNorteUi(item__label_selected), {
   fontWeight: varsThemeBase.fontWeight.medium,
