@@ -334,6 +334,62 @@ describe("GIVEN <Stepper.Item />", () => {
       expect(stepperItem).not.toHaveAttribute("aria-current");
     });
 
+    it("THEN consumer props override the tab order and ARIA defaults of a pending step", () => {
+      makeSut(
+        {
+          step: 2,
+          label: "Pending step",
+          tabIndex: 0,
+          "aria-disabled": false,
+          "aria-current": "step",
+        },
+        3,
+        0,
+        0,
+        jest.fn()
+      );
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("0");
+      expect(stepperItem).toHaveAttribute("aria-disabled", "false");
+      expect(stepperItem).toHaveAttribute("aria-current", "step");
+    });
+
+    it("THEN consumer props override the tab order and ARIA defaults of the current step", () => {
+      makeSut(
+        {
+          step: 1,
+          label: "Current step",
+          tabIndex: 0,
+          "aria-disabled": true,
+          "aria-current": false,
+        },
+        3,
+        1,
+        1,
+        jest.fn()
+      );
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("0");
+      expect(stepperItem).toHaveAttribute("aria-disabled", "true");
+      expect(stepperItem).toHaveAttribute("aria-current", "false");
+    });
+
+    it("THEN a consumer tabIndex takes a completed step out of the tab order", () => {
+      makeSut(
+        { step: 0, label: "Completed step", tabIndex: -1 },
+        3,
+        2,
+        2,
+        jest.fn()
+      );
+
+      expect(screen.getByTestId("stepper-item").getAttribute("tabIndex")).toBe(
+        "-1"
+      );
+    });
+
     it("THEN should not respond to keyboard when pending", () => {
       const onSelectMock = jest.fn();
       makeSut(
