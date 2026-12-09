@@ -82,6 +82,40 @@ describe("GIVEN the cssHashRemoverPlugin", () => {
     });
   });
 
+  describe("WHEN reading the Accordion global rules that end in :not()", () => {
+    const content = ".nimbus-accordion_header__content__y3v9ic4";
+    const description = ".nimbus-accordion_header__description__y3v9ic5";
+    const titleClass = ".nimbus-accordion_header__title__y3v9ic6";
+    // Same shape as the build output: each class has its own rule, and the
+    // global rules use them inside :not().
+    const ownRules = [
+      `${content}{display:flex}`,
+      `${description}{width:100%}`,
+      `${titleClass}{display:flex}`,
+    ].join("");
+    const globalRules = [
+      `${description}>:not(${titleClass}){color:red}`,
+      `${titleClass}>:not(h5){line-height:1}`,
+      `${content}>:last-child:not(${description}){color:red}`,
+    ].join("");
+
+    it("THEN removes every hash, including the ones inside :not()", () => {
+      const css = removeHashes(ownRules + globalRules);
+      expect(css).not.toMatch(/__y3v9ic\d/);
+      expect(css).toContain(
+        ".nimbus-accordion_header__description>:not(.nimbus-accordion_header__title)"
+      );
+      expect(css).toContain(
+        ".nimbus-accordion_header__content>:last-child:not(.nimbus-accordion_header__description)"
+      );
+    });
+
+    it("THEN keeps the hash inside :not() when the class has no rule of its own", () => {
+      const css = removeHashes(globalRules);
+      expect(css).toContain("__y3v9ic6");
+    });
+  });
+
   describe("WHEN a class only appears before a pseudo-class it does not know", () => {
     it("THEN keeps its hash, which is why Card writes the :not() first", () => {
       const css = removeHashes(
