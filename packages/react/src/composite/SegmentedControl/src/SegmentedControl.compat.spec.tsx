@@ -1,16 +1,16 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import type * as Styles from "@nimbus-ds/styles";
 
 // Renders the component against an older @nimbus-ds/styles: one without the
 // container class and without `components.segmentedControl` theme values.
 jest.mock("@nimbus-ds/styles", () => {
-  const actual = jest.requireActual("@nimbus-ds/styles");
+  const actual = jest.requireActual<typeof Styles>("@nimbus-ds/styles");
   const { segmentedControl: _, ...components } = actual.themeVars.components;
   return {
     ...actual,
     themeVars: { ...actual.themeVars, components },
     segmentedControl: {
-      sprinkle: actual.segmentedControl.sprinkle,
       subcomponents: actual.segmentedControl.subcomponents,
     },
   };

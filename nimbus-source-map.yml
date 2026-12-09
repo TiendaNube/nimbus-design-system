@@ -71,7 +71,7 @@ components:
   - { name: "Modal", group: "composite", package: "@nimbus-ds/modal", nested: ["ModalBody", "ModalFooter", "ModalHeader"] }
   - { name: "Pagination", group: "composite", package: "@nimbus-ds/pagination", nested: ["GoToPageInput"], extras: ["pagination.spec.md", "src/hooks/", "src/pagination.definitions.ts"] }
   - { name: "ScrollPane", group: "composite", package: "@nimbus-ds/scroll-pane", nested: ["ScrollPaneArrow", "ScrollPaneItem"], contexts: ["ScrollPaneContext"], extras: ["src/ScrollPane.definitions.ts"] }
-  - { name: "SegmentedControl", group: "composite", package: "@nimbus-ds/segmented-control", nested: ["SegmentedControlButton"], contexts: ["SegmentedControlContext"], extras: ["src/segmentedControl.definitions.ts"] }
+  - { name: "SegmentedControl", group: "composite", package: "@nimbus-ds/segmented-control", nested: ["SegmentedControlButton"], contexts: ["SegmentedControlContext"], extras: ["src/SegmentedControl.compat.spec.tsx", "src/segmentedControl.definitions.ts"] }
   - { name: "Sidebar", group: "composite", package: "@nimbus-ds/sidebar", nested: ["SidebarBody", "SidebarFooter", "SidebarHeader"] }
   - { name: "SplitButton", group: "composite", package: "@nimbus-ds/split-button", nested: ["SplitButtonAction", "SplitButtonPrimary", "SplitButtonSecondary"] }
   - { name: "Stepper", group: "composite", package: "@nimbus-ds/stepper", nested: ["StepperCard", "StepperContext", "StepperItem"], extras: ["src/stepper.definitions.ts"] }
