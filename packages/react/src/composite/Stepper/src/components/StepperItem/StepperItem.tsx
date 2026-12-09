@@ -40,6 +40,9 @@ const StepperItem: React.FC<StepperItemProps> = ({
   const isSelectedStep = stepState === StepperItemState.SELECTED;
   const isCompletedStep = stepState === StepperItemState.COMPLETED;
   const isLastStep = step === totalSteps - 1;
+  // Pending steps and the current one do nothing when activated, so they stay
+  // out of the tab order.
+  const isSelectable = Boolean(onSelect) && !isPendingStep && !isSelectedStep;
 
   const handleInteraction = (event?: React.KeyboardEvent) => {
     if (event && event.key !== "Enter" && event.key !== " ") return;
@@ -47,7 +50,7 @@ const StepperItem: React.FC<StepperItemProps> = ({
     event?.preventDefault();
 
     // Only allow interaction with non-pending and non-selected steps
-    if (onSelect && !isPendingStep && !isSelectedStep) {
+    if (onSelect && isSelectable) {
       onSelect(step);
     }
   };
@@ -90,7 +93,9 @@ const StepperItem: React.FC<StepperItemProps> = ({
           (isPendingStep || isSelectedStep) && stepper.classnames.item__disabled
         )}
         role="button"
-        tabIndex={onSelect ? 0 : -1}
+        tabIndex={isSelectable ? 0 : -1}
+        aria-current={isSelectedStep ? "step" : undefined}
+        aria-disabled={isPendingStep ? true : undefined}
         onKeyDown={handleInteraction}
         onClick={() => handleInteraction()}
         {...rest}

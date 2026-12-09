@@ -307,6 +307,33 @@ describe("GIVEN <Stepper.Item />", () => {
       expect(stepperItem.getAttribute("tabIndex")).toBe("-1");
     });
 
+    it("THEN a pending step is out of the tab order and marked as disabled", () => {
+      makeSut({ step: 2, label: "Pending step" }, 3, 0, 0, jest.fn());
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("-1");
+      expect(stepperItem).toHaveAttribute("aria-disabled", "true");
+      expect(stepperItem).not.toHaveAttribute("aria-current");
+    });
+
+    it("THEN the current step is out of the tab order and marked as current", () => {
+      makeSut({ step: 1, label: "Current step" }, 3, 1, 1, jest.fn());
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("-1");
+      expect(stepperItem).toHaveAttribute("aria-current", "step");
+      expect(stepperItem).not.toHaveAttribute("aria-disabled");
+    });
+
+    it("THEN a completed step stays in the tab order without those marks", () => {
+      makeSut({ step: 0, label: "Completed step" }, 3, 2, 2, jest.fn());
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("0");
+      expect(stepperItem).not.toHaveAttribute("aria-disabled");
+      expect(stepperItem).not.toHaveAttribute("aria-current");
+    });
+
     it("THEN should not respond to keyboard when pending", () => {
       const onSelectMock = jest.fn();
       makeSut(

@@ -214,9 +214,8 @@ globalStyle(inNorteUi(item), {
   outline: "none",
 });
 
-// Every focusable step shows the ring, including the pending and selected
-// ones, which have no other focus style. Forced-colors mode drops box shadows,
-// so the icon gets an outline there.
+// Every focused step shows the ring on its icon, whatever its state.
+// Forced-colors mode drops box shadows, so the icon gets an outline there.
 globalStyle(inNorteUi(item__icon, ` ${item}:focus-visible `), {
   boxShadow: stepperVars.icon.focus.boxShadow,
   "@media": {
