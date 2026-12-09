@@ -7,7 +7,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 🎉 New features
 
-- Pagination: In `next-norteui` and `next-norteui-dark` follows the Norte UI design: buttons sized as in Figma, a hover fill on the pages that are not the current one (the current page keeps its color), and the Figma spacing of the "go to page" row and of the two-arrows list. No change in other themes. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@noecondoleo](https://github.com/noecondoleo))
+- Pagination: In `next-norteui` and `next-norteui-dark` follows the Norte UI design: buttons sized as in Figma, a hover fill on the pages that are not the current one (the current page keeps its color), and the Figma spacing of the "go to page" row and of the two-arrows list. No change in other themes. ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-04 `5.71.0`
 
