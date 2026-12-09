@@ -47,6 +47,15 @@ describe("GIVEN <Alert.Skeleton />", () => {
     });
   });
 
+  describe("WHEN @nimbus-ds/styles does not export the theme variables", () => {
+    it("THEN should keep the previous height and border radius", () => {
+      expect(getSkeletonSize(undefined)).toEqual({
+        height: "4.875rem",
+        borderRadius: "0.5rem",
+      });
+    });
+  });
+
   describe("WHEN the theme has Alert skeleton values", () => {
     it("THEN should use them", () => {
       expect(
