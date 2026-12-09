@@ -2,6 +2,7 @@ import { createTheme } from "@vanilla-extract/css";
 import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 
 import { vars } from "./contract.css";
+import { accordionNorteui } from "./accordionNorteui";
 import { alertNorteui } from "./alertNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
@@ -122,6 +123,7 @@ export const variables = createTheme(vars, {
     aiFocus: `0 0 0 3px ${aiSurfaceHighlight}`,
   },
   components: {
+    accordion: accordionNorteui,
     avatar: avatarNorteui,
     progressBar: {
       background: vars.colors.neutral.surfaceHighlight,
