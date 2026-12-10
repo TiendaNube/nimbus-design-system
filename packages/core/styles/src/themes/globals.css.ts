@@ -420,6 +420,36 @@ export const globalTheme = {
         },
       },
     },
+    accordion: {
+      // Same values the Accordion had before they were theme-driven, so base,
+      // dark, next and next-dark keep their look. Norte UI overrides them.
+      header: {
+        paddingY: vars.spacing[4],
+        paddingX: vars.spacing[4],
+        gap: vars.spacing["2-5"],
+        iconOffset: "0",
+        firstBorderTopWidth: "1px",
+        textMinWidth: "auto",
+        titleOverflowWrap: "normal",
+        titleGap: vars.spacing[1],
+        titleFontSize: vars.fontSize.title.h5,
+        titleLineHeight: vars.lineWeight.title.h5,
+        descriptionLineHeight: vars.lineWeight.body.base,
+        titleAlignSelf: "auto",
+        titleJustifyContent: "normal",
+        icon: {
+          color: vars.colors.primary.textHigh,
+          background: "transparent",
+          size: "auto",
+          padding: "0",
+          borderRadius: "0",
+        },
+        toggleColor: vars.colors.primary.textHigh,
+        active: { background: vars.colors.neutral.surface },
+      },
+      body: { background: vars.colors.neutral.surface },
+      dividerColor: vars.colors.neutral.surfaceHighlight,
+    },
     progressBar: {
       // Default track (backgroundColor="neutral-surfaceDisabled"). Same color
       // as before it was theme-driven, so base, dark, next and next-dark keep
@@ -566,6 +596,28 @@ export const globalTheme = {
       borderRadius: vars.shape.border.radius[2],
       boxShadow: vars.shadow.level[2],
       padding: { base: vars.spacing[4] },
+    },
+    stepper: {
+      // Same shape, colors and focus ring the Stepper had before they were
+      // theme-driven, so base, dark, next and next-dark keep their look.
+      // Norte UI overrides them.
+      icon: {
+        borderRadius: vars.shape.border.radius.full,
+        pending: {
+          background: vars.colors.neutral.surfaceDisabled,
+          color: vars.colors.neutral.textDisabled,
+        },
+        completed: {
+          color: vars.colors.success.textHigh,
+          // Only read by the Norte UI rules; other themes keep the rest color.
+          hover: { color: vars.colors.success.textHigh },
+        },
+        started: {
+          focus: { background: vars.colors.neutral.surfaceDisabled },
+        },
+        focus: { boxShadow: vars.utils.focus },
+      },
+      label: { pending: { color: vars.colors.neutral.interactiveHover } },
     },
     input: {
       // References the theme's own values so base, dark, next and next-dark

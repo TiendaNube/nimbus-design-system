@@ -7,7 +7,12 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 🎉 New features
 
+- Stepper: In `next-norteui` and `next-norteui-dark` the Stepper follows the Norte UI design, with 8px rounded square steps, a plain check on completed steps, higher contrast pending steps and a focus ring that follows the step, while other themes look the same. The Norte UI look needs `@nimbus-ds/styles` 9.78.0 or later. ([#709](https://github.com/TiendaNube/nimbus-design-system/pull/709) by [@noecondoleo](https://github.com/noecondoleo))
 - SegmentedControl: In `next-norteui` and `next-norteui-dark` follows the Norte UI design: a 28px control (32px when full width) with a bordered `neutral.surfaceDisabled` container, 20px segments with caption text, a `neutral.background` selected segment (with a soft shadow in `next-norteui`), background changes on hover and pressed, and the Input focus ring (2px `neutral.interactiveHover` in `next-norteui`). `SegmentedControl.ButtonSkeleton` follows the segment height and radius. The API and the look in `base`, `dark`, `next` and `next-dark` do not change. ([#710](https://github.com/TiendaNube/nimbus-design-system/pull/710) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Stepper: Pending steps and the current step are no longer in the tab order, because activating them does nothing. Pending steps get `aria-disabled="true"` and the current step gets `aria-current="step"`. Applies to every theme. ([#709](https://github.com/TiendaNube/nimbus-design-system/pull/709) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-04 `5.71.0`
 
@@ -15,6 +20,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 - Card: Follows the Norte UI design with a 12px radius and a smaller `Card.Header` title that sits in one row with the header children, wrapping to a second line when they do not fit; `next-norteui` also gets a lighter shadow, while `next-norteui-dark` keeps the current one. No change in other themes, where a custom `Card.Header` layout keeps working. `@nimbus-ds/card` now declares `@nimbus-ds/styles` as a peer dependency. ([#691](https://github.com/TiendaNube/nimbus-design-system/pull/691) by [@noecondoleo](https://github.com/noecondoleo))
 - Modal: In `next-norteui` and `next-norteui-dark` follows the Norte UI design with a 16px radius, a smaller `Modal.Header` title, a 28px close button aligned with the title and a divider above `Modal.Footer`. `next-norteui` also gets a `neutral.textLow` shadow and a softer overlay, while `next-norteui-dark` keeps the current shadow and overlay. The look in `base`, `dark`, `next` and `next-dark` does not change, and in those themes a custom `Modal.Footer` padding keeps working. A heading in the `tag` slot keeps its own typography in every theme. `@nimbus-ds/modal` now declares `@nimbus-ds/styles` as a peer dependency. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
+- Accordion: Follows the Norte UI design with a more compact header, a smaller title closer to its description, the icon in a rounded gray box, a lighter chevron, no line above the first item, dividers in the Norte UI neutral color, and an open item that keeps the component background instead of turning gray; a long word in the title now breaks instead of pushing the chevron out of a narrow Accordion. No change in other themes. `@nimbus-ds/accordion` now declares `@nimbus-ds/styles` as a peer dependency. ([#705](https://github.com/TiendaNube/nimbus-design-system/pull/705) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 

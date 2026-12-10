@@ -1,8 +1,19 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { ThemeProvider, icon } from "@nimbus-ds/styles";
 import { StepperItem } from "./StepperItem";
 import { type StepperItemProps } from "./stepperItem.types";
 import { StepperContext } from "../StepperContext";
+
+// The global setup mocks every icon as the same empty <svg />, so the two
+// checks are told apart here. The actual module is kept because jest maps
+// "@nimbus-ds/icons" onto the Icon component source.
+jest.mock("@nimbus-ds/icons", () => ({
+  __esModule: true,
+  ...jest.requireActual("@nimbus-ds/icons"),
+  CheckCircleIcon: () => <svg data-icon="check-circle" />,
+  CheckIcon: () => <svg data-icon="check" />,
+}));
 
 const makeSut = (
   props: StepperItemProps,
@@ -296,6 +307,99 @@ describe("GIVEN <Stepper.Item />", () => {
       expect(stepperItem.getAttribute("tabIndex")).toBe("-1");
     });
 
+    it("THEN a pending step is out of the tab order and marked as disabled", () => {
+      makeSut({ step: 2, label: "Pending step" }, 3, 0, 0, jest.fn());
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("-1");
+      expect(stepperItem).toHaveAttribute("aria-disabled", "true");
+      expect(stepperItem).not.toHaveAttribute("aria-current");
+    });
+
+    it("THEN the current step is out of the tab order and marked as current", () => {
+      makeSut({ step: 1, label: "Current step" }, 3, 1, 1, jest.fn());
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("-1");
+      expect(stepperItem).toHaveAttribute("aria-current", "step");
+      expect(stepperItem).not.toHaveAttribute("aria-disabled");
+    });
+
+    it("THEN a completed step stays in the tab order without those marks", () => {
+      makeSut({ step: 0, label: "Completed step" }, 3, 2, 2, jest.fn());
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("0");
+      expect(stepperItem).not.toHaveAttribute("aria-disabled");
+      expect(stepperItem).not.toHaveAttribute("aria-current");
+    });
+
+    it("THEN a started step that is not the selected one stays in the tab order without those marks", () => {
+      // The user went back to step 0, so step 1 is started but not selected.
+      makeSut({ step: 1, label: "Started step" }, 3, 1, 0, jest.fn());
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("0");
+      expect(stepperItem).not.toHaveAttribute("aria-disabled");
+      expect(stepperItem).not.toHaveAttribute("aria-current");
+    });
+
+    it("THEN consumer props override the tab order and ARIA defaults of a pending step", () => {
+      makeSut(
+        {
+          step: 2,
+          label: "Pending step",
+          tabIndex: 0,
+          "aria-disabled": false,
+          "aria-current": "step",
+        },
+        3,
+        0,
+        0,
+        jest.fn()
+      );
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("0");
+      expect(stepperItem).toHaveAttribute("aria-disabled", "false");
+      expect(stepperItem).toHaveAttribute("aria-current", "step");
+    });
+
+    it("THEN consumer props override the tab order and ARIA defaults of the current step", () => {
+      makeSut(
+        {
+          step: 1,
+          label: "Current step",
+          tabIndex: 0,
+          "aria-disabled": true,
+          "aria-current": false,
+        },
+        3,
+        1,
+        1,
+        jest.fn()
+      );
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("0");
+      expect(stepperItem).toHaveAttribute("aria-disabled", "true");
+      expect(stepperItem).toHaveAttribute("aria-current", "false");
+    });
+
+    it("THEN a consumer tabIndex takes a completed step out of the tab order", () => {
+      makeSut(
+        { step: 0, label: "Completed step", tabIndex: -1 },
+        3,
+        2,
+        2,
+        jest.fn()
+      );
+
+      expect(screen.getByTestId("stepper-item").getAttribute("tabIndex")).toBe(
+        "-1"
+      );
+    });
+
     it("THEN should not respond to keyboard when pending", () => {
       const onSelectMock = jest.fn();
       makeSut(
@@ -571,5 +675,69 @@ describe("GIVEN <Stepper.Item />", () => {
       const stepperItem = screen.getByTestId("stepper-item");
       expect(() => fireEvent.click(stepperItem)).not.toThrow();
     });
+  });
+  describe("WHEN a completed step is rendered under a theme", () => {
+    type Theme = React.ComponentProps<typeof ThemeProvider>["theme"];
+
+    const renderCompletedStep = (theme: Theme) => {
+      const { container } = render(
+        <ThemeProvider theme={theme}>
+          <StepperContext.Provider
+            value={{ totalSteps: 3, activeStep: 2, selectedStep: 2 }}
+          >
+            <StepperItem step={0} label="Completed step" />
+          </StepperContext.Provider>
+        </ThemeProvider>
+      );
+      return container.querySelector("svg");
+    };
+
+    const completedStepIcon = (theme: Theme) =>
+      renderCompletedStep(theme)?.getAttribute("data-icon");
+
+    // The Icon wrapper carries the sprinkle classes of its color prop.
+    const completedStepIconClasses = (theme: Theme) =>
+      Array.from(renderCompletedStep(theme)?.parentElement?.classList ?? []);
+
+    const colorClasses = (color: "currentColor" | "success-textHigh") =>
+      icon.sprinkle({ color, cursor: "inherit" }).split(" ");
+
+    it.each<Theme>(["next-norteui", "next-norteui-dark"])(
+      "THEN %s shows the plain check",
+      (theme) => {
+        expect(completedStepIcon(theme)).toBe("check");
+      }
+    );
+
+    it("THEN the two check colors resolve to different classes", () => {
+      expect(colorClasses("currentColor")).not.toEqual(
+        colorClasses("success-textHigh")
+      );
+    });
+
+    it.each<Theme>(["next-norteui", "next-norteui-dark"])(
+      "THEN %s inherits the check color from the completed icon class",
+      (theme) => {
+        expect(completedStepIconClasses(theme)).toEqual(
+          expect.arrayContaining(colorClasses("currentColor"))
+        );
+      }
+    );
+
+    it.each<Theme>(["base", "dark", "next", "next-dark"])(
+      "THEN %s keeps the explicit success.textHigh check color",
+      (theme) => {
+        expect(completedStepIconClasses(theme)).toEqual(
+          expect.arrayContaining(colorClasses("success-textHigh"))
+        );
+      }
+    );
+
+    it.each<Theme>(["base", "dark", "next", "next-dark"])(
+      "THEN %s keeps the circled check",
+      (theme) => {
+        expect(completedStepIcon(theme)).toBe("check-circle");
+      }
+    );
   });
 });
