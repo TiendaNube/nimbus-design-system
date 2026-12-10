@@ -47,6 +47,12 @@ export const button__current = vanillaStyle({
       background: varsThemeBase.colors.primary.interactive,
       borderColor: varsThemeBase.colors.primary.interactive,
     },
+    // Goes after :hover (same specificity), so pressing it still shows the
+    // Button primary pressed fill.
+    [inNorteUi("&:active")]: {
+      background: varsThemeBase.colors.primary.interactivePressed,
+      borderColor: varsThemeBase.colors.primary.interactivePressed,
+    },
   },
 });
 

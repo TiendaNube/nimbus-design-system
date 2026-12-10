@@ -102,6 +102,17 @@ describe("GIVEN the Pagination Norte UI styles", () => {
       expect(rule.background).toBe("var(--nimbus-colors-primary-interactive)");
       expect(rule.borderColor).toBe(rule.background);
     });
+
+    it("THEN still shows the pressed fill on the current page, declared after the hover", () => {
+      const active = inNorteUi("&:active");
+      const selectors = selectorsOf(styles.button__current);
+      expect(selectors.indexOf(active)).toBeGreaterThan(
+        selectors.indexOf(hover)
+      );
+      expect(declarationsOf(styles.button__current, active)).toMatchObject({
+        background: "var(--nimbus-colors-primary-interactivePressed)",
+      });
+    });
   });
 
   describe("WHEN reading the go-to-page rule", () => {
