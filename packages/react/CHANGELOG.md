@@ -8,7 +8,7 @@ every day, with simplicity, accessibility, consistency and performance.
 #### 🎉 New features
 
 - Stepper: In `next-norteui` and `next-norteui-dark` the Stepper follows the Norte UI design, with 8px rounded square steps, a plain check on completed steps, higher contrast pending steps and a focus ring that follows the step, while other themes look the same. The Norte UI look needs `@nimbus-ds/styles` 9.78.0 or later. ([#709](https://github.com/TiendaNube/nimbus-design-system/pull/709) by [@noecondoleo](https://github.com/noecondoleo))
-- Pagination: In `next-norteui` and `next-norteui-dark` follows the Norte UI design: default buttons sized as in Figma, a hover fill on the pages that are not the current one (the current page keeps its color), and the Figma spacing of the "go to page" row and of the two-arrows list. No change in other themes. ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
+- Pagination: In `next-norteui` and `next-norteui-dark` the default buttons and spacing follow the Norte UI design, with a new hover fill on the pages that are not the current one, while other themes look the same. The Norte UI look needs `@nimbus-ds/styles` 9.78.0 or later. ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 
