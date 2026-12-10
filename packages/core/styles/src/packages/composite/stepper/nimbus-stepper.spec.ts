@@ -59,12 +59,14 @@ const { captured } = jest.requireMock<{ captured: Captured }>(
 
 const stepperVars = varsThemeBase.components.stepper;
 
-const stepperOf = (themeClassName: string): unknown =>
-  (
-    captured.themeTokens[themeClassName] as
-      | { components?: { stepper?: unknown } }
-      | undefined
-  )?.components?.stepper;
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+const stepperOf = (themeClassName: string): unknown => {
+  const tokens = captured.themeTokens[themeClassName];
+  if (!isRecord(tokens) || !isRecord(tokens.components)) return undefined;
+  return tokens.components.stepper;
+};
 
 // vanilla-extract adds the "." to known class names when it writes the CSS,
 // so the rules hold bare names. This builds the CSS form for matches().
