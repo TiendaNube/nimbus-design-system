@@ -7,7 +7,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 🎉 New features
 
-- TimePicker: In `next-norteui` and `next-norteui-dark` follows the Norte UI design with a 12px padded scroll panel and a thin `neutral.interactiveHover` outline, seven 32px options per column without the colon between them, and 12px options in `neutral.textHigh` with a neutral hover and current time. The selected option has no hover. The look in `base`, `dark`, `next` and `next-dark` does not change, and the dropdown mode keeps its height and padding. The panel now renders inside the `ThemeProvider` root, as Modal and Tooltip do, so it reads the active theme.
+- TimePicker: In `next-norteui` and `next-norteui-dark` follows the Norte UI design with a 12px padded scroll panel and a thin `neutral.interactiveHover` outline, seven 32px options per column without the colon between them, and 12px options in `neutral.textHigh` with a neutral hover and current time. The selected option has no hover. The look in `base`, `dark`, `next` and `next-dark` does not change, and the dropdown mode keeps its height and padding. The panel now renders inside the `ThemeProvider` root, as Modal and Tooltip do, so it reads the active theme. ([#717](https://github.com/TiendaNube/nimbus-design-system/pull/717) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-04 `5.71.0`
 
