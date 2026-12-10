@@ -347,6 +347,16 @@ export const vars = createGlobalThemeContract(
         boxShadow: "",
         padding: { base: "" },
       },
+      stepper: {
+        icon: {
+          borderRadius: "",
+          pending: { background: "", color: "" },
+          completed: { color: "", hover: { color: "" } },
+          started: { focus: { background: "" } },
+          focus: { boxShadow: "" },
+        },
+        label: { pending: { color: "" } },
+      },
       input: {
         height: "",
         padding: "",
