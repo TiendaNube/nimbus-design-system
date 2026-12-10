@@ -2,10 +2,12 @@ import { createTheme } from "@vanilla-extract/css";
 import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 
 import { vars } from "./contract.css";
+import { accordionNorteui } from "./accordionNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
 import { sliderNorteui } from "./sliderNorteui";
+import { stepperNorteui } from "./stepperNorteui";
 import { tabsNorteui } from "./tabsNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -122,11 +124,14 @@ export const variables = createTheme(vars, {
     aiFocus: `0 0 0 3px ${aiSurfaceHighlight}`,
   },
   components: {
+    accordion: accordionNorteui,
     avatar: avatarNorteui,
     progressBar: {
       background: vars.colors.neutral.surfaceHighlight,
     },
     slider: sliderNorteui,
+    stepper: stepperNorteui,
+    tabs: tabsNorteui,
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },
@@ -165,7 +170,6 @@ export const variables = createTheme(vars, {
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
     },
-    tabs: tabsNorteui,
     card: {
       borderRadius: vars.shape.border.radius[3],
       // Shadow level 2 with the Norte UI interactiveHover, as in the Popover.

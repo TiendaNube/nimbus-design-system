@@ -2,10 +2,12 @@ import { createTheme } from "@vanilla-extract/css";
 import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 
 import { vars } from "./contract.css";
+import { accordionNorteui } from "./accordionNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
 import { sliderNorteui } from "./sliderNorteui";
+import { stepperNorteui } from "./stepperNorteui";
 import { tabsNorteui } from "./tabsNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -97,11 +99,31 @@ const nextNorteuiDarkTheme = {
     },
   },
   components: {
+    accordion: accordionNorteui,
     avatar: avatarNorteui,
     progressBar: {
       background: vars.colors.neutral.surfaceHighlight,
     },
     slider: sliderNorteui,
+    stepper: {
+      ...stepperNorteui,
+      icon: {
+        ...stepperNorteui.icon,
+        // On the dark neutral.surfaceHighlight the neutral.textLow number is
+        // 2.71:1. neutral.surface brings it to 4.6:1.
+        pending: {
+          ...stepperNorteui.icon.pending,
+          background: vars.colors.neutral.surface,
+        },
+        // The dark hover and pressed fills are light greens, where
+        // success.textLow is 1.57:1. success.surface is 7.7:1 or more.
+        completed: {
+          ...stepperNorteui.icon.completed,
+          hover: { color: vars.colors.success.surface },
+        },
+      },
+    },
+    tabs: tabsNorteui,
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },
@@ -139,7 +161,6 @@ const nextNorteuiDarkTheme = {
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
     },
-    tabs: tabsNorteui,
     card: {
       borderRadius: vars.shape.border.radius[3],
       // No Norte UI dark shadow design yet: keep the default Card shadow.
