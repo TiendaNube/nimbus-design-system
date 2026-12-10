@@ -93,7 +93,12 @@ export const TimePickerColumn: React.FC<TimePickerColumnProps> = ({
   const ariaLabel = label || (isCombined ? undefined : type);
 
   return (
-    <div className={classnames.columnWrapper} ref={wrapperRef}>
+    <div
+      className={
+        isCombined ? classnames.dropdownColumnWrapper : classnames.columnWrapper
+      }
+      ref={wrapperRef}
+    >
       <ScrollPane
         direction="vertical"
         showGradients={!isCombined}

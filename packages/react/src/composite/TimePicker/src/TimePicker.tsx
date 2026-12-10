@@ -11,7 +11,7 @@ import {
   FloatingPortal,
   FloatingFocusManager,
 } from "@floating-ui/react";
-import { timePicker } from "@nimbus-ds/styles";
+import { timePicker, useTheme } from "@nimbus-ds/styles";
 import { Input } from "@nimbus-ds/input";
 import { Icon } from "@nimbus-ds/icon";
 import { ClockIcon } from "@nimbus-ds/icons";
@@ -62,6 +62,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     },
     ref
   ) => {
+    const { refThemeProvider } = useTheme();
     const step = stepProp ?? (mode === "dropdown" ? 30 : 1);
 
     const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
@@ -219,7 +220,7 @@ const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
         </div>
 
         {isOpen && (
-          <FloatingPortal>
+          <FloatingPortal root={refThemeProvider?.current}>
             <FloatingFocusManager context={context} modal={false}>
               <div
                 ref={refs.setFloating}

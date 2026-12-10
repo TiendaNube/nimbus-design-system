@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-10 `9.78.0`
+
+#### 🎉 New features
+
+- TimePicker: Adds the `components.timePicker` theme values (panel padding and shadow, column height and gap, the colon between the columns, and the option width, padding, text size, text color, hover, current and selected look). In `base`, `dark`, `next` and `next-dark` they reference the current TimePicker values, so the TimePicker looks exactly as before. In `next-norteui` and `next-norteui-dark` the scroll panel has 12px of padding and a 2px `neutral.interactiveHover` outline, each column shows seven 32px options with 2px between them and no colon, and the options use the 12px caption size with `neutral.textHigh`, a `neutral.surfaceHighlight` hover, a `neutral.surfaceDisabled` chip without a border for the current time and a regular weight when selected, which has no hover or pressed color and keeps the default cursor. The dropdown mode keeps its own height and padding. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous TimePicker.
+
 ## 2026-12-04 `9.77.0`
 
 #### 🎉 New features
