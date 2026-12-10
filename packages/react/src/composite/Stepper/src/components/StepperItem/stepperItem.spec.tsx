@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { ThemeProvider } from "@nimbus-ds/styles";
+import { ThemeProvider, icon } from "@nimbus-ds/styles";
 import { StepperItem } from "./StepperItem";
 import { type StepperItemProps } from "./stepperItem.types";
 import { StepperContext } from "../StepperContext";
@@ -327,6 +327,16 @@ describe("GIVEN <Stepper.Item />", () => {
 
     it("THEN a completed step stays in the tab order without those marks", () => {
       makeSut({ step: 0, label: "Completed step" }, 3, 2, 2, jest.fn());
+
+      const stepperItem = screen.getByTestId("stepper-item");
+      expect(stepperItem.getAttribute("tabIndex")).toBe("0");
+      expect(stepperItem).not.toHaveAttribute("aria-disabled");
+      expect(stepperItem).not.toHaveAttribute("aria-current");
+    });
+
+    it("THEN a started step that is not the selected one stays in the tab order without those marks", () => {
+      // The user went back to step 0, so step 1 is started but not selected.
+      makeSut({ step: 1, label: "Started step" }, 3, 1, 0, jest.fn());
 
       const stepperItem = screen.getByTestId("stepper-item");
       expect(stepperItem.getAttribute("tabIndex")).toBe("0");
@@ -669,7 +679,7 @@ describe("GIVEN <Stepper.Item />", () => {
   describe("WHEN a completed step is rendered under a theme", () => {
     type Theme = React.ComponentProps<typeof ThemeProvider>["theme"];
 
-    const completedStepIcon = (theme: Theme) => {
+    const renderCompletedStep = (theme: Theme) => {
       const { container } = render(
         <ThemeProvider theme={theme}>
           <StepperContext.Provider
@@ -679,13 +689,47 @@ describe("GIVEN <Stepper.Item />", () => {
           </StepperContext.Provider>
         </ThemeProvider>
       );
-      return container.querySelector("svg")?.getAttribute("data-icon");
+      return container.querySelector("svg");
     };
+
+    const completedStepIcon = (theme: Theme) =>
+      renderCompletedStep(theme)?.getAttribute("data-icon");
+
+    // The Icon wrapper carries the sprinkle classes of its color prop.
+    const completedStepIconClasses = (theme: Theme) =>
+      Array.from(renderCompletedStep(theme)?.parentElement?.classList ?? []);
+
+    const colorClasses = (color: "currentColor" | "success-textHigh") =>
+      icon.sprinkle({ color, cursor: "inherit" }).split(" ");
 
     it.each<Theme>(["next-norteui", "next-norteui-dark"])(
       "THEN %s shows the plain check",
       (theme) => {
         expect(completedStepIcon(theme)).toBe("check");
+      }
+    );
+
+    it("THEN the two check colors resolve to different classes", () => {
+      expect(colorClasses("currentColor")).not.toEqual(
+        colorClasses("success-textHigh")
+      );
+    });
+
+    it.each<Theme>(["next-norteui", "next-norteui-dark"])(
+      "THEN %s inherits the check color from the completed icon class",
+      (theme) => {
+        expect(completedStepIconClasses(theme)).toEqual(
+          expect.arrayContaining(colorClasses("currentColor"))
+        );
+      }
+    );
+
+    it.each<Theme>(["base", "dark", "next", "next-dark"])(
+      "THEN %s keeps the explicit success.textHigh check color",
+      (theme) => {
+        expect(completedStepIconClasses(theme)).toEqual(
+          expect.arrayContaining(colorClasses("success-textHigh"))
+        );
       }
     );
 

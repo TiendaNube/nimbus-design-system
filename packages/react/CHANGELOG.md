@@ -7,7 +7,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 🎉 New features
 
-- Stepper: In `next-norteui` and `next-norteui-dark` the Stepper follows the Norte UI design, with 8px rounded square steps, a plain check on completed steps, higher contrast pending steps and a focus ring that follows the step, while other themes look the same. ([#709](https://github.com/TiendaNube/nimbus-design-system/pull/709) by [@noecondoleo](https://github.com/noecondoleo))
+- Stepper: In `next-norteui` and `next-norteui-dark` the Stepper follows the Norte UI design, with 8px rounded square steps, a plain check on completed steps, higher contrast pending steps and a focus ring that follows the step, while other themes look the same. The Norte UI look needs `@nimbus-ds/styles` 9.78.0 or later. ([#709](https://github.com/TiendaNube/nimbus-design-system/pull/709) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 

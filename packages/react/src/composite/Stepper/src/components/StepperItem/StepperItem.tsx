@@ -67,7 +67,10 @@ const StepperItem: React.FC<StepperItemProps> = ({
               <CheckCircleIcon size="small" />
             )
           }
-          color="currentColor" // Inherits the theme color from the completed icon class
+          // Norte UI inherits the check color from the completed icon class,
+          // which also changes it on hover. Other themes keep the explicit
+          // color, so they look the same with an older @nimbus-ds/styles.
+          color={norteUi ? "currentColor" : "success-textHigh"}
         />
       );
     }
