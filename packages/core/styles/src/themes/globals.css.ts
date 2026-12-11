@@ -33,6 +33,7 @@ const buttonToneBase = (
   pressedText: vars.colors[tone].textHigh,
   disabledBackground: vars.colors.neutral.surfaceDisabled,
   disabledBorder: vars.colors[tone].surfaceHighlight,
+  focusBorder: vars.colors[tone].interactive,
 });
 
 const surfaceDisabled = colors.neutral["surface-disabled"].value as string;
@@ -317,9 +318,12 @@ export const globalTheme = {
         gap: vars.spacing[2],
       },
       focus: vars.utils.focus,
+      // The AI Buttons used the same ring as the others.
+      aiFocus: vars.utils.focus,
       primary: {
         disabledBackground: vars.colors.neutral.surfaceDisabled,
         disabledBorder: vars.colors.primary.surfaceHighlight,
+        focusBorder: vars.colors.primary.interactiveHover,
       },
       neutral: {
         disabledBackground: vars.colors.neutral.surfaceDisabled,
@@ -331,6 +335,10 @@ export const globalTheme = {
         pressedBorder: vars.colors.neutral.interactivePressed,
         hoverBackground: vars.colors.neutral.surface,
         pressedBackground: vars.colors.neutral.surfaceHighlight,
+        // The transparent Button kept its transparent border on focus and
+        // used the same ring as the others.
+        focusBorder: "transparent",
+        focus: vars.utils.focus,
       },
       danger: {
         background: vars.colors.danger.surface,
@@ -341,16 +349,20 @@ export const globalTheme = {
         pressedText: vars.colors.danger.textLow,
         disabledBackground: vars.colors.neutral.surfaceDisabled,
         disabledBorder: vars.colors.danger.surfaceHighlight,
+        focusBorder: vars.colors.danger.interactive,
       },
       // success and warning are new: same recipe as danger, with their tone.
       success: buttonToneBase("success"),
       warning: buttonToneBase("warning"),
+      aiPrimary: { focus: vars.utils.focus },
       aiSecondary: {
         text: vars.colors.neutral.textHigh,
         background: vars.colors.neutral.background,
         hoverBackground: vars.colors.neutral.surface,
         hoverGlow: vars.colors.aiGenerative.interactiveHover,
         disabledBackground: vars.colors.neutral.surfaceDisabled,
+        // The ai-secondary Button kept its gradient border on focus.
+        focusBorder: "transparent",
       },
     },
     tag: {
