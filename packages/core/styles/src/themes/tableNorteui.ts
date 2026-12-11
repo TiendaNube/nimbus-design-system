@@ -1,5 +1,12 @@
 import { vars } from "./contract.css";
 
+interface TableNorteui {
+  head: { background: string };
+  row: { borderColor: string };
+  cell: { verticalAlign: "middle" };
+  link: { color: string; hoverTextDecoration: "underline" };
+}
+
 /**
  * Table in `next-norteui` and `next-norteui-dark`, as in the Norte UI Figma.
  * Row dividers use neutral.surfaceHighlight, lighter than Figma's
@@ -10,7 +17,7 @@ import { vars } from "./contract.css";
  * appearance each one asks for, a Text inside them follows that color, and they
  * are underlined on hover and when pressed.
  */
-export const tableNorteui = {
+export const tableNorteui: TableNorteui = {
   head: { background: vars.colors.neutral.surface },
   row: { borderColor: vars.colors.neutral.surfaceHighlight },
   cell: { verticalAlign: "middle" },

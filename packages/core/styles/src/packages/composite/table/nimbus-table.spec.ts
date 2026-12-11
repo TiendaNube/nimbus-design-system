@@ -58,12 +58,14 @@ const { captured } = jest.requireMock<{ captured: Captured }>(
   "@vanilla-extract/css"
 );
 
-const tableOf = (themeClassName: string): unknown =>
-  (
-    captured.themeTokens[themeClassName] as
-      | { components?: { table?: unknown } }
-      | undefined
-  )?.components?.table;
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+const tableOf = (themeClassName: string): unknown => {
+  const theme = captured.themeTokens[themeClassName];
+  if (!isRecord(theme) || !isRecord(theme.components)) return undefined;
+  return theme.components.table;
+};
 
 const tableVars = vars.components.table;
 
@@ -160,10 +162,7 @@ describe("GIVEN the Table styles", () => {
     it("THEN the fixed head cells get the same background", () => {
       expect(
         captured.globals[
-          inNorteUi(
-            styles.container__cell_fixed,
-            ` ${styles.container__head} `
-          )
+          inNorteUi(styles.container__cell_fixed, ` ${styles.container__head} `)
         ]
       ).toEqual({ backgroundColor: tableNorteui.head.background });
     });
