@@ -123,7 +123,16 @@ const nextNorteuiDarkTheme = {
         },
       },
     },
-    tabs: tabsNorteui,
+    tabs: {
+      ...tabsNorteui,
+      button: {
+        ...tabsNorteui.button,
+        // On the dark hover and pressed backgrounds primary.interactiveHover
+        // is 3.54:1 and 3.13:1. primary.interactivePressed is 5.34:1 and
+        // 4.71:1.
+        active: { hover: { color: vars.colors.primary.interactivePressed } },
+      },
+    },
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },

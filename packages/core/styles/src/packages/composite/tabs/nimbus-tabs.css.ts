@@ -5,6 +5,9 @@ import { inNorteUi } from "../../../themes/inNorteUi";
 
 const tabsVars = varsThemeBase.components.tabs;
 
+/** Focus indicator that forced-colors mode keeps (it drops box shadows). */
+const FORCED_COLORS_OUTLINE = "2px solid Highlight";
+
 export const container = vanillaStyle({
   borderColor: tabsVars.borderColor,
   borderStyle: "none none solid",
@@ -63,18 +66,32 @@ const button = vanillaStyle({
     [inNorteUi("&")]: {
       lineHeight: varsThemeBase.lineWeight.body.base,
     },
+    // :active keeps the hover color when a tab is pressed without a pointer
+    // over it (touch), so the label stays readable on the pressed background.
     [inNorteUi("&:hover")]: {
+      color: varsThemeBase.colors.neutral.textHigh,
+    },
+    [inNorteUi("&:active")]: {
       color: varsThemeBase.colors.neutral.textHigh,
     },
     // Keyboard focus: a 2px neutral.textLow border drawn inside the tab, so it
     // does not move the label, and a 2px ring in neutral.interactiveHover, one
     // step darker than the Figma neutral/interactive as in the Input. They
-    // replace the browser outline.
+    // replace the browser outline, except in forced-colors mode (see below).
     [inNorteUi("&:focus-visible")]: {
       outline: "none",
       color: varsThemeBase.colors.neutral.textHigh,
       borderRadius: varsThemeBase.shape.border.radius[1],
       boxShadow: `inset 0 0 0 ${varsThemeBase.shape.border.width[2]} ${varsThemeBase.colors.neutral.textLow}, 0 0 0 ${varsThemeBase.shape.border.width[2]} ${varsThemeBase.colors.neutral.interactiveHover}`,
+    },
+  },
+  // Forced-colors mode drops box shadows, so the focused tab gets an outline
+  // back there.
+  "@media": {
+    "(forced-colors: active)": {
+      selectors: {
+        [inNorteUi("&:focus-visible")]: { outline: FORCED_COLORS_OUTLINE },
+      },
     },
   },
 });
@@ -97,10 +114,13 @@ export const container__button = styleVariants({
       },
       selectors: {
         [inNorteUi("&:hover")]: {
-          color: varsThemeBase.colors.primary.interactiveHover,
+          color: tabsVars.button.active.hover.color,
+        },
+        [inNorteUi("&:active")]: {
+          color: tabsVars.button.active.hover.color,
         },
         [inNorteUi("&:focus-visible")]: {
-          color: varsThemeBase.colors.primary.interactiveHover,
+          color: tabsVars.button.active.hover.color,
         },
         // The indicator sits on the divider, as wide as the tab content, with
         // rounded top corners.
@@ -111,10 +131,13 @@ export const container__button = styleVariants({
           borderRadius: `${varsThemeBase.shape.border.radius["0-5"]} ${varsThemeBase.shape.border.radius["0-5"]} 0 0`,
         },
         [inNorteUi("&:hover::before")]: {
-          backgroundColor: varsThemeBase.colors.primary.interactiveHover,
+          backgroundColor: tabsVars.button.active.hover.color,
+        },
+        [inNorteUi("&:active::before")]: {
+          backgroundColor: tabsVars.button.active.hover.color,
         },
         [inNorteUi("&:focus-visible::before")]: {
-          backgroundColor: varsThemeBase.colors.primary.interactiveHover,
+          backgroundColor: tabsVars.button.active.hover.color,
         },
       },
     },

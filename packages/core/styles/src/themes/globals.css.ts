@@ -593,6 +593,8 @@ export const globalTheme = {
         hover: { background: vars.colors.primary.surface },
         pressed: { background: vars.colors.primary.surfaceHighlight },
         focus: { boxShadow: vars.utils.focus },
+        // Only read by the Norte UI rules; other themes keep the rest color.
+        active: { hover: { color: vars.colors.primary.interactive } },
       },
     },
     input: {

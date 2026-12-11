@@ -370,6 +370,7 @@ export const vars = createGlobalThemeContract(
           hover: { background: "" },
           pressed: { background: "" },
           focus: { boxShadow: "" },
+          active: { hover: { color: "" } },
         },
       },
       input: {

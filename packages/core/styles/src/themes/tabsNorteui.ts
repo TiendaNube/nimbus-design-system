@@ -22,5 +22,8 @@ export const tabsNorteui = {
     pressed: { background: vars.colors.neutral.surfaceHighlight },
     // The Norte UI focus is drawn on keyboard focus only (see nimbus-tabs).
     focus: { boxShadow: "none" },
+    // Label and indicator of the active tab on hover, pressed and keyboard
+    // focus.
+    active: { hover: { color: vars.colors.primary.interactiveHover } },
   },
 };
