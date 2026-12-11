@@ -77,6 +77,13 @@ export const button__page = vanillaStyle({
       borderColor: varsThemeBase.colors.primary.interactivePressed,
       color: varsThemeBase.colors.neutral.background,
     },
+    // After :hover (same specificity): while the mouse is held down the page is
+    // still hovered, so without this the Button transparent pressed state is hidden.
+    [inNorteUi("&:active")]: {
+      background: varsThemeBase.components.button.transparent.pressedBackground,
+      borderColor: varsThemeBase.components.button.transparent.pressedBorder,
+      color: varsThemeBase.colors.neutral.textHigh,
+    },
   },
 });
 

@@ -76,10 +76,24 @@ describe("GIVEN the Pagination Norte UI styles", () => {
     const hover = inNorteUi("&:hover");
 
     it("THEN fills a page that is not the current one with primary.interactivePressed", () => {
-      expect(selectorsOf(styles.button__page)).toEqual([hover]);
+      expect(selectorsOf(styles.button__page)).toEqual([
+        hover,
+        inNorteUi("&:active"),
+      ]);
       expect(declarationsOf(styles.button__page, hover)).toMatchObject({
         background: "var(--nimbus-colors-primary-interactivePressed)",
         color: "var(--nimbus-colors-neutral-background)",
+      });
+    });
+
+    it("THEN keeps the Button transparent pressed state on a page, declared after the hover", () => {
+      const active = inNorteUi("&:active");
+      expect(declarationsOf(styles.button__page, active)).toMatchObject({
+        background:
+          "var(--nimbus-components-button-transparent-pressedBackground)",
+        borderColor:
+          "var(--nimbus-components-button-transparent-pressedBorder)",
+        color: "var(--nimbus-colors-neutral-textHigh)",
       });
     });
 
@@ -120,8 +134,21 @@ describe("GIVEN the Pagination Norte UI styles", () => {
       const selectors = selectorsOf(styles.goToPage__desktop);
       expect(selectors).toEqual([inNorteUi("&")]);
       expect(
-        Object.keys(declarationsOf(styles.goToPage__desktop, selectors[0]))
-      ).toEqual(["marginLeft", "gap"]);
+        declarationsOf(styles.goToPage__desktop, selectors[0])
+      ).toMatchObject({
+        marginLeft: "var(--nimbus-spacing-1)",
+        gap: "var(--nimbus-spacing-3)",
+      });
+    });
+  });
+
+  describe("WHEN reading the arrows-only rule", () => {
+    it("THEN removes the gap only under Norte UI", () => {
+      const selectors = selectorsOf(styles.container__arrowsOnly);
+      expect(selectors).toEqual([inNorteUi("&")]);
+      expect(
+        declarationsOf(styles.container__arrowsOnly, selectors[0])
+      ).toMatchObject({ gap: 0 });
     });
   });
 });
