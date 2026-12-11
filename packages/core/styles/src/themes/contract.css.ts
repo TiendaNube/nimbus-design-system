@@ -332,6 +332,29 @@ export const vars = createGlobalThemeContract(
         close: { top: "", right: "", padding: "", borderRadius: "" },
         footer: { paddingTop: "", dividerWidth: "", dividerColor: "" },
       },
+      timePicker: {
+        panel: { padding: "", boxShadow: "" },
+        column: { height: "", gap: "" },
+        divider: { display: "" },
+        option: {
+          minWidth: "",
+          padding: "",
+          fontSize: "",
+          color: "",
+          hover: { backgroundColor: "", color: "" },
+          current: {
+            backgroundColor: "",
+            borderColor: "",
+            hoverBackgroundColor: "",
+          },
+          selected: {
+          fontWeight: "",
+          cursor: "",
+          hoverBackgroundColor: "",
+          pressedBackgroundColor: "",
+        },
+        },
+      },
       fileUploader: {
         borderWidth: "",
         padding: "",

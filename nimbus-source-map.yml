@@ -77,7 +77,7 @@ components:
   - { name: "Stepper", group: "composite", package: "@nimbus-ds/stepper", nested: ["StepperCard", "StepperContext", "StepperItem"], extras: ["src/stepper.definitions.ts"] }
   - { name: "Table", group: "composite", package: "@nimbus-ds/table", nested: ["TableBody", "TableCell", "TableHead", "TableRow"], contexts: ["TableContext"], extras: ["src/Table.definitions.spec.ts", "src/Table.definitions.ts"] }
   - { name: "Tabs", group: "composite", package: "@nimbus-ds/tabs", nested: ["TabsButton", "TabsItem"], extras: ["src/tabs.definitions.ts"] }
-  - { name: "TimePicker", group: "composite", package: "@nimbus-ds/time-picker", nested: ["TimePickerAmPm", "TimePickerColumn", "TimePickerDropdown", "TimePickerOption", "TimePickerScroll"], extras: ["src/hooks/", "src/utils/"] }
+  - { name: "TimePicker", group: "composite", package: "@nimbus-ds/time-picker", nested: ["TimePickerAmPm", "TimePickerColumn", "TimePickerDropdown", "TimePickerOption", "TimePickerScroll"], extras: ["src/hooks/", "src/timePicker.stylesFallback.spec.tsx", "src/utils/"] }
 
 shared:
   helper: { path: "packages/helper", package: "@nimbus-ds/helper" }

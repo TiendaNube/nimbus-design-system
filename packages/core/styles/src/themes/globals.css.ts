@@ -526,6 +526,37 @@ export const globalTheme = {
         dividerColor: vars.colors.neutral.interactive,
       },
     },
+    timePicker: {
+      // Same values the TimePicker had before they were theme-driven, so base,
+      // dark, next and next-dark keep their look. Norte UI overrides them.
+      panel: {
+        padding: `${vars.spacing[1]} ${vars.spacing[2]}`,
+        boxShadow: vars.shadow.level[3],
+      },
+      column: { height: "160px", gap: "0" },
+      divider: { display: "block" },
+      option: {
+        minWidth: "auto",
+        padding: `${vars.spacing[2]} ${vars.spacing[3]}`,
+        fontSize: vars.fontSize.body.base,
+        color: vars.colors.neutral.textLow,
+        hover: {
+          backgroundColor: vars.colors.neutral.surface,
+          color: vars.colors.neutral.textHigh,
+        },
+        current: {
+          backgroundColor: vars.colors.primary.surface,
+          borderColor: vars.colors.primary.surfaceHighlight,
+          hoverBackgroundColor: vars.colors.primary.surfaceHighlight,
+        },
+        selected: {
+          fontWeight: vars.fontWeight.medium,
+          cursor: "pointer",
+          hoverBackgroundColor: vars.colors.primary.interactiveHover,
+          pressedBackgroundColor: vars.colors.primary.interactivePressed,
+        },
+      },
+    },
     fileUploader: {
       // Same values the FileUploader had before they were theme-driven, so
       // base, dark, next and next-dark keep their look: no padding and hover

@@ -10,6 +10,7 @@ import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { stepperNorteui } from "./stepperNorteui";
 import { tabsNorteui } from "./tabsNorteui";
+import { timePickerNorteui } from "./timePickerNorteui";
 import { globalTheme } from "./globals.css";
 import {
   aiInteractiveBorder,
@@ -150,6 +151,7 @@ export const variables = createTheme(vars, {
       // Figma overlay/backdrop: neutral.textHigh at 60%.
       overlay: { backgroundColor: fade(neutralTextHigh, "60%") },
     },
+    timePicker: timePickerNorteui,
     fileUploader: {
       borderWidth: vars.shape.border.width[1],
       padding: vars.spacing[2],
