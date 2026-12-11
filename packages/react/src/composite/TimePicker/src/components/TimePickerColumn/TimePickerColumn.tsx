@@ -95,7 +95,10 @@ export const TimePickerColumn: React.FC<TimePickerColumnProps> = ({
   return (
     <div
       className={
-        isCombined ? classnames.dropdownColumnWrapper : classnames.columnWrapper
+        isCombined
+          ? // Falls back for `@nimbus-ds/styles` <= 9.77.0, which has no such class.
+            classnames.dropdownColumnWrapper ?? classnames.columnWrapper
+          : classnames.columnWrapper
       }
       ref={wrapperRef}
     >
