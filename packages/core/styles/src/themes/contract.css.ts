@@ -20,6 +20,7 @@ const buttonToneColors = {
   pressedText: "",
   disabledBackground: "",
   disabledBorder: "",
+  focusBorder: "",
 };
 
 export const vars = createGlobalThemeContract(
@@ -222,17 +223,18 @@ export const vars = createGlobalThemeContract(
           pressedBackground: "",
           focusBorder: "",
           focus: "",
-          pressedFocus: "",
         },
         danger: buttonToneColors,
         success: buttonToneColors,
         warning: buttonToneColors,
+        aiPrimary: { focus: "" },
         aiSecondary: {
           text: "",
           background: "",
           hoverBackground: "",
           hoverGlow: "",
           disabledBackground: "",
+          focusBorder: "",
         },
       },
       thumbnail: {

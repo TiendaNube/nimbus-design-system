@@ -33,6 +33,7 @@ const buttonToneBase = (
   pressedText: vars.colors[tone].textHigh,
   disabledBackground: vars.colors.neutral.surfaceDisabled,
   disabledBorder: vars.colors[tone].surfaceHighlight,
+  focusBorder: vars.colors[tone].interactive,
 });
 
 const surfaceDisabled = colors.neutral["surface-disabled"].value as string;
@@ -338,8 +339,6 @@ export const globalTheme = {
         // used the same ring as the others.
         focusBorder: "transparent",
         focus: vars.utils.focus,
-        // A focused transparent Button kept the ring while pressed.
-        pressedFocus: vars.utils.focus,
       },
       danger: {
         background: vars.colors.danger.surface,
@@ -350,16 +349,20 @@ export const globalTheme = {
         pressedText: vars.colors.danger.textLow,
         disabledBackground: vars.colors.neutral.surfaceDisabled,
         disabledBorder: vars.colors.danger.surfaceHighlight,
+        focusBorder: vars.colors.danger.interactive,
       },
       // success and warning are new: same recipe as danger, with their tone.
       success: buttonToneBase("success"),
       warning: buttonToneBase("warning"),
+      aiPrimary: { focus: vars.utils.focus },
       aiSecondary: {
         text: vars.colors.neutral.textHigh,
         background: vars.colors.neutral.background,
         hoverBackground: vars.colors.neutral.surface,
         hoverGlow: vars.colors.aiGenerative.interactiveHover,
         disabledBackground: vars.colors.neutral.surfaceDisabled,
+        // The ai-secondary Button kept its gradient border on focus.
+        focusBorder: "transparent",
       },
     },
     tag: {

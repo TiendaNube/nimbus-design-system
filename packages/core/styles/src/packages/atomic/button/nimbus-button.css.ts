@@ -78,7 +78,7 @@ const toneAppearance = (tone: "danger" | "success" | "warning") => ({
     borderColor: varsThemeBase.components.button[tone].disabledBorder,
   },
   ":focus": {
-    borderColor: varsThemeBase.colors[tone].interactive,
+    borderColor: varsThemeBase.components.button[tone].focusBorder,
   },
 });
 
@@ -158,10 +158,10 @@ export const appearance = styleVariants({
         borderColor: "transparent",
       },
       selectors: {
-        // Norte UI drops the focus while the Button is pressed; the other
-        // themes keep their ring.
+        // A focused Button keeps a border while pressed. Norte UI has no
+        // pressed border, so :active alone would clear the focus one.
         "&:focus-visible:active": {
-          boxShadow: varsThemeBase.components.button.transparent.pressedFocus,
+          borderColor: varsThemeBase.colors.neutral.interactivePressed,
         },
       },
     },
@@ -174,7 +174,7 @@ export const appearance = styleVariants({
       color: varsThemeBase.colors.neutral.background,
       transition: `box-shadow ${varsThemeBase.motion.speed.fast} ease`,
       ":focus-visible": {
-        boxShadow: varsThemeBase.components.button.aiFocus,
+        boxShadow: varsThemeBase.components.button.aiPrimary.focus,
       },
       ":hover": {
         background: gradients.aiGenerativeHover,
@@ -205,6 +205,7 @@ export const appearance = styleVariants({
       position: "relative",
       // Before :hover, so the hover glow still wins on a focused Button.
       ":focus-visible": {
+        borderColor: varsThemeBase.components.button.aiSecondary.focusBorder,
         boxShadow: varsThemeBase.components.button.aiFocus,
       },
       ":hover": {

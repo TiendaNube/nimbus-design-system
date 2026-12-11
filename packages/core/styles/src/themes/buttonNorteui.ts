@@ -25,7 +25,13 @@ const buttonToneNorteui = (
   pressedText: vars.colors[tone][text],
   disabledBackground: vars.colors[tone].surfaceDisabled,
   disabledBorder: vars.colors[tone].surfaceDisabled,
+  focusBorder: vars.colors[tone].interactivePressed,
 });
+
+// Figma `focus/focus-state` and `focus/focus-ai`: a 2px ring outside the
+// Button. Each appearance also darkens its 1px border while focused.
+const focusRing = `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.neutral.interactive}`;
+const aiFocusRing = `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.aiGenerative.surfaceHighlight}`;
 
 /**
  * Button values for next-norteui and next-norteui-dark, taken from the
@@ -60,19 +66,17 @@ export const buttonNorteui = (
     radius: vars.shape.border.radius.base,
     gap: vars.spacing[1],
   },
-  // Figma `focus/focus-state` and `focus/focus-ai`: a 2px ring outside the
-  // Button, with no change to its border.
-  focus: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.neutral.interactive}`,
-  aiFocus: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.aiGenerative.surfaceHighlight}`,
+  focus: focusRing,
+  aiFocus: aiFocusRing,
   primary: {
     disabledBackground: vars.colors.primary.surfaceDisabled,
     disabledBorder: vars.colors.primary.surfaceDisabled,
-    focusBorder: vars.colors.primary.interactive,
+    focusBorder: vars.colors.primary.interactivePressed,
   },
   neutral: {
     disabledBackground: vars.colors.neutral.surfaceHighlight,
     disabledBorder: vars.colors.neutral.interactive,
-    focusBorder: vars.colors.neutral.interactive,
+    focusBorder: vars.colors.neutral.interactivePressed,
   },
   transparent: {
     hoverBorder: "transparent",
@@ -80,13 +84,9 @@ export const buttonNorteui = (
     // One step darker than base, as in the Norte UI Figma.
     hoverBackground: vars.colors.neutral.surfaceHighlight,
     pressedBackground: vars.colors.neutral.interactive,
-    // Figma draws the transparent focus as a 2px border inside the Button
-    // instead of the outer ring: the 1px border plus a 1px inset shadow.
-    focusBorder: vars.colors.neutral.interactive,
-    focus: `inset 0 0 0 ${vars.shape.border.width[1]} ${vars.colors.neutral.interactive}`,
-    // A pressed transparent Button shows no focus: the pressed background is
-    // the only state drawn, and `pressedBorder` already clears the border.
-    pressedFocus: "none",
+    // Focused, it looks like the neutral Button: the border and the ring.
+    focusBorder: vars.colors.neutral.interactivePressed,
+    focus: focusRing,
   },
   // danger keeps the white label at rest and hover. When pressed it uses
   // `toneText`, because the dark pressed fill is too light for white.
@@ -96,6 +96,10 @@ export const buttonNorteui = (
   },
   success: buttonToneNorteui("success", toneText),
   warning: buttonToneNorteui("warning", toneText),
+  // ai-primary has no border, so its 1px focus border is an inset shadow.
+  aiPrimary: {
+    focus: `inset 0 0 0 ${vars.shape.border.width[1]} ${vars.colors.aiGenerative.interactivePressed}, ${aiFocusRing}`,
+  },
   aiSecondary: {
     text: vars.colors.aiGenerative.textLow,
     background: vars.colors.aiGenerative.surface,
@@ -104,5 +108,7 @@ export const buttonNorteui = (
     hoverBackground: vars.colors.aiGenerative.surfaceDisabled,
     hoverGlow: aiSecondaryHoverGlow,
     disabledBackground: vars.colors.aiGenerative.surface,
+    // A solid border replaces the gradient one while focused.
+    focusBorder: vars.colors.aiGenerative.textLow,
   },
 });
