@@ -3850,6 +3850,7 @@ __metadata:
   dependencies:
     "@nimbus-ds/webpack": "workspace:^"
   peerDependencies:
+    "@nimbus-ds/styles": "workspace:^"
     react: ^16.8 || ^17.0 || ^18.0 || ^19.0
     react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0
   languageName: unknown

@@ -2,6 +2,15 @@
 
 The Table component allows us to organize data with a tabular structure in a table.
 
+## 2026-12-11 `2.7.0`
+
+#### 🎉 New features
+
+- In the Norte UI themes the Table follows the new design, with a soft neutral head row, lighter row dividers, vertically centered cells, neutral links that are underlined on hover and a neutral pressed row, while the other themes look the same; not a breaking change under Decision 0081, since the Norte UI themes are opt-in. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
+- In the Norte UI themes a background color passed to the head row no longer applies, and enabled links in the body ignore the color they ask for and are underlined on hover and when pressed, keeping their own underline setting at rest. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
+- Rows accept a new neutral background, `neutral-surfaceDisabled`, meant for a selected row. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
+- The Norte UI look needs `@nimbus-ds/styles` 9.79.0 or later, now declared as a peer dependency. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-02-27 `2.6.0`
 
 #### 🎉 New features

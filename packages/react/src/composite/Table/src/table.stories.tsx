@@ -448,7 +448,7 @@ export const withFixedColumns: Story = {
           stickyScrollbar={stickyScrollbar}
         >
           <Table.Head>
-            <Table.Row backgroundColor="primary-surface">
+            <Table.Row backgroundColor="neutral-surface">
               <Table.Cell as="th" column={0}>
                 ID
               </Table.Cell>
@@ -476,13 +476,8 @@ export const withFixedColumns: Story = {
             </Table.Row>
           </Table.Head>
           <Table.Body>
-            {data.map((row, index) => (
-              <Table.Row
-                key={row.id}
-                backgroundColor={
-                  index % 2 === 0 ? "neutral-surface" : "primary-surface"
-                }
-              >
+            {data.map((row) => (
+              <Table.Row key={row.id}>
                 <Table.Cell column={0}>{row.id}</Table.Cell>
                 <Table.Cell column={1}>{row.name}</Table.Cell>
                 <Table.Cell column={2}>{row.email}</Table.Cell>

@@ -9,6 +9,7 @@ import { modalNorteui } from "./modalNorteui";
 import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { stepperNorteui } from "./stepperNorteui";
+import { tableNorteui } from "./tableNorteui";
 import { tabsNorteui } from "./tabsNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -126,6 +127,7 @@ export const variables = createTheme(vars, {
   },
   components: {
     accordion: accordionNorteui,
+    table: { row: tableNorteui.row, cell: tableNorteui.cell },
     avatar: avatarNorteui,
     progressBar: {
       background: vars.colors.neutral.surfaceHighlight,
