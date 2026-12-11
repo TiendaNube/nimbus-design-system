@@ -86,6 +86,12 @@ const Pagination: React.FC<PaginationProps> = ({
     return (
       <Button
         data-testid={`button-pagination-page-${item.pageNumber}`}
+        className={[
+          pagination.classnames.button,
+          item.isCurrent
+            ? pagination.classnames.button__current
+            : pagination.classnames.button__page,
+        ].join(" ")}
         appearance={item.isCurrent ? "primary" : "transparent"}
         aria-current={item.isCurrent ? "page" : undefined}
         onClick={() => onPageChange(Number(item.pageNumber))}
@@ -99,7 +105,13 @@ const Pagination: React.FC<PaginationProps> = ({
     <nav aria-label={texts.navigation}>
       <ul
         {...rest}
-        className={[className, pagination.classnames.container]
+        className={[
+          className,
+          pagination.classnames.container,
+          !showNumbers && !hasGoToPage
+            ? pagination.classnames.container__arrowsOnly
+            : undefined,
+        ]
           .filter(Boolean)
           .join(" ")}
       >
@@ -107,6 +119,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <li className={pagination.classnames.compactOnly}>
             <Button
               data-testid="button-pagination-first"
+              className={pagination.classnames.button}
               aria-label={texts.firstPage}
               appearance="transparent"
               onClick={() => goTo(1)}
@@ -119,6 +132,7 @@ const Pagination: React.FC<PaginationProps> = ({
         <li>
           <Button
             data-testid="button-pagination-prev"
+            className={pagination.classnames.button}
             aria-label={texts.previousPage}
             appearance="transparent"
             onClick={() => goTo(Number(activePage - 1))}
@@ -159,6 +173,10 @@ const Pagination: React.FC<PaginationProps> = ({
               {pageNumber === DOTS && (
                 <Button
                   data-testid="button-pagination-page-dots"
+                  className={[
+                    pagination.classnames.button,
+                    pagination.classnames.button__dots,
+                  ].join(" ")}
                   appearance="transparent"
                   disabled
                 >
@@ -175,6 +193,7 @@ const Pagination: React.FC<PaginationProps> = ({
         <li>
           <Button
             data-testid="button-pagination-next"
+            className={pagination.classnames.button}
             aria-label={texts.nextPage}
             appearance="transparent"
             onClick={() => goTo(Number(activePage + 1))}
@@ -187,6 +206,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <li className={pagination.classnames.compactOnly}>
             <Button
               data-testid="button-pagination-last"
+              className={pagination.classnames.button}
               aria-label={texts.lastPage}
               appearance="transparent"
               onClick={() => goTo(pageCount)}

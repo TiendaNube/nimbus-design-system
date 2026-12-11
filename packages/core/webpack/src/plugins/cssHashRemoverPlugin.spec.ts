@@ -124,4 +124,32 @@ describe("GIVEN the cssHashRemoverPlugin", () => {
       expect(css).toContain("__tid0fo2");
     });
   });
+  describe("WHEN reading the Norte UI Pagination page hover rule", () => {
+    const page = ".nimbus-pagination_button__page__tid0fo4";
+    const current = ".nimbus-pagination_button__current__tid0fo5";
+    // Same shape as the build output: the theme :not() sits before the class,
+    // and the hover rule ends in a single :hover.
+    const hover = (target: string) =>
+      `${norteUi} :not(${norteUi} ${otherTheme} *)${target}:hover{background:red}`;
+
+    it("THEN removes the hash from the page button class", () => {
+      const css = removeHashes(hover(page));
+      expect(css).toContain(".nimbus-pagination_button__page:hover{");
+      expect(css).not.toContain("__tid0fo4");
+    });
+
+    it("THEN removes the hash from the current page class through its hover rule", () => {
+      const css = removeHashes(hover(current));
+      expect(css).toContain(".nimbus-pagination_button__current:hover{");
+      expect(css).not.toContain("__tid0fo5");
+    });
+
+    it("AND keeps the hash when the hover rule ends in :hover:not(:disabled)", () => {
+      // The reason the Pagination hover rules end in a single :hover.
+      const css = removeHashes(
+        `${norteUi} :not(${norteUi} ${otherTheme} *)${page}:hover:not(:disabled){background:red}`
+      );
+      expect(css).toContain("__tid0fo4");
+    });
+  });
 });
