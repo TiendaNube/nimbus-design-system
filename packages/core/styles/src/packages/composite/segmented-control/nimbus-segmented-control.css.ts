@@ -4,6 +4,21 @@ import { inNorteUi } from "../../../themes/inNorteUi";
 
 const { button: buttonVars } = varsThemeBase.components.segmentedControl;
 
+// Forced-colors mode drops box shadows and flattens backgrounds, so the focus
+// ring and the selected segment are drawn with outlines there: focus on the
+// outer edge of the segment, selected on the inner edge, so a focused selected
+// segment shows both.
+const FORCED_COLORS = "(forced-colors: active)";
+const FORCED_COLORS_FOCUS = { outline: "2px solid Highlight" };
+const FORCED_COLORS_SELECTED = {
+  outline: "2px solid Highlight",
+  outlineOffset: "-2px"
+};
+const FORCED_COLORS_SELECTED_FOCUS = {
+  outline: "4px solid Highlight",
+  outlineOffset: "-2px"
+};
+
 /* -------------------------------------------------------------------------------------------------
  * Style
  * -----------------------------------------------------------------------------------------------*/
@@ -20,9 +35,9 @@ const container = style({
       borderWidth: varsThemeBase.shape.border.width[1],
       borderColor: varsThemeBase.colors.neutral.surfaceHighlight,
       // 4px from the outer edge to the segments, with the border inside it.
-      padding: `calc(${varsThemeBase.spacing[1]} - ${varsThemeBase.shape.border.width[1]})`,
-    },
-  },
+      padding: `calc(${varsThemeBase.spacing[1]} - ${varsThemeBase.shape.border.width[1]})`
+    }
+  }
 });
 
 const buttonBase = style({
@@ -49,8 +64,13 @@ const buttonBase = style({
   transition: `background-color ${varsThemeBase.motion.speed.slow} ease, border-color ${varsThemeBase.motion.speed.slow} ease, box-shadow ${varsThemeBase.motion.speed.slow} ease`,
   ":focus-visible": {
     boxShadow: buttonVars.focus.boxShadow,
-    outline: "none",
+    outline: "none"
   },
+  "@media": {
+    [FORCED_COLORS]: {
+      selectors: { "&:focus-visible": FORCED_COLORS_FOCUS }
+    }
+  }
 });
 
 /* -------------------------------------------------------------------------------------------------
@@ -66,19 +86,19 @@ const buttonAppearance = styleVariants({
       outline: "none",
       ":hover": {
         background: buttonVars.default.hover.background,
-        borderColor: varsThemeBase.colors.neutral.interactiveHover,
+        borderColor: varsThemeBase.colors.neutral.interactiveHover
       },
       ":active": {
         borderColor: varsThemeBase.colors.neutral.interactivePressed,
-        background: buttonVars.default.pressed.background,
+        background: buttonVars.default.pressed.background
       },
       ":disabled": {
         background: buttonVars.default.disabled.background,
         color: varsThemeBase.colors.neutral.textDisabled,
         border: "none",
-        cursor: "default",
-      },
-    },
+        cursor: "default"
+      }
+    }
   ],
   selected: [
     buttonBase,
@@ -93,22 +113,28 @@ const buttonAppearance = styleVariants({
       ":hover": {
         background: buttonVars.selected.hover.background,
         borderColor: varsThemeBase.colors.primary.interactiveHover,
-        color: buttonVars.selected.hover.color,
+        color: buttonVars.selected.hover.color
       },
       ":active": {
         background: buttonVars.selected.pressed.background,
         borderColor: varsThemeBase.colors.primary.interactivePressed,
-        color: buttonVars.selected.pressed.color,
+        color: buttonVars.selected.pressed.color
       },
       ":disabled": {
         background: buttonVars.selected.disabled.background,
         color: varsThemeBase.colors.neutral.textDisabled,
         border: "none",
         boxShadow: "none",
-        cursor: "default",
+        cursor: "default"
       },
-    },
-  ],
+      "@media": {
+        [FORCED_COLORS]: {
+          ...FORCED_COLORS_SELECTED,
+          selectors: { "&:focus-visible": FORCED_COLORS_SELECTED_FOCUS }
+        }
+      }
+    }
+  ]
 });
 
 const fullWidthButton = style({
@@ -116,12 +142,12 @@ const fullWidthButton = style({
   justifyContent: "center",
   width: "100%",
   height: buttonVars.fullWidth.height,
-  padding: buttonVars.fullWidth.padding,
+  padding: buttonVars.fullWidth.padding
 });
 
 export const containerStyles = { container };
 
 export const buttonStyles = {
   appearance: buttonAppearance,
-  fullWidth: fullWidthButton,
+  fullWidth: fullWidthButton
 };
