@@ -6,6 +6,7 @@ import { accordionNorteui } from "./accordionNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
+import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { stepperNorteui } from "./stepperNorteui";
 import { globalTheme } from "./globals.css";
@@ -158,6 +159,24 @@ const nextNorteuiDarkTheme = {
         borderColor: vars.colors.neutral.interactive,
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
+    },
+    // No Norte UI dark SegmentedControl design yet: the Norte UI color roles
+    // on the dark palette, without the selected shadow.
+    segmentedControl: {
+      ...segmentedControlNorteui,
+      button: {
+        ...segmentedControlNorteui.button,
+        selected: {
+          ...segmentedControlNorteui.button.selected,
+          // No Norte UI dark design yet: primary.interactive is below 4.5:1 on
+          // the dark primary.surface, so the hovered text keeps the color it
+          // had before.
+          hover: {
+            ...segmentedControlNorteui.button.selected.hover,
+            color: vars.colors.primary.interactiveHover,
+          },
+        },
+      },
     },
     card: {
       borderRadius: vars.shape.border.radius[3],

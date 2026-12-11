@@ -1,6 +1,7 @@
 releases:
   "@nimbus-ds/styles": minor
   "@nimbus-ds/stepper": minor
+  "@nimbus-ds/segmented-control": minor
   "@nimbus-ds/components": minor
 
 declined:
