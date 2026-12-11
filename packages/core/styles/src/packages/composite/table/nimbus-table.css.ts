@@ -9,6 +9,12 @@ import {
   borderRadiusProperties,
 } from "../../../properties";
 import { mediaQueries, varsThemeBase } from "../../../themes";
+import { inNorteUi } from "../../../themes/inNorteUi";
+import { tableNorteui } from "../../../themes/tableNorteui";
+import { styles as linkStyles } from "../../atomic/link/nimbus-link.css";
+import { styles as textStyles } from "../../atomic/text/nimbus-text.css";
+
+const tableVars = varsThemeBase.components.table;
 
 /* -------------------------------------------------------------------------------------------------
  * Style
@@ -46,14 +52,14 @@ const container__body = style({
 });
 
 const container__row = style({
-  borderColor: varsThemeBase.colors.neutral.surface,
+  borderColor: tableVars.row.borderColor,
   borderStyle: "solid",
   borderWidth: `${varsThemeBase.shape.border.width[1]} 0 ${varsThemeBase.shape.border.width[1]} 0`,
   transition: `background-color ${varsThemeBase.motion.speed.fast} ease-in-out`,
 });
 
 const container__cell = style({
-  verticalAlign: "top",
+  verticalAlign: tableVars.cell.verticalAlign,
   boxSizing: "content-box",
 });
 
@@ -71,6 +77,44 @@ globalStyle(`${container__row}:hover ${container__cell_fixed}`, {
 globalStyle(`${container__row}:active ${container__cell_fixed}`, {
   backgroundColor: `var(--nimbus-table-row-bg-active, var(--nimbus-table-row-bg, ${varsThemeBase.colors.neutral.background}))`,
 });
+
+/**
+ * Norte UI head: the row is always neutral.surface. The rule is more specific than the
+ * `backgroundColor` sprinkle of Table.Row, so it wins over its rest, hover and active colors, also
+ * when a consumer (such as DataTable) sets them. Fixed cells paint their own background, so they
+ * get the same color. In the other themes these rules match nothing.
+ */
+globalStyle(inNorteUi(container__row, ` ${container__head} > `), {
+  backgroundColor: tableNorteui.head.background,
+});
+
+globalStyle(inNorteUi(container__cell_fixed, ` ${container__head} `), {
+  backgroundColor: tableNorteui.head.background,
+});
+
+/**
+ * Norte UI links in the body: every enabled Link is neutral.textHigh, whatever `appearance` it
+ * asks for, and is underlined on hover and when pressed. Link has no hover-only underline, so the
+ * rule lives here; it is more specific than the Link appearance and `textDecoration` classes.
+ */
+const bodyLink = `${linkStyles.base}:not(:disabled)`;
+
+globalStyle(inNorteUi(bodyLink, ` ${container__body} `), {
+  color: tableNorteui.link.color,
+});
+
+/** A Text inside the link follows the link color instead of its own `color`. */
+globalStyle(
+  inNorteUi(`${bodyLink} ${textStyles.base}`, ` ${container__body} `),
+  { color: "inherit" }
+);
+
+globalStyle(
+  [`${bodyLink}:hover`, `${bodyLink}:active`]
+    .map((link) => inNorteUi(link, ` ${container__body} `))
+    .join(", "),
+  { textDecoration: tableNorteui.link.hoverTextDecoration }
+);
 
 /* -------------------------------------------------------------------------------------------------
  * Fixed columns dividers
@@ -192,6 +236,8 @@ const tableRowBackgroundColorProperties = {
   transparent: "transparent",
   "neutral-background": backgroundColorProperties["neutral-background"],
   "neutral-surface": backgroundColorProperties["neutral-surface"],
+  "neutral-surfaceDisabled":
+    backgroundColorProperties["neutral-surfaceDisabled"],
   "neutral-surfaceHighlight":
     backgroundColorProperties["neutral-surfaceHighlight"],
   "primary-surface": backgroundColorProperties["primary-surface"],

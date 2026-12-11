@@ -6,6 +6,7 @@ import { accordionNorteui } from "./accordionNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
+import { tableNorteui } from "./tableNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -123,6 +124,7 @@ export const variables = createTheme(vars, {
   },
   components: {
     accordion: accordionNorteui,
+    table: { row: tableNorteui.row, cell: tableNorteui.cell },
     avatar: avatarNorteui,
     progressBar: {
       background: vars.colors.neutral.surfaceHighlight,

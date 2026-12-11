@@ -1,7 +1,45 @@
 import React, { useMemo } from "react";
-import { table } from "@nimbus-ds/styles";
+import { table, useTheme } from "@nimbus-ds/styles";
 
 import { type TableRowProps } from "./tableRow.types";
+
+type RowBackgroundColor = NonNullable<TableRowProps["backgroundColor"]>;
+
+const defaultBackgroundColor: RowBackgroundColor = {
+  rest: "neutral-background",
+  active: "primary-surface",
+  hover: "neutral-surface",
+};
+
+/** Norte UI keeps every row state neutral: the pressed row is not primary. */
+const norteUiActive = "neutral-surfaceDisabled";
+
+const norteUiBackgroundColor: RowBackgroundColor = {
+  ...defaultBackgroundColor,
+  active: norteUiActive,
+};
+
+/**
+ * The row background for the current theme. Without the prop, each theme uses its default. In
+ * Norte UI a background given per state without a pressed color gets the neutral pressed one; a
+ * single color for every state, or an explicit pressed color, is kept as given.
+ */
+const resolveBackgroundColor = (
+  backgroundColor: TableRowProps["backgroundColor"],
+  isNorteUi: boolean
+): RowBackgroundColor => {
+  if (backgroundColor === undefined) {
+    return isNorteUi ? norteUiBackgroundColor : defaultBackgroundColor;
+  }
+  if (
+    isNorteUi &&
+    typeof backgroundColor === "object" &&
+    backgroundColor.active === undefined
+  ) {
+    return { ...backgroundColor, active: norteUiActive };
+  }
+  return backgroundColor;
+};
 
 const TableRow: React.FC<TableRowProps> = ({
   className,
@@ -9,13 +47,17 @@ const TableRow: React.FC<TableRowProps> = ({
   children,
   id,
   onClick,
-  backgroundColor = {
-    rest: "neutral-background",
-    active: "primary-surface",
-    hover: "neutral-surface",
-  },
+  backgroundColor: backgroundColorProp,
   ...rest
 }: TableRowProps) => {
+  const { currentTheme } = useTheme();
+  const isNorteUi =
+    currentTheme === "next-norteui" || currentTheme === "next-norteui-dark";
+  const backgroundColor = useMemo(
+    () => resolveBackgroundColor(backgroundColorProp, isNorteUi),
+    [backgroundColorProp, isNorteUi]
+  );
+
   const {
     className: classNameStyles,
     style,
