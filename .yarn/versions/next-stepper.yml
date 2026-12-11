@@ -1,11 +1,13 @@
 releases:
-  "@nimbus-ds/components": minor
   "@nimbus-ds/styles": minor
+  "@nimbus-ds/stepper": minor
+  "@nimbus-ds/segmented-control": minor
+  "@nimbus-ds/components": minor
+  "@nimbus-ds/tabs": minor
   "@nimbus-ds/table": minor
 
 declined:
   - nimbus-design-system
   - "@nimbus-ds/combobox"
   - "@nimbus-ds/split-button"
-  - "@nimbus-ds/stepper"
   - "@nimbus-ds/time-picker"

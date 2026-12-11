@@ -6,8 +6,11 @@ import { accordionNorteui } from "./accordionNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
-import { tableNorteui } from "./tableNorteui";
+import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
+import { stepperNorteui } from "./stepperNorteui";
+import { tableNorteui } from "./tableNorteui";
+import { tabsNorteui } from "./tabsNorteui";
 import { globalTheme } from "./globals.css";
 import {
   createAiGenerativeGradientsNorteui,
@@ -105,6 +108,34 @@ const nextNorteuiDarkTheme = {
       background: vars.colors.neutral.surfaceHighlight,
     },
     slider: sliderNorteui,
+    stepper: {
+      ...stepperNorteui,
+      icon: {
+        ...stepperNorteui.icon,
+        // On the dark neutral.surfaceHighlight the neutral.textLow number is
+        // 2.71:1. neutral.surface brings it to 4.6:1.
+        pending: {
+          ...stepperNorteui.icon.pending,
+          background: vars.colors.neutral.surface,
+        },
+        // The dark hover and pressed fills are light greens, where
+        // success.textLow is 1.57:1. success.surface is 7.7:1 or more.
+        completed: {
+          ...stepperNorteui.icon.completed,
+          hover: { color: vars.colors.success.surface },
+        },
+      },
+    },
+    tabs: {
+      ...tabsNorteui,
+      button: {
+        ...tabsNorteui.button,
+        // On the dark hover and pressed backgrounds primary.interactiveHover
+        // is 3.54:1 and 3.13:1. primary.interactivePressed is 5.34:1 and
+        // 4.71:1.
+        active: { hover: { color: vars.colors.primary.interactivePressed } },
+      },
+    },
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },
@@ -141,6 +172,24 @@ const nextNorteuiDarkTheme = {
         borderColor: vars.colors.neutral.interactive,
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
+    },
+    // No Norte UI dark SegmentedControl design yet: the Norte UI color roles
+    // on the dark palette, without the selected shadow.
+    segmentedControl: {
+      ...segmentedControlNorteui,
+      button: {
+        ...segmentedControlNorteui.button,
+        selected: {
+          ...segmentedControlNorteui.button.selected,
+          // No Norte UI dark design yet: primary.interactive is below 4.5:1 on
+          // the dark primary.surface, so the hovered text keeps the color it
+          // had before.
+          hover: {
+            ...segmentedControlNorteui.button.selected.hover,
+            color: vars.colors.primary.interactiveHover,
+          },
+        },
+      },
     },
     card: {
       borderRadius: vars.shape.border.radius[3],
