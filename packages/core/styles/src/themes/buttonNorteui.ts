@@ -60,10 +60,14 @@ export const buttonNorteui = (
     radius: vars.shape.border.radius.base,
     gap: vars.spacing[1],
   },
-  focus: `0 0 0 2px ${vars.colors.neutral.textLow}`,
+  // Figma `focus/focus-state` and `focus/focus-ai`: a 2px ring outside the
+  // Button, with no change to its border.
+  focus: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.neutral.interactive}`,
+  aiFocus: `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.aiGenerative.surfaceHighlight}`,
   primary: {
     disabledBackground: vars.colors.primary.surfaceDisabled,
     disabledBorder: vars.colors.primary.surfaceDisabled,
+    focusBorder: vars.colors.primary.interactive,
   },
   neutral: {
     disabledBackground: vars.colors.neutral.surfaceHighlight,
@@ -76,6 +80,10 @@ export const buttonNorteui = (
     // One step darker than base, as in the Norte UI Figma.
     hoverBackground: vars.colors.neutral.surfaceHighlight,
     pressedBackground: vars.colors.neutral.interactive,
+    // Figma draws the transparent focus as a 2px border inside the Button
+    // instead of the outer ring: the 1px border plus a 1px inset shadow.
+    focusBorder: vars.colors.neutral.interactive,
+    focus: `inset 0 0 0 ${vars.shape.border.width[1]} ${vars.colors.neutral.interactive}`,
   },
   // danger keeps the white label at rest and hover. When pressed it uses
   // `toneText`, because the dark pressed fill is too light for white.

@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-11 `9.78.1`
+
+#### 🐛 Bug fixes
+
+- Button: In `next-norteui` and `next-norteui-dark` the focus follows the Norte UI Figma. The ring goes from 2px `neutral.textLow` to 2px `neutral.interactive`, and to 2px `aiGenerative.surfaceHighlight` on `ai-primary` and `ai-secondary`. The focused `primary` border stays `primary.interactive` instead of `primary.interactiveHover`. `transparent` draws a 2px `neutral.interactive` border inside the Button (its 1px border plus a 1px inset shadow) instead of the outer ring. Adds the `components.button.aiFocus`, `components.button.primary.focusBorder`, `components.button.transparent.focusBorder` and `components.button.transparent.focus` theme values for this; in `base`, `dark`, `next` and `next-dark` they reference what the Button already used, so it looks the same there. ([#724](https://github.com/TiendaNube/nimbus-design-system/pull/724) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-09 `9.78.0`
 
 #### 🎉 New features

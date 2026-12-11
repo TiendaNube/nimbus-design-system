@@ -204,7 +204,12 @@ export const vars = createGlobalThemeContract(
         medium: { height: "", padding: "", radius: "" },
         large: { height: "", padding: "", radius: "", gap: "" },
         focus: "",
-        primary: { disabledBackground: "", disabledBorder: "" },
+        aiFocus: "",
+        primary: {
+          disabledBackground: "",
+          disabledBorder: "",
+          focusBorder: "",
+        },
         neutral: {
           disabledBackground: "",
           disabledBorder: "",
@@ -215,6 +220,8 @@ export const vars = createGlobalThemeContract(
           pressedBorder: "",
           hoverBackground: "",
           pressedBackground: "",
+          focusBorder: "",
+          focus: "",
         },
         danger: buttonToneColors,
         success: buttonToneColors,

@@ -3,6 +3,12 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-12-11 `5.72.1`
+
+#### 🐛 Bug fixes
+
+- Button: In `next-norteui` and `next-norteui-dark` the focus follows the Norte UI Figma: a 2px `neutral.interactive` ring (2px `aiGenerative.surfaceHighlight` on `ai-primary` and `ai-secondary`), a `primary` border that stays `primary.interactive`, and a 2px `neutral.interactive` inner border instead of the outer ring on `transparent`. `base`, `dark`, `next` and `next-dark` are unchanged. The new focus needs `@nimbus-ds/styles` 9.78.1 or later. ([#724](https://github.com/TiendaNube/nimbus-design-system/pull/724) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-09 `5.72.0`
 
 #### 🎉 New features
