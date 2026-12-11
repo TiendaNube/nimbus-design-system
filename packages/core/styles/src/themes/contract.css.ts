@@ -342,6 +342,33 @@ export const vars = createGlobalThemeContract(
         disabled: { background: "", borderColor: "" },
         overlay: { borderWidth: "" },
       },
+      segmentedControl: {
+        button: {
+          height: "",
+          padding: "",
+          borderRadius: "",
+          borderWidth: "",
+          fontSize: "",
+          lineHeight: "",
+          fontWeight: "",
+          focus: { boxShadow: "" },
+          fullWidth: { height: "", padding: "" },
+          default: {
+            background: "",
+            hover: { background: "" },
+            pressed: { background: "" },
+            disabled: { background: "" },
+          },
+          selected: {
+            background: "",
+            boxShadow: "",
+            hover: { background: "", color: "" },
+            pressed: { background: "", color: "" },
+            disabled: { background: "" },
+          },
+        },
+        skeleton: { height: "", borderRadius: "" },
+      },
       card: {
         borderRadius: "",
         boxShadow: "",
