@@ -13,9 +13,9 @@ export const timePickerNorteui = {
     // Figma shadow-light/level-2: a 2px outline in neutral.interactiveHover.
     boxShadow: `0px 0px 2px 0px ${vars.colors.neutral.interactiveHover}`
   },
-  // The Figma column height: 7 x 32px options. With the 2px gaps the seventh
-  // option is cut off, which shows that the list scrolls.
-  column: { height: "224px", gap: vars.spacing["0-5"] },
+  // Seven 32px options plus six 2px gaps (7 x 32 + 6 x 2), so the seventh
+  // option is not cut off.
+  column: { height: "236px", gap: vars.spacing["0-5"] },
   divider: { display: "none" },
   option: {
     minWidth: vars.spacing[8],

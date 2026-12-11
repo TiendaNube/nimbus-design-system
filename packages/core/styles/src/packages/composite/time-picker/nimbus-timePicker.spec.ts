@@ -92,7 +92,7 @@ describe("GIVEN the TimePicker theme values", () => {
           padding: vars.spacing[3],
           boxShadow: `0px 0px 2px 0px ${vars.colors.neutral.interactiveHover}`,
         },
-        column: { height: "224px", gap: vars.spacing["0-5"] },
+        column: { height: "236px", gap: vars.spacing["0-5"] },
         divider: { display: "none" },
         option: {
           minWidth: vars.spacing[8],
