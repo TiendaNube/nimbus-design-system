@@ -6,8 +6,10 @@ import { accordionNorteui } from "./accordionNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
+import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { stepperNorteui } from "./stepperNorteui";
+import { tabsNorteui } from "./tabsNorteui";
 import { timePickerNorteui } from "./timePickerNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -131,6 +133,7 @@ export const variables = createTheme(vars, {
     },
     slider: sliderNorteui,
     stepper: stepperNorteui,
+    tabs: tabsNorteui,
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },
@@ -169,6 +172,17 @@ export const variables = createTheme(vars, {
         borderColor: vars.components.input.disabled.borderColor,
       },
       overlay: { borderWidth: vars.shape.border.width[1] },
+    },
+    segmentedControl: {
+      ...segmentedControlNorteui,
+      button: {
+        ...segmentedControlNorteui.button,
+        selected: {
+          ...segmentedControlNorteui.button.selected,
+          // Shadow level 2 with the Norte UI interactiveHover, as in the Card.
+          boxShadow: `0px 0px 2px 0px ${vars.colors.neutral.interactiveHover}`,
+        },
+      },
     },
     card: {
       borderRadius: vars.shape.border.radius[3],
