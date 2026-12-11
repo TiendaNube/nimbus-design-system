@@ -7,6 +7,7 @@ import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
 import { sliderNorteui } from "./sliderNorteui";
+import { stepperNorteui } from "./stepperNorteui";
 import { timePickerNorteui } from "./timePickerNorteui";
 import { globalTheme } from "./globals.css";
 import {
@@ -129,6 +130,7 @@ export const variables = createTheme(vars, {
       background: vars.colors.neutral.surfaceHighlight,
     },
     slider: sliderNorteui,
+    stepper: stepperNorteui,
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },

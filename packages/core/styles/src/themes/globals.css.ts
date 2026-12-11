@@ -587,6 +587,28 @@ export const globalTheme = {
       boxShadow: vars.shadow.level[2],
       padding: { base: vars.spacing[4] },
     },
+    stepper: {
+      // Same shape, colors and focus ring the Stepper had before they were
+      // theme-driven, so base, dark, next and next-dark keep their look.
+      // Norte UI overrides them.
+      icon: {
+        borderRadius: vars.shape.border.radius.full,
+        pending: {
+          background: vars.colors.neutral.surfaceDisabled,
+          color: vars.colors.neutral.textDisabled,
+        },
+        completed: {
+          color: vars.colors.success.textHigh,
+          // Only read by the Norte UI rules; other themes keep the rest color.
+          hover: { color: vars.colors.success.textHigh },
+        },
+        started: {
+          focus: { background: vars.colors.neutral.surfaceDisabled },
+        },
+        focus: { boxShadow: vars.utils.focus },
+      },
+      label: { pending: { color: vars.colors.neutral.interactiveHover } },
+    },
     input: {
       // References the theme's own values so base, dark, next and next-dark
       // keep the exact Input look they had: hover keeps the rest border and the
