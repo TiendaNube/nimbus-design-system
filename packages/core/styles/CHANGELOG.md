@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-09 `9.78.0`
+
+#### 🎉 New features
+
+- Stepper: Adds the `components.stepper` theme values (step radius, pending background and colors, completed color and its hover color, focus ring) and rules that only match under a Norte UI theme: the item drops the browser outline, every focused step draws the ring on its icon (an outline in forced-colors mode), a hovered or pressed completed step takes the hover check color and the current label is medium weight. Other themes look the same. ([#709](https://github.com/TiendaNube/nimbus-design-system/pull/709) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-04 `9.77.0`
 
 #### 🎉 New features
