@@ -6,7 +6,9 @@ The Table component allows us to organize data with a tabular structure in a tab
 
 #### 🎉 New features
 
-- In `next-norteui` and `next-norteui-dark` the pressed row is `neutral-surfaceDisabled` instead of `primary-surface`, also when `Table.Row` gets a `backgroundColor` per state without a pressed color; an explicit pressed color, or a single color for every state, is kept. `Table.Row` accepts `backgroundColor="neutral-surfaceDisabled"`, meant for a selected row. `@nimbus-ds/styles` is now a peer dependency, and the Norte UI look needs 9.79.0 or later. The other themes do not change. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the previous pressed row. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
+- In the Norte UI themes the Table follows the new design, with a soft neutral head row, lighter row dividers, vertically centered cells, neutral links that are underlined on hover and a neutral pressed row, while the other themes look the same; not a breaking change under Decision 0081, since the Norte UI themes are opt-in. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
+- Rows accept a new neutral background, `neutral-surfaceDisabled`, meant for a selected row. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
+- The Norte UI look needs `@nimbus-ds/styles` 9.79.0 or later, now declared as a peer dependency. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-02-27 `2.6.0`
 
