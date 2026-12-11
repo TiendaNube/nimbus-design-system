@@ -222,6 +222,7 @@ export const vars = createGlobalThemeContract(
           pressedBackground: "",
           focusBorder: "",
           focus: "",
+          pressedFocus: "",
         },
         danger: buttonToneColors,
         success: buttonToneColors,

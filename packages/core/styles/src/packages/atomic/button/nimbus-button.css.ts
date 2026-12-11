@@ -157,6 +157,13 @@ export const appearance = styleVariants({
         background: "transparent",
         borderColor: "transparent",
       },
+      selectors: {
+        // Norte UI drops the focus while the Button is pressed; the other
+        // themes keep their ring.
+        "&:focus-visible:active": {
+          boxShadow: varsThemeBase.components.button.transparent.pressedFocus,
+        },
+      },
     },
   ],
   "ai-primary": [

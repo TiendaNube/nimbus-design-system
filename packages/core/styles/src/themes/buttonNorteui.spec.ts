@@ -36,4 +36,11 @@ describe("GIVEN the Norte UI Button theme values", () => {
       );
     });
   });
+
+  describe("WHEN a focused transparent Button is pressed", () => {
+    it("THEN it shows no focus: no shadow and a transparent border", () => {
+      expect(button.transparent.pressedFocus).toBe("none");
+      expect(button.transparent.pressedBorder).toBe("transparent");
+    });
+  });
 });

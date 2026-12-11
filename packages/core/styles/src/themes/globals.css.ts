@@ -338,6 +338,8 @@ export const globalTheme = {
         // used the same ring as the others.
         focusBorder: "transparent",
         focus: vars.utils.focus,
+        // A focused transparent Button kept the ring while pressed.
+        pressedFocus: vars.utils.focus,
       },
       danger: {
         background: vars.colors.danger.surface,

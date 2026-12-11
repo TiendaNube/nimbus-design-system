@@ -84,6 +84,9 @@ export const buttonNorteui = (
     // instead of the outer ring: the 1px border plus a 1px inset shadow.
     focusBorder: vars.colors.neutral.interactive,
     focus: `inset 0 0 0 ${vars.shape.border.width[1]} ${vars.colors.neutral.interactive}`,
+    // A pressed transparent Button shows no focus: the pressed background is
+    // the only state drawn, and `pressedBorder` already clears the border.
+    pressedFocus: "none",
   },
   // danger keeps the white label at rest and hover. When pressed it uses
   // `toneText`, because the dark pressed fill is too light for white.
