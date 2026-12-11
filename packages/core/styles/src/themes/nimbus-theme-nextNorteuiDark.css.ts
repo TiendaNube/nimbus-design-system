@@ -9,6 +9,7 @@ import { modalNorteui } from "./modalNorteui";
 import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { stepperNorteui } from "./stepperNorteui";
+import { tabsNorteui } from "./tabsNorteui";
 import { globalTheme } from "./globals.css";
 import {
   createAiGenerativeGradientsNorteui,
@@ -121,6 +122,16 @@ const nextNorteuiDarkTheme = {
           ...stepperNorteui.icon.completed,
           hover: { color: vars.colors.success.surface },
         },
+      },
+    },
+    tabs: {
+      ...tabsNorteui,
+      button: {
+        ...tabsNorteui.button,
+        // On the dark hover and pressed backgrounds primary.interactiveHover
+        // is 3.54:1 and 3.13:1. primary.interactivePressed is 5.34:1 and
+        // 4.71:1.
+        active: { hover: { color: vars.colors.primary.interactivePressed } },
       },
     },
     list: {

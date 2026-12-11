@@ -384,6 +384,22 @@ export const vars = createGlobalThemeContract(
         },
         label: { pending: { color: "" } },
       },
+      tabs: {
+        borderWidth: "",
+        borderColor: "",
+        button: {
+          maxHeight: "",
+          paddingTop: "",
+          paddingBottom: "",
+          paddingX: "",
+          borderRadius: "",
+          color: "",
+          hover: { background: "" },
+          pressed: { background: "" },
+          focus: { boxShadow: "" },
+          active: { hover: { color: "" } },
+        },
+      },
       input: {
         height: "",
         padding: "",

@@ -619,6 +619,25 @@ export const globalTheme = {
       },
       label: { pending: { color: vars.colors.neutral.interactiveHover } },
     },
+    tabs: {
+      // Same values the Tabs had before they were theme-driven, so base, dark,
+      // next and next-dark keep their look. Norte UI overrides them.
+      borderWidth: vars.shape.border.width[2],
+      borderColor: vars.colors.neutral.surfaceHighlight,
+      button: {
+        maxHeight: "32px",
+        paddingTop: vars.spacing[2],
+        paddingBottom: vars.spacing[2],
+        paddingX: vars.spacing[6],
+        borderRadius: vars.shape.border.radius[1],
+        color: vars.colors.neutral.textHigh,
+        hover: { background: vars.colors.primary.surface },
+        pressed: { background: vars.colors.primary.surfaceHighlight },
+        focus: { boxShadow: vars.utils.focus },
+        // Only read by the Norte UI rules; other themes keep the rest color.
+        active: { hover: { color: vars.colors.primary.interactive } },
+      },
+    },
     input: {
       // References the theme's own values so base, dark, next and next-dark
       // keep the exact Input look they had: hover keeps the rest border and the

@@ -9,6 +9,7 @@ import { modalNorteui } from "./modalNorteui";
 import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
 import { stepperNorteui } from "./stepperNorteui";
+import { tabsNorteui } from "./tabsNorteui";
 import { globalTheme } from "./globals.css";
 import {
   aiInteractiveBorder,
@@ -131,6 +132,7 @@ export const variables = createTheme(vars, {
     },
     slider: sliderNorteui,
     stepper: stepperNorteui,
+    tabs: tabsNorteui,
     list: {
       markerColor: vars.colors.neutral.textDisabled,
     },

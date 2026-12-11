@@ -3,6 +3,7 @@ releases:
   "@nimbus-ds/stepper": minor
   "@nimbus-ds/segmented-control": minor
   "@nimbus-ds/components": minor
+  "@nimbus-ds/tabs": minor
 
 declined:
   - nimbus-design-system
