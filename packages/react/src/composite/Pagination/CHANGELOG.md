@@ -7,7 +7,7 @@ The Pagination component allows us to navigate between a very large list of entr
 #### 🎉 New features
 
 - In `next-norteui` and `next-norteui-dark` the default buttons and spacing follow the Norte UI design, with a new hover fill on the pages that are not the current one, while other themes look the same. ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
-- Declares `@nimbus-ds/styles` as a peer dependency, because the Norte UI look needs version 9.78.0 or later. ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
+- Declares `@nimbus-ds/styles` as a peer dependency, because the Norte UI look needs version 9.79.0 or later. ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-10-05 `2.6.0`
 
