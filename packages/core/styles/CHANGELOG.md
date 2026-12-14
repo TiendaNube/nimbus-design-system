@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-11 `9.79.0`
+
+#### 🎉 New features
+
+- Table: Adds the `components.table` theme values (row divider color and cell vertical alignment), `neutral-surfaceDisabled` as a row `backgroundColor`, and rules that only match under a Norte UI theme and follow the closest theme class, as in Card and Modal. A `base` theme adds no class, so one nested inside Norte UI still gets these rules. In `base`, `dark`, `next` and `next-dark` outside a Norte UI theme the values reference the current Table ones and the rules match nothing, so the Table looks exactly as before. In `next-norteui` and `next-norteui-dark` the row dividers are `neutral.surfaceHighlight`, cell content is centered vertically, and the head row is always `neutral.surface`: it has no hover or pressed color and wins over the `backgroundColor` passed to the head row. Also under Norte UI, every enabled `Link` inside the table body is `neutral.textHigh` whatever `appearance` it asks for, a `Text` inside that link takes the link color instead of its own `color`, and the link is underlined on hover and when pressed even with `textDecoration="none"`. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in. `dark`, `next` and `next-dark` keep the exact previous Table, and `base` does too unless a Norte UI theme wraps it. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-09 `9.78.0`
 
 #### 🎉 New features
