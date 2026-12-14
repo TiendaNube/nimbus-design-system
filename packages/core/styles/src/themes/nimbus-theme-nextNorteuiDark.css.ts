@@ -11,6 +11,7 @@ import { sliderNorteui } from "./sliderNorteui";
 import { stepperNorteui } from "./stepperNorteui";
 import { tableNorteui } from "./tableNorteui";
 import { tabsNorteui } from "./tabsNorteui";
+import { timePickerNorteui } from "./timePickerNorteui";
 import { globalTheme } from "./globals.css";
 import {
   createAiGenerativeGradientsNorteui,
@@ -151,6 +152,7 @@ const nextNorteuiDarkTheme = {
       boxShadow: globalTheme.components.modal.boxShadow,
       overlay: globalTheme.components.modal.overlay,
     },
+    timePicker: timePickerNorteui,
     // No Norte UI dark FileUploader design yet: the Norte UI color roles on
     // the dark palette. Input keeps its default dark colors here, so the
     // borders name the colors instead of reusing components.input.
