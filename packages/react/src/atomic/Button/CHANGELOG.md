@@ -6,7 +6,7 @@ The Button component allows us to initiate actions, make state or page changes.
 
 #### 🐛 Bug fixes
 
-- In `next-norteui` and `next-norteui-dark` the focus follows the Norte UI Figma: a 2px `neutral.interactive` ring (2px `aiGenerative.surfaceHighlight` on `ai-primary` and `ai-secondary`) and a darker 1px border, the `interactivePressed` of each appearance (`neutral.interactivePressed` on `transparent`, a solid `aiGenerative.textLow` on `ai-secondary`). `base`, `dark`, `next` and `next-dark` are unchanged. The new focus needs `@nimbus-ds/styles` 9.79.0 or later. ([#724](https://github.com/TiendaNube/nimbus-design-system/pull/724) by [@noecondoleo](https://github.com/noecondoleo))
+- In `next-norteui` and `next-norteui-dark` the focused Button follows the Norte UI Figma with a 2px `neutral.interactive` ring (`aiGenerative.surfaceHighlight` on the AI appearances) and a darker 1px border, which needs `@nimbus-ds/styles` 9.79.0 or later and leaves `base`, `dark`, `next` and `next-dark` unchanged. ([#724](https://github.com/TiendaNube/nimbus-design-system/pull/724) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-27 `2.13.1`
 
