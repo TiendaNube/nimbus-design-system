@@ -4,3 +4,5 @@ declined:
   - "@nimbus-ds/components"
   - "@nimbus-ds/pagination"
   - "@nimbus-ds/segmented-control"
+  - "@nimbus-ds/tabs"
+  - "@nimbus-ds/time-picker"
