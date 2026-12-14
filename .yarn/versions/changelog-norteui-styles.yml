@@ -1,0 +1,6 @@
+declined:
+  - nimbus-design-system
+  - "@nimbus-ds/styles"
+  - "@nimbus-ds/components"
+  - "@nimbus-ds/pagination"
+  - "@nimbus-ds/segmented-control"
