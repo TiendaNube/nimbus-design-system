@@ -6,7 +6,7 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 
 #### 🎉 New features
 
-- SplitButton: Adds the `components.splitButton` theme values (height, padding of each button, focus ring and border, and disabled colors). In `next-norteui` and `next-norteui-dark` both buttons are 28px tall with the 6px Button radius, the primary button uses the Norte UI padding, the focus is a 2px `neutral.interactive` ring outside the button with a 1px `primary.interactivePressed` border, and disabled uses the disabled primary Button fill with no separator. Other themes look the same. ([#733](https://github.com/TiendaNube/nimbus-design-system/pull/733) by [@noecondoleo](https://github.com/noecondoleo))
+- SplitButton: Adds the `components.splitButton` theme values (height, padding of each button, focus ring and border, and disabled colors). In `next-norteui` and `next-norteui-dark` both buttons are 28px tall with the 6px Button radius, the primary button uses the Norte UI padding, the focus is a 2px `neutral.interactive` ring outside the button with a 1px `primary.interactivePressed` border, and disabled uses the disabled primary Button fill with no separator. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the look of the previous SplitButton. ([#733](https://github.com/TiendaNube/nimbus-design-system/pull/733) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-11 `9.79.0`
 

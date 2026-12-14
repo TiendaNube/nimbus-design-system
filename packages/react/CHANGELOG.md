@@ -7,7 +7,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 🎉 New features
 
-- SplitButton: In `next-norteui` and `next-norteui-dark` the SplitButton follows the Norte UI design, with 28px tall buttons, the 6px Button radius, tighter padding, a 2px `neutral.interactive` focus ring with a darker 1px border, and the disabled primary Button fill, while other themes look the same. The Norte UI look needs `@nimbus-ds/styles` 9.80.0 or later. ([#733](https://github.com/TiendaNube/nimbus-design-system/pull/733) by [@noecondoleo](https://github.com/noecondoleo))
+- SplitButton: In `next-norteui` and `next-norteui-dark` the SplitButton follows the Norte UI design, with 28px tall buttons, the 6px Button radius, tighter padding, a 2px `neutral.interactive` focus ring with a darker 1px border, and the disabled primary Button fill. The Norte UI look needs `@nimbus-ds/styles` 9.80.0 or later. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the look of the previous SplitButton. ([#733](https://github.com/TiendaNube/nimbus-design-system/pull/733) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-11 `5.73.0`
 
