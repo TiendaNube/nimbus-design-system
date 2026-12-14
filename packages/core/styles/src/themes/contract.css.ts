@@ -401,6 +401,13 @@ export const vars = createGlobalThemeContract(
         boxShadow: "",
         padding: { base: "" },
       },
+      splitButton: {
+        height: "",
+        primary: { padding: "" },
+        secondary: { padding: "" },
+        focus: { boxShadow: "", borderColor: "" },
+        disabled: { background: "", borderColor: "" },
+      },
       stepper: {
         icon: {
           borderRadius: "",

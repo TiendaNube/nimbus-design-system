@@ -3,6 +3,12 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-12-14 `5.74.0`
+
+#### 🎉 New features
+
+- SplitButton: In `next-norteui` and `next-norteui-dark` the SplitButton follows the Norte UI design, with 28px tall buttons, the 6px Button radius, tighter padding, the primary Button focus and the disabled primary Button fill, while other themes look the same. The Norte UI look needs `@nimbus-ds/styles` 9.80.0 or later. ([#PR_NUMBER](https://github.com/TiendaNube/nimbus-design-system/pull/PR_NUMBER) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-11 `5.73.0`
 
 #### 🎉 New features

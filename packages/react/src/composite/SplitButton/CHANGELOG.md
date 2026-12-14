@@ -2,6 +2,12 @@
 
 The Split Button component combines a primary action button with a dropdown menu of related secondary actions.
 
+## 2026-12-14 `1.2.0`
+
+#### 🎉 New features
+
+- In `next-norteui` and `next-norteui-dark` the SplitButton follows the Norte UI design, with 28px tall buttons, the 6px Button radius, tighter padding, the primary Button focus and the disabled primary Button fill, while other themes look the same. The Norte UI look needs `@nimbus-ds/styles` 9.80.0 or later. ([#PR_NUMBER](https://github.com/TiendaNube/nimbus-design-system/pull/PR_NUMBER) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-02-12 `1.1.0`
 
 #### 🎉 New features

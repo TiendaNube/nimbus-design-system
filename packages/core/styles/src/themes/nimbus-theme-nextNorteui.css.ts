@@ -8,6 +8,7 @@ import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
 import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
+import { splitButtonNorteui } from "./splitButtonNorteui";
 import { stepperNorteui } from "./stepperNorteui";
 import { tableNorteui } from "./tableNorteui";
 import { tabsNorteui } from "./tabsNorteui";
@@ -134,6 +135,7 @@ export const variables = createTheme(vars, {
       background: vars.colors.neutral.surfaceHighlight,
     },
     slider: sliderNorteui,
+    splitButton: splitButtonNorteui,
     stepper: stepperNorteui,
     tabs: tabsNorteui,
     list: {
