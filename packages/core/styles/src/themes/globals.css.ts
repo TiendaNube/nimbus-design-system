@@ -450,6 +450,12 @@ export const globalTheme = {
       body: { background: vars.colors.neutral.surface },
       dividerColor: vars.colors.neutral.surfaceHighlight,
     },
+    table: {
+      // Same values the Table had before they were theme-driven, so base,
+      // dark, next and next-dark keep their look. Norte UI overrides them.
+      row: { borderColor: vars.colors.neutral.surface },
+      cell: { verticalAlign: "top" },
+    },
     progressBar: {
       // Default track (backgroundColor="neutral-surfaceDisabled"). Same color
       // as before it was theme-driven, so base, dark, next and next-dark keep
