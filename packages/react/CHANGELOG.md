@@ -3,11 +3,15 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
-## 2026-12-11 `5.72.1`
+## 2026-12-11 `5.73.0`
+
+#### 🎉 New features
+
+- Table: In `next-norteui` and `next-norteui-dark` follows the Norte UI design: a `neutral.surface` head row, lighter row dividers, vertically centered cells, and links in the body that are `neutral.textHigh` and underlined on hover. The pressed row is `neutral-surfaceDisabled` instead of `primary-surface`, also when `Table.Row` gets a `backgroundColor` per state without a pressed color; an explicit pressed color, or a single color for every state, is kept. `Table.Row` accepts `backgroundColor="neutral-surfaceDisabled"`, meant for a selected row. The look in `base`, `dark`, `next` and `next-dark` does not change. Needs `@nimbus-ds/styles` 9.79.0 or later. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 
-- Button: In `next-norteui` and `next-norteui-dark` the focus follows the Norte UI Figma: a 2px `neutral.interactive` ring (2px `aiGenerative.surfaceHighlight` on `ai-primary` and `ai-secondary`) and a darker 1px border, the `interactivePressed` of each appearance (`neutral.interactivePressed` on `transparent`, a solid `aiGenerative.textLow` on `ai-secondary`). `base`, `dark`, `next` and `next-dark` are unchanged. The new focus needs `@nimbus-ds/styles` 9.78.1 or later. ([#724](https://github.com/TiendaNube/nimbus-design-system/pull/724) by [@noecondoleo](https://github.com/noecondoleo))
+- Button: In `next-norteui` and `next-norteui-dark` the focus follows the Norte UI Figma: a 2px `neutral.interactive` ring (2px `aiGenerative.surfaceHighlight` on `ai-primary` and `ai-secondary`) and a darker 1px border, the `interactivePressed` of each appearance (`neutral.interactivePressed` on `transparent`, a solid `aiGenerative.textLow` on `ai-secondary`). `base`, `dark`, `next` and `next-dark` are unchanged. The new focus needs `@nimbus-ds/styles` 9.79.0 or later. ([#724](https://github.com/TiendaNube/nimbus-design-system/pull/724) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-09 `5.72.0`
 
@@ -16,6 +20,7 @@ every day, with simplicity, accessibility, consistency and performance.
 - Tabs: In `next-norteui` and `next-norteui-dark` follows the Norte UI design with a 37px row over a 1px divider, a lighter inactive label, neutral hover and pressed backgrounds with rounded top corners, an active indicator as wide as the tab content with rounded top corners, and a darker border on keyboard focus. The props and the look in `base`, `dark`, `next` and `next-dark` do not change. ([#711](https://github.com/TiendaNube/nimbus-design-system/pull/711) by [@noecondoleo](https://github.com/noecondoleo))
 - Stepper: In `next-norteui` and `next-norteui-dark` the Stepper follows the Norte UI design, with 8px rounded square steps, a plain check on completed steps, higher contrast pending steps and a focus ring that follows the step, while other themes look the same. The Norte UI look needs `@nimbus-ds/styles` 9.78.0 or later. ([#709](https://github.com/TiendaNube/nimbus-design-system/pull/709) by [@noecondoleo](https://github.com/noecondoleo))
 - SegmentedControl: In `next-norteui` and `next-norteui-dark` follows the Norte UI design: a 28px control (32px when full width) with a bordered `neutral.surfaceDisabled` container, 20px segments (24px when full width) with caption text, a `neutral.background` selected segment (with a soft shadow in `next-norteui`), background changes on hover and pressed, and the Input focus ring (2px `neutral.interactiveHover` in `next-norteui`). `SegmentedControl.ButtonSkeleton` defaults to the regular segment height (20px, also when the control is full width) and radius. The API and the look in `base`, `dark`, `next` and `next-dark` do not change, except that a `base` theme nested inside Norte UI still gets the whole Norte UI look (container, segments and skeleton), because `base` adds no theme class. In forced-colors mode, where box shadows are dropped, the focused segment gets a 2px `Highlight` outline and the selected segment an inner one, in every theme. Under a Norte UI theme the container rule wins over a `padding` or `backgroundColor` prop passed to `SegmentedControl`. The Norte UI look needs `@nimbus-ds/styles` 9.78.0 or later; with an older version the control and the skeleton keep their previous look. ([#710](https://github.com/TiendaNube/nimbus-design-system/pull/710) by [@noecondoleo](https://github.com/noecondoleo))
+- Pagination: In `next-norteui` and `next-norteui-dark` the default buttons and spacing follow the Norte UI design, with a new hover fill on the pages that are not the current one, while other themes look the same (needs `@nimbus-ds/styles` 9.78.0 or later). ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 

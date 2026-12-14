@@ -298,6 +298,10 @@ export const vars = createGlobalThemeContract(
         body: { background: "" },
         dividerColor: "",
       },
+      table: {
+        row: { borderColor: "" },
+        cell: { verticalAlign: "" },
+      },
       progressBar: {
         background: "",
       },
