@@ -83,14 +83,6 @@ export const container__body = vanillaStyle({
   gap: alertVars.body.gap,
 });
 
-// Row with the icon next to the title. Alert only renders it in the Norte UI
-// themes, when it has a title; the content sits below at the full width.
-export const container__title = vanillaStyle({
-  display: "flex",
-  alignItems: "center",
-  gap: alertVars.title.gap,
-});
-
 export const container__content = vanillaStyle({
   display: "flex",
   flexDirection: "column",
@@ -190,20 +182,27 @@ globalStyle(inNorteUi(`${container__body} > h6`), {
   fontSize: alertVars.title.fontSize,
   lineHeight: alertVars.title.lineHeight,
   fontWeight: alertVars.title.fontWeight,
-});
-
-// Inside the title row the title gets the same theme values. It can shrink
-// and break long words, so a title without spaces (a URL, an id) wraps instead
-// of overflowing the Alert.
-globalStyle(inNorteUi(`${container__title} > h6`), {
-  fontSize: alertVars.title.fontSize,
-  lineHeight: alertVars.title.lineHeight,
-  fontWeight: alertVars.title.fontWeight,
-  minWidth: 0,
+  // A title without spaces (a URL, an id) wraps instead of overflowing.
   overflowWrap: "anywhere",
 });
 
-// The icon keeps its size when the title wraps.
-globalStyle(`${container__title} > :not(h6)`, {
-  flexShrink: 0,
+// In the Norte UI themes the icon sits in a row with the title, and the content
+// starts below at the left edge of the Alert. The markup is the same in every
+// theme: the container becomes a grid and the body gives its box up, so the
+// title and the content are placed next to the icon. Without a title the icon
+// stays in its own column beside the content.
+globalStyle(inNorteUi(`${container}:has(> ${container__body} > h6)`), {
+  display: "grid",
+  gridTemplateColumns: "auto minmax(0, 1fr)",
+  alignItems: "center",
+  columnGap: alertVars.title.gap,
+  rowGap: alertVars.body.gap,
+});
+
+globalStyle(inNorteUi(`${container__body}:has(> h6)`), {
+  display: "contents",
+});
+
+globalStyle(inNorteUi(`${container__body} > h6 + ${container__content}`), {
+  gridColumn: "1 / -1",
 });
