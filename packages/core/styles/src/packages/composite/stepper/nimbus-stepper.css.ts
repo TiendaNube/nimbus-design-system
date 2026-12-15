@@ -1,6 +1,9 @@
 import { globalStyle, style } from "@vanilla-extract/css";
 import { defineProperties, createSprinkles } from "@vanilla-extract/sprinkles";
 import { varsThemeBase } from "../../../themes";
+import { inNorteUi } from "../../../themes/inNorteUi";
+
+const stepperVars = varsThemeBase.components.stepper;
 
 /* -------------------------------------------------------------------------------------------------
  * Style
@@ -47,7 +50,7 @@ const item__label_completed = style({
 });
 
 const item__label_pending = style({
-  color: varsThemeBase.colors.neutral.interactiveHover,
+  color: stepperVars.label.pending.color,
 });
 
 // State variants for the icon
@@ -57,7 +60,7 @@ const item__icon = style({
   justifyContent: "center",
   width: varsThemeBase.spacing[6],
   height: varsThemeBase.spacing[6],
-  borderRadius: varsThemeBase.shape.border.radius.full,
+  borderRadius: stepperVars.icon.borderRadius,
   fontSize: varsThemeBase.fontSize.body.caption,
   fontWeight: varsThemeBase.fontWeight.medium,
   flexShrink: 0,
@@ -77,12 +80,13 @@ const item__icon_selected = style({
 const item__icon_completed = style({
   backgroundColor: varsThemeBase.colors.success.surfaceHighlight,
   transition: `background-color ${varsThemeBase.motion.speed.slow} ease`,
-  color: varsThemeBase.colors.neutral.background,
+  // Color of the check icon, which inherits it through currentColor.
+  color: stepperVars.icon.completed.color,
 });
 
 const item__icon_pending = style({
-  backgroundColor: varsThemeBase.colors.neutral.surfaceDisabled,
-  color: varsThemeBase.colors.neutral.textDisabled,
+  backgroundColor: stepperVars.icon.pending.background,
+  color: stepperVars.icon.pending.color,
 });
 
 const item__line = style({
@@ -113,7 +117,7 @@ const interactiveStateVariants = {
       },
       focus: {
         backgroundColor: varsThemeBase.colors.success.surfaceHighlight,
-        boxShadow: varsThemeBase.utils.focus,
+        boxShadow: stepperVars.icon.focus.boxShadow,
       },
     },
   },
@@ -129,8 +133,8 @@ const interactiveStateVariants = {
         backgroundColor: varsThemeBase.colors.neutral.interactiveHover,
       },
       focus: {
-        backgroundColor: varsThemeBase.colors.neutral.surfaceDisabled,
-        boxShadow: varsThemeBase.utils.focus,
+        backgroundColor: stepperVars.icon.started.focus.background,
+        boxShadow: stepperVars.icon.focus.boxShadow,
       },
     },
   },
@@ -193,6 +197,49 @@ globalStyle(
   `${item}:focus-visible ${item__icon_started}`,
   interactiveStateVariants.started.icon.focus
 );
+
+/** Focus indicator that forced-colors mode keeps (it drops box shadows). */
+const FORCED_COLORS_OUTLINE = "2px solid Highlight";
+
+/* -------------------------------------------------------------------------------------------------
+ * Norte UI (next-norteui / next-norteui-dark)
+ *
+ * These rules only match under a Norte UI theme. In base, dark, next and
+ * next-dark they declare nothing, so the Stepper keeps its look there.
+ * -----------------------------------------------------------------------------------------------*/
+
+// The focus ring is drawn on the step icon, so the item drops the browser
+// outline that wraps the number and the label.
+globalStyle(inNorteUi(item), {
+  outline: "none",
+});
+
+// Every focused step shows the ring on its icon, whatever its state.
+// Forced-colors mode drops box shadows, so the icon gets an outline there.
+globalStyle(inNorteUi(item__icon, ` ${item}:focus-visible `), {
+  boxShadow: stepperVars.icon.focus.boxShadow,
+  "@media": {
+    "(forced-colors: active)": { outline: FORCED_COLORS_OUTLINE },
+  },
+});
+
+// The check of a hovered or pressed completed step takes a color that reads
+// on the hover and pressed fills. A focused step keeps its rest fill, so it
+// keeps the rest check color too.
+globalStyle(
+  inNorteUi(
+    item__icon_completed,
+    ` ${item}:is(:hover, :active):not(:focus-visible) `
+  ),
+  {
+    color: stepperVars.icon.completed.hover.color,
+  }
+);
+
+// The label of the current step is medium weight.
+globalStyle(inNorteUi(item__label_selected), {
+  fontWeight: varsThemeBase.fontWeight.medium,
+});
 
 export const styles = {
   container,
