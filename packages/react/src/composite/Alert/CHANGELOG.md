@@ -2,11 +2,12 @@
 
 The Alert component allows us to communicate about changes or special conditions in pages or sections.
 
-## 2026-12-02 `2.6.0`
+## 2026-12-15 `2.6.0`
 
 #### 🎉 New features
 
-- `Alert.Skeleton` reads its height and border radius from the `components.alert.skeleton` theme values. In `base`, `dark`, `next` and `next-dark` it keeps `4.875rem` and `0.5rem`; in `next-norteui` and `next-norteui-dark` it is `96px` tall with the same `12px` radius as the Alert, as in the Norte UI Figma. The `width` and `height` props still win over the theme. ([#694](https://github.com/TiendaNube/nimbus-design-system/pull/694) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- In `next-norteui` and `next-norteui-dark` the icon moves into a row with the title, so the content starts at the left edge of the Alert, while other themes and an Alert without a title look the same. The Norte UI look needs `@nimbus-ds/styles` 9.81.0 or later. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- `Alert.Skeleton` takes its size from the theme, so in `next-norteui` and `next-norteui-dark` it is 96px tall with 12px corners like the Alert, while other themes look the same. ([#694](https://github.com/TiendaNube/nimbus-design-system/pull/694) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
 ## 2026-02-12 `2.5.0`
 

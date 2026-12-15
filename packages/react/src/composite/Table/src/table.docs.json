@@ -3,7 +3,7 @@
   "name": "Table",
   "totalProps": 6,
   "packageName": "@nimbus-ds/table",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "docLink": "https://nimbus.nuvemshop.com.br/documentation/composite-components/table",
   "props": [
     {
@@ -333,6 +333,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -345,6 +346,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -357,6 +359,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -369,6 +372,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -381,6 +385,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -393,6 +398,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -405,6 +411,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -417,6 +424,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -429,6 +437,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -455,6 +464,7 @@
               "enum": [
                 "neutral-background",
                 "neutral-surface",
+                "neutral-surfaceDisabled",
                 "neutral-surfaceHighlight",
                 "primary-surface",
                 "primary-surfaceHighlight",
@@ -814,6 +824,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -826,6 +837,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -838,6 +850,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -850,6 +863,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -862,6 +876,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -874,6 +889,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -886,6 +902,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -898,6 +915,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -910,6 +928,7 @@
                   "enum": [
                     "neutral-background",
                     "neutral-surface",
+                    "neutral-surfaceDisabled",
                     "neutral-surfaceHighlight",
                     "primary-surface",
                     "primary-surfaceHighlight",
@@ -936,6 +955,7 @@
               "enum": [
                 "neutral-background",
                 "neutral-surface",
+                "neutral-surfaceDisabled",
                 "neutral-surfaceHighlight",
                 "primary-surface",
                 "primary-surfaceHighlight",

@@ -20,6 +20,7 @@ const buttonToneColors = {
   pressedText: "",
   disabledBackground: "",
   disabledBorder: "",
+  focusBorder: "",
 };
 
 export const vars = createGlobalThemeContract(
@@ -204,7 +205,12 @@ export const vars = createGlobalThemeContract(
         medium: { height: "", padding: "", radius: "" },
         large: { height: "", padding: "", radius: "", gap: "" },
         focus: "",
-        primary: { disabledBackground: "", disabledBorder: "" },
+        aiFocus: "",
+        primary: {
+          disabledBackground: "",
+          disabledBorder: "",
+          focusBorder: "",
+        },
         neutral: {
           disabledBackground: "",
           disabledBorder: "",
@@ -215,16 +221,20 @@ export const vars = createGlobalThemeContract(
           pressedBorder: "",
           hoverBackground: "",
           pressedBackground: "",
+          focusBorder: "",
+          focus: "",
         },
         danger: buttonToneColors,
         success: buttonToneColors,
         warning: buttonToneColors,
+        aiPrimary: { focus: "" },
         aiSecondary: {
           text: "",
           background: "",
           hoverBackground: "",
           hoverGlow: "",
           disabledBackground: "",
+          focusBorder: "",
         },
       },
       thumbnail: {
@@ -288,6 +298,10 @@ export const vars = createGlobalThemeContract(
         body: { background: "" },
         dividerColor: "",
       },
+      table: {
+        row: { borderColor: "" },
+        cell: { verticalAlign: "" },
+      },
       progressBar: {
         background: "",
       },
@@ -332,6 +346,29 @@ export const vars = createGlobalThemeContract(
         close: { top: "", right: "", padding: "", borderRadius: "" },
         footer: { paddingTop: "", dividerWidth: "", dividerColor: "" },
       },
+      timePicker: {
+        panel: { padding: "", boxShadow: "" },
+        column: { height: "", gap: "" },
+        divider: { display: "" },
+        option: {
+          minWidth: "",
+          padding: "",
+          fontSize: "",
+          color: "",
+          hover: { backgroundColor: "", color: "" },
+          current: {
+            backgroundColor: "",
+            borderColor: "",
+            hoverBackgroundColor: "",
+          },
+          selected: {
+          fontWeight: "",
+          cursor: "",
+          hoverBackgroundColor: "",
+          pressedBackgroundColor: "",
+        },
+        },
+      },
       fileUploader: {
         borderWidth: "",
         padding: "",
@@ -342,10 +379,70 @@ export const vars = createGlobalThemeContract(
         disabled: { background: "", borderColor: "" },
         overlay: { borderWidth: "" },
       },
+      segmentedControl: {
+        button: {
+          height: "",
+          padding: "",
+          borderRadius: "",
+          borderWidth: "",
+          fontSize: "",
+          lineHeight: "",
+          fontWeight: "",
+          focus: { boxShadow: "" },
+          fullWidth: { height: "", padding: "" },
+          default: {
+            background: "",
+            hover: { background: "" },
+            pressed: { background: "" },
+            disabled: { background: "" },
+          },
+          selected: {
+            background: "",
+            boxShadow: "",
+            hover: { background: "", color: "" },
+            pressed: { background: "", color: "" },
+            disabled: { background: "" },
+          },
+        },
+        skeleton: { height: "", borderRadius: "" },
+      },
       card: {
         borderRadius: "",
         boxShadow: "",
         padding: { base: "" },
+      },
+      splitButton: {
+        height: "",
+        primary: { padding: "" },
+        secondary: { padding: "" },
+        focus: { boxShadow: "", borderColor: "" },
+        disabled: { background: "", borderColor: "" },
+      },
+      stepper: {
+        icon: {
+          borderRadius: "",
+          pending: { background: "", color: "" },
+          completed: { color: "", hover: { color: "" } },
+          started: { focus: { background: "" } },
+          focus: { boxShadow: "" },
+        },
+        label: { pending: { color: "" } },
+      },
+      tabs: {
+        borderWidth: "",
+        borderColor: "",
+        button: {
+          maxHeight: "",
+          paddingTop: "",
+          paddingBottom: "",
+          paddingX: "",
+          borderRadius: "",
+          color: "",
+          hover: { background: "" },
+          pressed: { background: "" },
+          focus: { boxShadow: "" },
+          active: { hover: { color: "" } },
+        },
       },
       input: {
         height: "",

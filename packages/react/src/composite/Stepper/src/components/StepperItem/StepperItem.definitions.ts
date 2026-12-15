@@ -9,3 +9,10 @@ export enum StepperItemState {
   SELECTED = "selected",
   PENDING = "pending",
 }
+
+/**
+ * True only for the Norte UI themes. Compares exact theme names: `next` and
+ * `next-dark` must keep the current Stepper.
+ */
+export const isNorteUiTheme = (currentTheme?: string): boolean =>
+  currentTheme === "next-norteui" || currentTheme === "next-norteui-dark";

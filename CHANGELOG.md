@@ -3,6 +3,12 @@
 This is the log of notable changes to the Design System Nimbus that are developer-facing.
 Package-specific changes not released in any package will be added here just before the release. Until then, you can find them in changelogs of the individual packages (see [packages](./packages) directory).
 
+## 2026-12-09
+
+#### 🎉 New features
+
+- Pagination follows the Norte UI design in `next-norteui` and `next-norteui-dark`. ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-11-27
 
 #### 🐛 Bug fixes
