@@ -3289,6 +3289,7 @@ __metadata:
     "@nimbus-ds/button": "workspace:^"
     "@nimbus-ds/icon": "workspace:^"
     "@nimbus-ds/icons": "workspace:^"
+    "@nimbus-ds/link": "workspace:^"
     "@nimbus-ds/skeleton": "workspace:^"
     "@nimbus-ds/title": "workspace:^"
     "@nimbus-ds/webpack": "workspace:^"
@@ -3557,7 +3558,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@nimbus-ds/link@workspace:packages/react/src/atomic/Link":
+"@nimbus-ds/link@workspace:^, @nimbus-ds/link@workspace:packages/react/src/atomic/Link":
   version: 0.0.0-use.local
   resolution: "@nimbus-ds/link@workspace:packages/react/src/atomic/Link"
   dependencies:
