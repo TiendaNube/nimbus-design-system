@@ -1,15 +1,18 @@
 import { style, styleVariants } from "@vanilla-extract/css";
 import { varsThemeBase } from "../../../themes";
 
+// Same radius as the medium Button in every theme: 8px, and 6px in Norte UI.
+const { radius } = varsThemeBase.components.button.medium;
+
 const baseButton = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  height: "2rem",
+  height: varsThemeBase.components.splitButton.height,
   textDecoration: "none",
   cursor: "pointer",
   boxSizing: "border-box",
-  padding: `${varsThemeBase.spacing[2]} ${varsThemeBase.spacing[4]}`,
+  padding: varsThemeBase.components.splitButton.primary.padding,
   gap: varsThemeBase.spacing[1],
   fontWeight: varsThemeBase.fontWeight.medium,
   lineHeight: varsThemeBase.lineWeight.body.base,
@@ -23,8 +26,11 @@ const baseButton = style({
     cursor: "default",
   },
   ":focus-visible": {
-    boxShadow: `inset ${varsThemeBase.utils.focus}`,
+    boxShadow: varsThemeBase.components.splitButton.focus.boxShadow,
     outline: "none",
+    // Keeps an outer focus ring above the other button of the pair.
+    position: "relative",
+    zIndex: 1,
   },
 });
 
@@ -32,8 +38,8 @@ const basePrimary = style([
   baseButton,
   {
     width: "fit-content",
-    borderTopLeftRadius: varsThemeBase.shape.border.radius[2],
-    borderBottomLeftRadius: varsThemeBase.shape.border.radius[2],
+    borderTopLeftRadius: radius,
+    borderBottomLeftRadius: radius,
     borderTopRightRadius: 0,
     borderBottomRightRadius: 0,
   },
@@ -46,9 +52,9 @@ const baseSecondary = style([
     minWidth: "2rem",
     borderTopLeftRadius: 0,
     borderBottomLeftRadius: 0,
-    borderTopRightRadius: varsThemeBase.shape.border.radius[2],
-    borderBottomRightRadius: varsThemeBase.shape.border.radius[2],
-    padding: varsThemeBase.spacing[2],
+    borderTopRightRadius: radius,
+    borderBottomRightRadius: radius,
+    padding: varsThemeBase.components.splitButton.secondary.padding,
   },
 ]);
 
@@ -65,11 +71,11 @@ const createAppearanceStyles = () => ({
     borderColor: varsThemeBase.colors.primary.interactivePressed,
   },
   ":disabled": {
-    background: varsThemeBase.colors.neutral.surfaceDisabled,
-    borderColor: varsThemeBase.colors.primary.surfaceHighlight,
+    background: varsThemeBase.components.splitButton.disabled.background,
+    borderColor: varsThemeBase.components.splitButton.disabled.borderColor,
   },
   ":focus-visible": {
-    borderColor: varsThemeBase.colors.primary.interactiveHover,
+    borderColor: varsThemeBase.components.splitButton.focus.borderColor,
   },
 });
 

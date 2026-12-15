@@ -646,6 +646,22 @@ export const globalTheme = {
       boxShadow: vars.shadow.level[2],
       padding: { base: vars.spacing[4] },
     },
+    splitButton: {
+      // Same height, paddings, focus ring and disabled colors the SplitButton
+      // had before they were theme-driven, so base, dark, next and next-dark
+      // keep their look. Norte UI overrides them.
+      height: "2rem",
+      primary: { padding: `${vars.spacing[2]} ${vars.spacing[4]}` },
+      secondary: { padding: vars.spacing[2] },
+      focus: {
+        boxShadow: `inset ${vars.utils.focus}`,
+        borderColor: vars.colors.primary.interactiveHover,
+      },
+      disabled: {
+        background: vars.colors.neutral.surfaceDisabled,
+        borderColor: vars.colors.primary.surfaceHighlight,
+      },
+    },
     stepper: {
       // Same shape, colors and focus ring the Stepper had before they were
       // theme-driven, so base, dark, next and next-dark keep their look.
