@@ -1,5 +1,7 @@
 releases:
   "@nimbus-ds/styles": minor
+  "@nimbus-ds/alert": minor
+  "@nimbus-ds/components": minor
 
 declined:
   - nimbus-design-system

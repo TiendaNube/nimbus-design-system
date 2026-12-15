@@ -2,6 +2,12 @@
 
 The Alert component allows us to communicate about changes or special conditions in pages or sections.
 
+## 2026-12-15 `2.6.0`
+
+#### 🎉 New features
+
+- `Alert.Skeleton` takes its size from the theme, so in `next-norteui` and `next-norteui-dark` it is 104px tall with 12px corners like the Alert, while other themes look the same. The Norte UI look needs `@nimbus-ds/styles` 9.81.0 or later. ([#694](https://github.com/TiendaNube/nimbus-design-system/pull/694) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
 ## 2026-02-12 `2.5.0`
 
 #### 🎉 New features
