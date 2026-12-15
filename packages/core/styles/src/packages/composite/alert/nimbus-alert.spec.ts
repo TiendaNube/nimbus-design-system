@@ -233,6 +233,19 @@ describe("GIVEN the Alert styles", () => {
         });
       }
     );
+
+    it.each(tones)(
+      "THEN %s has an outline in forced-colors mode only under Norte UI, which has no border",
+      (tone) => {
+        expect(captured.styleRules[styles.appearance[tone]]["@media"]).toEqual({
+          "(forced-colors: active)": {
+            selectors: {
+              [inNorteUi("&")]: { outline: "1px solid CanvasText" },
+            },
+          },
+        });
+      }
+    );
   });
 
   describe("WHEN reading the container, body and content rules", () => {
@@ -262,11 +275,17 @@ describe("GIVEN the Alert styles", () => {
   });
 
   describe("WHEN reading the dismiss button rules", () => {
-    it.each(tones)("THEN %s reads its padding from the theme", (tone) => {
-      expect(
-        captured.styleRules[styles.container__close_appearance[tone]]
-      ).toMatchObject({ padding: alertVars.close.padding });
-    });
+    it.each(tones)(
+      "THEN %s reads its padding and the radius of the Alert from the theme",
+      (tone) => {
+        expect(
+          captured.styleRules[styles.container__close_appearance[tone]]
+        ).toMatchObject({
+          padding: alertVars.close.padding,
+          borderRadius: alertVars.borderRadius,
+        });
+      }
+    );
 
     it.each(["primary", "success", "warning", "danger"] as const)(
       "THEN %s uses its surfaceHighlight on hover",

@@ -18,6 +18,15 @@ const base = vanillaStyle({
   borderStyle: "solid",
   borderWidth: alertVars.borderWidth,
   borderRadius: alertVars.borderRadius,
+  // Forced-colors mode drops the background and the Norte UI themes have no
+  // border, so an outline keeps the edge of the Alert visible there.
+  "@media": {
+    "(forced-colors: active)": {
+      selectors: {
+        [inNorteUi("&")]: { outline: "1px solid CanvasText" },
+      },
+    },
+  },
 });
 
 export const appearance = styleVariants({
@@ -103,7 +112,8 @@ const container__close = vanillaStyle({
   borderStyle: "solid",
   borderColor: "transparent",
   borderWidth: varsThemeBase.shape.border.width[1],
-  borderRadius: varsThemeBase.shape.border.radius[2],
+  // The button sits in the corner of the Alert, so it takes the same radius.
+  borderRadius: alertVars.borderRadius,
   transition: `all ${varsThemeBase.motion.speed.base}`,
   ":focus": {
     boxShadow: varsThemeBase.utils.focus,
