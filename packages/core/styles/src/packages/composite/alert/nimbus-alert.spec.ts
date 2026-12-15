@@ -141,9 +141,9 @@ describe("GIVEN the Alert theme values", () => {
   });
 
   describe("WHEN the theme is next-norteui or next-norteui-dark", () => {
-    const closePadding = `calc(${vars.spacing[3]} - ${vars.shape.border.width[1]})`;
+    const closePadding = `calc(${vars.spacing[4]} - ${vars.shape.border.width[1]})`;
     const norteShape = {
-      padding: vars.spacing[3],
+      padding: vars.spacing[4],
       gap: vars.spacing[3],
       borderRadius: vars.shape.border.radius[3],
       borderWidth: "0",
@@ -160,7 +160,7 @@ describe("GIVEN the Alert theme values", () => {
         lineHeight: vars.lineWeight.body.caption,
       },
       skeleton: {
-        height: "6rem",
+        height: "6.5rem",
         borderRadius: vars.shape.border.radius[3],
       },
     };
