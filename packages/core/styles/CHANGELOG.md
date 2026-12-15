@@ -2,12 +2,21 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-15 `9.82.0`
+
+#### 🎉 New features
+
+- Alert: In `next-norteui` and `next-norteui-dark` the icon sits in a row with the title and the content starts at the left edge of the Alert, while other themes and an Alert without a title keep the icon in its own column. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
+#### 🐛 Bug fixes
+
+- Alert: In `next-norteui` and `next-norteui-dark` the hover and focus of the close button follow the 12px corner of the Alert, and the Alert shows an outline in forced-colors mode. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
 ## 2026-12-15 `9.81.0`
 
 #### 🎉 New features
 
 - Alert: In `next-norteui` and `next-norteui-dark` the Alert follows the Norte UI design, with no border, tighter spacing, larger corners and smaller text, plus new background colors in `next-norteui`, while other themes look the same. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
-- Alert: In `next-norteui` and `next-norteui-dark` the icon sits in a row with the title and the content starts at the left edge of the Alert, while other themes and an Alert without a title keep the icon in its own column. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
 ## 2026-12-14 `9.80.0`
 
