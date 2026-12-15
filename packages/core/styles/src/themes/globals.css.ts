@@ -33,6 +33,7 @@ const buttonToneBase = (
   pressedText: vars.colors[tone].textHigh,
   disabledBackground: vars.colors.neutral.surfaceDisabled,
   disabledBorder: vars.colors[tone].surfaceHighlight,
+  focusBorder: vars.colors[tone].interactive,
 });
 
 const surfaceDisabled = colors.neutral["surface-disabled"].value as string;
@@ -317,9 +318,12 @@ export const globalTheme = {
         gap: vars.spacing[2],
       },
       focus: vars.utils.focus,
+      // The AI Buttons used the same ring as the others.
+      aiFocus: vars.utils.focus,
       primary: {
         disabledBackground: vars.colors.neutral.surfaceDisabled,
         disabledBorder: vars.colors.primary.surfaceHighlight,
+        focusBorder: vars.colors.primary.interactiveHover,
       },
       neutral: {
         disabledBackground: vars.colors.neutral.surfaceDisabled,
@@ -331,6 +335,10 @@ export const globalTheme = {
         pressedBorder: vars.colors.neutral.interactivePressed,
         hoverBackground: vars.colors.neutral.surface,
         pressedBackground: vars.colors.neutral.surfaceHighlight,
+        // The transparent Button kept its transparent border on focus and
+        // used the same ring as the others.
+        focusBorder: "transparent",
+        focus: vars.utils.focus,
       },
       danger: {
         background: vars.colors.danger.surface,
@@ -341,16 +349,20 @@ export const globalTheme = {
         pressedText: vars.colors.danger.textLow,
         disabledBackground: vars.colors.neutral.surfaceDisabled,
         disabledBorder: vars.colors.danger.surfaceHighlight,
+        focusBorder: vars.colors.danger.interactive,
       },
       // success and warning are new: same recipe as danger, with their tone.
       success: buttonToneBase("success"),
       warning: buttonToneBase("warning"),
+      aiPrimary: { focus: vars.utils.focus },
       aiSecondary: {
         text: vars.colors.neutral.textHigh,
         background: vars.colors.neutral.background,
         hoverBackground: vars.colors.neutral.surface,
         hoverGlow: vars.colors.aiGenerative.interactiveHover,
         disabledBackground: vars.colors.neutral.surfaceDisabled,
+        // The ai-secondary Button kept its gradient border on focus.
+        focusBorder: "transparent",
       },
     },
     tag: {
@@ -450,6 +462,12 @@ export const globalTheme = {
       body: { background: vars.colors.neutral.surface },
       dividerColor: vars.colors.neutral.surfaceHighlight,
     },
+    table: {
+      // Same values the Table had before they were theme-driven, so base,
+      // dark, next and next-dark keep their look. Norte UI overrides them.
+      row: { borderColor: vars.colors.neutral.surface },
+      cell: { verticalAlign: "top" },
+    },
     progressBar: {
       // Default track (backgroundColor="neutral-surfaceDisabled"). Same color
       // as before it was theme-driven, so base, dark, next and next-dark keep
@@ -526,6 +544,37 @@ export const globalTheme = {
         dividerColor: vars.colors.neutral.interactive,
       },
     },
+    timePicker: {
+      // Same values the TimePicker had before they were theme-driven, so base,
+      // dark, next and next-dark keep their look. Norte UI overrides them.
+      panel: {
+        padding: `${vars.spacing[1]} ${vars.spacing[2]}`,
+        boxShadow: vars.shadow.level[3],
+      },
+      column: { height: "160px", gap: "0" },
+      divider: { display: "block" },
+      option: {
+        minWidth: "auto",
+        padding: `${vars.spacing[2]} ${vars.spacing[3]}`,
+        fontSize: vars.fontSize.body.base,
+        color: vars.colors.neutral.textLow,
+        hover: {
+          backgroundColor: vars.colors.neutral.surface,
+          color: vars.colors.neutral.textHigh,
+        },
+        current: {
+          backgroundColor: vars.colors.primary.surface,
+          borderColor: vars.colors.primary.surfaceHighlight,
+          hoverBackgroundColor: vars.colors.primary.surfaceHighlight,
+        },
+        selected: {
+          fontWeight: vars.fontWeight.medium,
+          cursor: "pointer",
+          hoverBackgroundColor: vars.colors.primary.interactiveHover,
+          pressedBackgroundColor: vars.colors.primary.interactivePressed,
+        },
+      },
+    },
     fileUploader: {
       // Same values the FileUploader had before they were theme-driven, so
       // base, dark, next and next-dark keep their look: no padding and hover
@@ -548,6 +597,47 @@ export const globalTheme = {
       },
       overlay: { borderWidth: vars.shape.border.width[2] },
     },
+    segmentedControl: {
+      // Same values the SegmentedControl had before they were theme-driven, so
+      // base, dark, next and next-dark keep their look. Norte UI overrides
+      // them. Hover only changes the border here, so its background repeats
+      // the rest one.
+      button: {
+        height: "2rem",
+        padding: `${vars.spacing[2]} ${vars.spacing[2]}`,
+        borderRadius: vars.shape.border.radius[2],
+        borderWidth: vars.shape.border.width[1],
+        fontSize: vars.fontSize.body.base,
+        lineHeight: vars.lineWeight.body.base,
+        fontWeight: vars.fontWeight.medium,
+        focus: { boxShadow: vars.utils.focus },
+        // A full-width segment has the same height and padding.
+        fullWidth: {
+          height: "2rem",
+          padding: `${vars.spacing[2]} ${vars.spacing[2]}`,
+        },
+        default: {
+          background: vars.colors.neutral.surface,
+          hover: { background: vars.colors.neutral.surface },
+          pressed: { background: vars.colors.neutral.surfaceHighlight },
+          disabled: { background: vars.colors.neutral.surface },
+        },
+        selected: {
+          background: vars.colors.primary.surface,
+          boxShadow: "none",
+          hover: {
+            background: vars.colors.primary.surface,
+            color: vars.colors.primary.interactiveHover,
+          },
+          pressed: {
+            background: vars.colors.primary.surfaceHighlight,
+            color: vars.colors.primary.interactivePressed,
+          },
+          disabled: { background: vars.colors.neutral.surface },
+        },
+      },
+      skeleton: { height: "2rem", borderRadius: "0.5rem" },
+    },
     card: {
       // Same radius, shadow and base padding the Card had before they were
       // theme-driven, so base, dark, next and next-dark keep their look.
@@ -555,6 +645,63 @@ export const globalTheme = {
       borderRadius: vars.shape.border.radius[2],
       boxShadow: vars.shadow.level[2],
       padding: { base: vars.spacing[4] },
+    },
+    splitButton: {
+      // Same height, paddings, focus ring and disabled colors the SplitButton
+      // had before they were theme-driven, so base, dark, next and next-dark
+      // keep their look. Norte UI overrides them.
+      height: "2rem",
+      primary: { padding: `${vars.spacing[2]} ${vars.spacing[4]}` },
+      secondary: { padding: vars.spacing[2] },
+      focus: {
+        boxShadow: `inset ${vars.utils.focus}`,
+        borderColor: vars.colors.primary.interactiveHover,
+      },
+      disabled: {
+        background: vars.colors.neutral.surfaceDisabled,
+        borderColor: vars.colors.primary.surfaceHighlight,
+      },
+    },
+    stepper: {
+      // Same shape, colors and focus ring the Stepper had before they were
+      // theme-driven, so base, dark, next and next-dark keep their look.
+      // Norte UI overrides them.
+      icon: {
+        borderRadius: vars.shape.border.radius.full,
+        pending: {
+          background: vars.colors.neutral.surfaceDisabled,
+          color: vars.colors.neutral.textDisabled,
+        },
+        completed: {
+          color: vars.colors.success.textHigh,
+          // Only read by the Norte UI rules; other themes keep the rest color.
+          hover: { color: vars.colors.success.textHigh },
+        },
+        started: {
+          focus: { background: vars.colors.neutral.surfaceDisabled },
+        },
+        focus: { boxShadow: vars.utils.focus },
+      },
+      label: { pending: { color: vars.colors.neutral.interactiveHover } },
+    },
+    tabs: {
+      // Same values the Tabs had before they were theme-driven, so base, dark,
+      // next and next-dark keep their look. Norte UI overrides them.
+      borderWidth: vars.shape.border.width[2],
+      borderColor: vars.colors.neutral.surfaceHighlight,
+      button: {
+        maxHeight: "32px",
+        paddingTop: vars.spacing[2],
+        paddingBottom: vars.spacing[2],
+        paddingX: vars.spacing[6],
+        borderRadius: vars.shape.border.radius[1],
+        color: vars.colors.neutral.textHigh,
+        hover: { background: vars.colors.primary.surface },
+        pressed: { background: vars.colors.primary.surfaceHighlight },
+        focus: { boxShadow: vars.utils.focus },
+        // Only read by the Norte UI rules; other themes keep the rest color.
+        active: { hover: { color: vars.colors.primary.interactive } },
+      },
     },
     input: {
       // References the theme's own values so base, dark, next and next-dark

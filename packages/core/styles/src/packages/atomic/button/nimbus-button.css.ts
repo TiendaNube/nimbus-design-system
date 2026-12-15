@@ -78,7 +78,7 @@ const toneAppearance = (tone: "danger" | "success" | "warning") => ({
     borderColor: varsThemeBase.components.button[tone].disabledBorder,
   },
   ":focus": {
-    borderColor: varsThemeBase.colors[tone].interactive,
+    borderColor: varsThemeBase.components.button[tone].focusBorder,
   },
 });
 
@@ -102,7 +102,7 @@ export const appearance = styleVariants({
         borderColor: varsThemeBase.components.button.primary.disabledBorder,
       },
       ":focus": {
-        borderColor: varsThemeBase.colors.primary.interactiveHover,
+        borderColor: varsThemeBase.components.button.primary.focusBorder,
       },
     },
   ],
@@ -136,6 +136,12 @@ export const appearance = styleVariants({
       background: "transparent",
       borderColor: "transparent",
       color: varsThemeBase.colors.neutral.textHigh,
+      // Before :hover and :active, so their border still wins on a focused
+      // Button, as it did when focus set no border.
+      ":focus-visible": {
+        borderColor: varsThemeBase.components.button.transparent.focusBorder,
+        boxShadow: varsThemeBase.components.button.transparent.focus,
+      },
       ":hover": {
         backgroundColor:
           varsThemeBase.components.button.transparent.hoverBackground,
@@ -151,6 +157,13 @@ export const appearance = styleVariants({
         background: "transparent",
         borderColor: "transparent",
       },
+      selectors: {
+        // A focused Button keeps a border while pressed. Norte UI has no
+        // pressed border, so :active alone would clear the focus one.
+        "&:focus-visible:active": {
+          borderColor: varsThemeBase.colors.neutral.interactivePressed,
+        },
+      },
     },
   ],
   "ai-primary": [
@@ -160,6 +173,9 @@ export const appearance = styleVariants({
       border: "none",
       color: varsThemeBase.colors.neutral.background,
       transition: `box-shadow ${varsThemeBase.motion.speed.fast} ease`,
+      ":focus-visible": {
+        boxShadow: varsThemeBase.components.button.aiPrimary.focus,
+      },
       ":hover": {
         background: gradients.aiGenerativeHover,
       },
@@ -187,6 +203,11 @@ export const appearance = styleVariants({
       borderColor: "transparent",
       color: varsThemeBase.components.button.aiSecondary.text,
       position: "relative",
+      // Before :hover, so the hover glow still wins on a focused Button.
+      ":focus-visible": {
+        borderColor: varsThemeBase.components.button.aiSecondary.focusBorder,
+        boxShadow: varsThemeBase.components.button.aiFocus,
+      },
       ":hover": {
         background: createBorderGradient(
           gradients.aiGenerativeHover,
