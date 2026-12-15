@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-15 `9.81.0`
+
+#### 🎉 New features
+
+- Alert: In `next-norteui` and `next-norteui-dark` the Alert follows the Norte UI design, with no border, tighter spacing, larger corners and smaller text, plus new background colors in `next-norteui`, while other themes look the same. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
 ## 2026-12-14 `9.80.0`
 
 #### 🎉 New features
