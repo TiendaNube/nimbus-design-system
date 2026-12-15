@@ -20,6 +20,9 @@ concurrency:
 jobs:
   publish-packages-npm:
     runs-on: ubuntu-latest
+    # Uses the npm-production environment (protected branches only: master) so
+    # NPM_AUTOMATION_PUBLISH can be scoped out of repository-level secrets.
+    environment: npm-production
     timeout-minutes: 30
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}

@@ -32,9 +32,9 @@ on:
 permissions:
   contents: read
 
-# One RC publish per branch at a time; a queued run waits instead of racing.
+# Serialize RC publishes across all branches so concurrent dispatches do not race on the same -rc.N version.
 concurrency:
-  group: publish-rc-${{ github.ref }}
+  group: publish-rc
   cancel-in-progress: false
 
 jobs:
