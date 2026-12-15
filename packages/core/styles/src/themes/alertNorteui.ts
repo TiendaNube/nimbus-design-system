@@ -4,14 +4,14 @@ import { vars } from "./contract.css";
 export type AlertThemeValues = StringLeaves<typeof vars.components.alert>;
 
 /**
- * Alert in `next-norteui`, as in the Norte UI Figma: no border, tighter
- * padding and a larger radius, a title that matches the body size in medium
- * weight, and a caption-size description 4px below it. The background is the
+ * Alert in `next-norteui`, for the Norte UI design: no border, 16px padding,
+ * tighter gaps and a larger radius, a title that matches the body size in
+ * medium weight, and a caption-size description 4px below it. The background is the
  * surfaceDisabled of the appearance, and surfaceHighlight for neutral. Every
  * value references `vars`, so the theme takes the colors from its own palette.
  */
 export const alertNorteui: AlertThemeValues = {
-  padding: vars.spacing[3],
+  padding: vars.spacing[4],
   gap: vars.spacing[3],
   borderRadius: vars.shape.border.radius[3],
   borderWidth: "0",
@@ -32,13 +32,13 @@ export const alertNorteui: AlertThemeValues = {
   // The neutral background is surfaceHighlight, the default hover color of its
   // close button, so the hover moves one step up to stay visible.
   close: {
-    padding: `calc(${vars.spacing[3]} - ${vars.shape.border.width[1]})`,
+    padding: `calc(${vars.spacing[4]} - ${vars.shape.border.width[1]})`,
     neutral: { hoverBackground: vars.colors.neutral.interactive },
   },
-  // 96px, the height of an Alert with title, description and a small button,
+  // 104px, the height of an Alert with title, description and a small button,
   // with the same radius as the Alert.
   skeleton: {
-    height: "6rem",
+    height: "6.5rem",
     borderRadius: vars.shape.border.radius[3],
   },
   neutral: { background: vars.colors.neutral.surfaceHighlight },
