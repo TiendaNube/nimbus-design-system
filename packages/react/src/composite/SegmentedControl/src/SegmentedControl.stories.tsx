@@ -143,9 +143,9 @@ export const Group = () => (
 
 export const SkeletonGroup = () => (
   <SegmentedControl>
-    <SegmentedControl.ButtonSkeleton width="50px" height="2rem" />
-    <SegmentedControl.ButtonSkeleton width="50px" height="2rem" />
-    <SegmentedControl.ButtonSkeleton width="50px" height="2rem" />
+    <SegmentedControl.ButtonSkeleton width="50px" />
+    <SegmentedControl.ButtonSkeleton width="50px" />
+    <SegmentedControl.ButtonSkeleton width="50px" />
   </SegmentedControl>
 );
 

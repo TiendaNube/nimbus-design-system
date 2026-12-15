@@ -16,7 +16,7 @@ const compileAdminTheme = async (root: string, file: string): Promise<void> => {
       "require(process.argv[1]).compileAdminTheme(process.argv[2], process.argv[3]).catch(error => { console.error(error.message); process.exit(1); })",
       path.join(__dirname, "compile-admin-theme.ts"),
       root,
-      file
+      file,
     ],
     { cwd: path.resolve(__dirname, ".."), stdio: "pipe" }
   );
@@ -94,4 +94,18 @@ test("rejects contract changes before writing any CSS output", async () => {
   expect(fs.readFileSync(path.join(stylesDir, "dist/index.css"), "utf8")).toBe(
     before
   );
+});
+
+test("updates the theme values when a component rule is scoped under the theme class", async () => {
+  const descendant = `${selector} .card-header{display:flex}`;
+  ["index.css", "styles.css", "themes/next-norteui.css"].forEach((output) => {
+    fs.writeFileSync(
+      path.join(stylesDir, "dist", output),
+      `:root{--unchanged:blue}${selector}{--nimbus-color:#000000}${descendant}`
+    );
+  });
+  await compileAdminTheme(rootDir, filename);
+  const css = fs.readFileSync(path.join(stylesDir, "dist/index.css"), "utf8");
+  expect(css).toContain("--nimbus-color: #FF0000");
+  expect(css).toContain(descendant);
 });
