@@ -1,7 +1,7 @@
 import { vars } from "./contract.css";
 
-/** Same shape as `vars.components.button`, with plain string values. */
-type StringLeaves<T> = {
+/** Same shape as a group of `vars`, with plain string values. */
+export type StringLeaves<T> = {
   [K in keyof T]: T[K] extends string ? string : StringLeaves<T[K]>;
 };
 
