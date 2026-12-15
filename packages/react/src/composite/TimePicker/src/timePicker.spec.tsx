@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { ThemeProvider, timePicker } from "@nimbus-ds/styles";
 
 import { TimePicker } from "./TimePicker";
 import type { TimePickerProps } from "./timePicker.types";
@@ -266,6 +267,72 @@ describe("GIVEN <TimePicker />", () => {
         expect(screen.getByText("00:30")).toBeDefined();
         expect(screen.getByText("00:45")).toBeDefined();
       });
+    });
+  });
+
+  describe("WHEN rendered inside a ThemeProvider", () => {
+    it("THEN the panel renders inside the ThemeProvider root, not in document.body", async () => {
+      const { container } = render(
+        <ThemeProvider theme="next-norteui">
+          <TimePicker data-testid="timepicker-element" />
+        </ThemeProvider>
+      );
+
+      fireEvent.click(screen.getByRole("combobox"));
+
+      await waitFor(() => {
+        expect(screen.getAllByRole("listbox").length).toBeGreaterThan(0);
+      });
+      const providerRoot = container.firstElementChild as HTMLElement;
+      screen.getAllByRole("listbox").forEach((listbox) => {
+        expect(providerRoot.contains(listbox)).toBe(true);
+      });
+    });
+
+    it("THEN the panel keeps rendering in document.body when there is no ThemeProvider", async () => {
+      const { container } = makeSut();
+
+      fireEvent.click(screen.getByRole("combobox"));
+
+      await waitFor(() => {
+        expect(screen.getAllByRole("listbox").length).toBeGreaterThan(0);
+      });
+      screen.getAllByRole("listbox").forEach((listbox) => {
+        expect(container.contains(listbox)).toBe(false);
+        expect(document.body.contains(listbox)).toBe(true);
+      });
+    });
+  });
+
+  describe("WHEN choosing the column wrapper class", () => {
+    const { classnames } = timePicker;
+
+    it("THEN the dropdown mode uses the dropdown column wrapper", async () => {
+      makeSut({ mode: "dropdown" });
+
+      fireEvent.click(screen.getByRole("combobox"));
+
+      await waitFor(() => {
+        expect(
+          document.getElementsByClassName(classnames.dropdownColumnWrapper)
+            .length
+        ).toBeGreaterThan(0);
+      });
+    });
+
+    it("THEN the scroll mode uses the scroll column wrapper", async () => {
+      makeSut({ mode: "scroll" });
+
+      fireEvent.click(screen.getByRole("combobox"));
+
+      await waitFor(() => {
+        expect(
+          document.getElementsByClassName(classnames.columnWrapper).length
+        ).toBeGreaterThan(0);
+      });
+      expect(
+        document.getElementsByClassName(classnames.dropdownColumnWrapper).length
+      ).toBe(0);
     });
   });
 });

@@ -13,8 +13,8 @@ const panel = style({
   flexDirection: "row",
   backgroundColor: varsThemeBase.colors.neutral.background,
   borderRadius: varsThemeBase.shape.border.radius[2],
-  boxShadow: varsThemeBase.shadow.level[3],
-  padding: `${varsThemeBase.spacing[1]} ${varsThemeBase.spacing[2]}`,
+  boxShadow: varsThemeBase.components.timePicker.panel.boxShadow,
+  padding: varsThemeBase.components.timePicker.panel.padding,
   gap: varsThemeBase.spacing[1],
   boxSizing: "border-box",
   zIndex: varsThemeBase.zIndex[800],
@@ -32,9 +32,10 @@ const buttonBase = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: `${varsThemeBase.spacing[2]} ${varsThemeBase.spacing[3]}`,
+  minWidth: varsThemeBase.components.timePicker.option.minWidth,
+  padding: varsThemeBase.components.timePicker.option.padding,
   fontFamily: varsThemeBase.fontFamily.sans,
-  fontSize: varsThemeBase.fontSize.body.base,
+  fontSize: varsThemeBase.components.timePicker.option.fontSize,
   fontWeight: varsThemeBase.fontWeight.regular,
   height: ITEM_HEIGHT,
 });
@@ -47,7 +48,8 @@ const column = style({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  height: PANEL_HEIGHT,
+  gap: varsThemeBase.components.timePicker.column.gap,
+  height: varsThemeBase.components.timePicker.column.height,
 });
 
 const columnLabel = style({
@@ -88,11 +90,11 @@ const optionState = styleVariants({
     optionBase,
     {
       backgroundColor: "transparent",
-      color: varsThemeBase.colors.neutral.textLow,
+      color: varsThemeBase.components.timePicker.option.color,
       selectors: {
         "&:hover": {
-          backgroundColor: varsThemeBase.colors.neutral.surface,
-          color: varsThemeBase.colors.neutral.textHigh,
+          backgroundColor: varsThemeBase.components.timePicker.option.hover.backgroundColor,
+          color: varsThemeBase.components.timePicker.option.hover.color,
         },
         "&:active": {
           backgroundColor: varsThemeBase.colors.neutral.surfaceHighlight,
@@ -103,12 +105,12 @@ const optionState = styleVariants({
   current: [
     optionBase,
     {
-      backgroundColor: varsThemeBase.colors.primary.surface,
-      border: `${varsThemeBase.shape.border.width[1]} solid ${varsThemeBase.colors.primary.surfaceHighlight}`,
+      backgroundColor: varsThemeBase.components.timePicker.option.current.backgroundColor,
+      border: `${varsThemeBase.shape.border.width[1]} solid ${varsThemeBase.components.timePicker.option.current.borderColor}`,
       color: varsThemeBase.colors.neutral.textHigh,
       selectors: {
         "&:hover": {
-          backgroundColor: varsThemeBase.colors.primary.surfaceHighlight,
+          backgroundColor: varsThemeBase.components.timePicker.option.current.hoverBackgroundColor,
         },
       },
     },
@@ -118,13 +120,18 @@ const optionState = styleVariants({
     {
       backgroundColor: varsThemeBase.colors.primary.interactive,
       color: varsThemeBase.colors.neutral.background,
-      fontWeight: varsThemeBase.fontWeight.medium,
+      fontWeight: varsThemeBase.components.timePicker.option.selected.fontWeight,
+      cursor: varsThemeBase.components.timePicker.option.selected.cursor,
       selectors: {
         "&:hover": {
-          backgroundColor: varsThemeBase.colors.primary.interactiveHover,
+          backgroundColor:
+            varsThemeBase.components.timePicker.option.selected
+              .hoverBackgroundColor,
         },
         "&:active": {
-          backgroundColor: varsThemeBase.colors.primary.interactivePressed,
+          backgroundColor:
+            varsThemeBase.components.timePicker.option.selected
+              .pressedBackgroundColor,
         },
       },
     },
@@ -161,7 +168,8 @@ const ampmContainer = style({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  height: PANEL_HEIGHT,
+  gap: varsThemeBase.components.timePicker.column.gap,
+  height: varsThemeBase.components.timePicker.column.height,
 });
 
 /* -------------------------------------------------------------------------------------------------
@@ -172,7 +180,7 @@ const divider = style({
   alignContent: "center",
   ":after": {
     content: ":",
-    display: "block",
+    display: varsThemeBase.components.timePicker.divider.display,
     margin: `${varsThemeBase.spacing[2]} 0`,
   },
 });
@@ -214,8 +222,16 @@ const gradientPosition = styleVariants({
 const columnWrapper = style({
   display: "flex",
   flexDirection: "column",
-  height: PANEL_HEIGHT,
+  height: varsThemeBase.components.timePicker.column.height,
 });
+
+// The dropdown mode has no Norte UI design yet: it keeps the panel height.
+const dropdownColumnWrapper = style([
+  columnWrapper,
+  {
+    height: PANEL_HEIGHT,
+  },
+]);
 
 /* -------------------------------------------------------------------------------------------------
  * Style - Dropdown Wrapper
@@ -292,6 +308,7 @@ export const timePickerStyles = {
     column,
     columnLabel,
     columnWrapper,
+    dropdownColumnWrapper,
     dropdownWrapper,
     dropdownScrollContainer,
     dropdownAmPm,

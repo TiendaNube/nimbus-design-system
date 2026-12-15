@@ -1,4 +1,5 @@
 import type {
+  ComplexStyleRule,
   GlobalStyleRule,
   StyleRule,
   createTheme as CreateTheme,
@@ -37,19 +38,20 @@ jest.mock("@vanilla-extract/css", () => {
     globalRules: {},
     styleRules: {},
   };
-  // style() takes a rule or a list of class names and rules. The merged rule
-  // keeps the declarations of the classes it composes, so a variant can be
-  // checked as the Alert renders it.
-  const mergeRules = (input: unknown): StyleRule =>
-    (Array.isArray(input) ? input : [input]).reduce<StyleRule>(
-      (merged, part) => ({
-        ...merged,
-        ...(typeof part === "string"
-          ? captured.styleRules[part]
-          : (part as StyleRule)),
-      }),
-      {}
-    );
+  // A composed class name stands for the rule it was created with, so the
+  // merged rule keeps its declarations and a variant can be checked as the
+  // Alert renders it.
+  const ruleOfClassName = (className: string): StyleRule =>
+    captured.styleRules[className] ?? {};
+  // style() takes a rule or a list of rules and (nested) class names.
+  const mergeRules = (input: ComplexStyleRule): StyleRule => {
+    if (!Array.isArray(input)) return input;
+    return input.reduce<StyleRule>((merged, part) => {
+      const rule =
+        typeof part === "string" ? ruleOfClassName(part) : mergeRules(part);
+      return { ...merged, ...rule };
+    }, {});
+  };
   return {
     ...actual,
     captured,
@@ -60,12 +62,10 @@ jest.mock("@vanilla-extract/css", () => {
     },
     // styleVariants keeps its own reference to style(), so the variants are
     // built here to capture each one.
-    styleVariants: (variants: Record<string, unknown>) =>
+    styleVariants: (variants: Record<string, ComplexStyleRule>) =>
       Object.fromEntries(
         Object.entries(variants).map(([name, rule]) => {
-          const className = actual.style(
-            rule as Parameters<typeof actual.style>[0]
-          );
+          const className = actual.style(rule);
           captured.styleRules[className] = mergeRules(rule);
           return [name, className];
         })
@@ -200,7 +200,7 @@ describe("GIVEN the Alert theme values", () => {
 // The selector list a Norte UI rule must use, as inNorteUi builds it.
 // vanilla-extract adds the "." to known class names when it writes the CSS,
 // so the rules hold bare names; `dot` builds the CSS form for matches().
-const buildInNorteUi = (dot: string) => {
+const buildInNorteUi = (dot: string): ((target: string) => string) => {
   const norteUiTheme = `:is(${dot}${nextNorteui}, ${dot}${nextNorteuiDark})`;
   const otherTheme = `:is(${dot}${dark}, ${dot}${next}, ${dot}${nextDark})`;
   return (target: string) =>
@@ -319,7 +319,7 @@ describe("GIVEN the Alert styles", () => {
 
     // Builds nested theme wrappers (outermost first) around an Alert body
     // with a title, and says whether the title rule matches it.
-    const titleMatchesIn = (themes: string[]) => {
+    const titleMatchesIn = (themes: string[]): boolean => {
       document.body.innerHTML = "";
       const parent = themes.reduce<HTMLElement>((outer, themeClass) => {
         const wrapper = document.createElement("div");

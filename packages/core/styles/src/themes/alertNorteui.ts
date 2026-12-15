@@ -1,4 +1,7 @@
+import type { StringLeaves } from "./buttonNorteui";
 import { vars } from "./contract.css";
+
+export type AlertThemeValues = StringLeaves<typeof vars.components.alert>;
 
 /**
  * Alert in `next-norteui`, as in the Norte UI Figma: no border, tighter
@@ -7,7 +10,7 @@ import { vars } from "./contract.css";
  * surfaceDisabled of the appearance, and surfaceHighlight for neutral. Every
  * value references `vars`, so the theme takes the colors from its own palette.
  */
-export const alertNorteui = {
+export const alertNorteui: AlertThemeValues = {
   padding: vars.spacing[3],
   gap: vars.spacing[3],
   borderRadius: vars.shape.border.radius[3],

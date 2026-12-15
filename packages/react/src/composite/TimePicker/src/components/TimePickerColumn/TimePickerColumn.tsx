@@ -93,7 +93,15 @@ export const TimePickerColumn: React.FC<TimePickerColumnProps> = ({
   const ariaLabel = label || (isCombined ? undefined : type);
 
   return (
-    <div className={classnames.columnWrapper} ref={wrapperRef}>
+    <div
+      className={
+        isCombined
+          ? // Falls back for `@nimbus-ds/styles` <= 9.77.0, which has no such class.
+            classnames.dropdownColumnWrapper ?? classnames.columnWrapper
+          : classnames.columnWrapper
+      }
+      ref={wrapperRef}
+    >
       <ScrollPane
         direction="vertical"
         showGradients={!isCombined}
