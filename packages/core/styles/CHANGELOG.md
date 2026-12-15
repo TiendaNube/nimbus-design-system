@@ -7,6 +7,7 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 #### 🎉 New features
 
 - Alert: In `next-norteui` and `next-norteui-dark` the Alert follows the Norte UI design, with no border, tighter spacing, larger corners and smaller text, plus new background colors in `next-norteui`, while other themes look the same. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Alert: In `next-norteui` and `next-norteui-dark` the icon can share a row with the title, where long titles wrap and the icon keeps its size. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
 ## 2026-12-14 `9.80.0`
 
@@ -33,8 +34,6 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 #### 🎉 New features
 
 - Stepper: Adds the `components.stepper` theme values (step radius, pending background and colors, completed color and its hover color, focus ring) and rules that only match under a Norte UI theme: the item drops the browser outline, every focused step draws the ring on its icon (an outline in forced-colors mode), a hovered or pressed completed step takes the hover check color and the current label is medium weight. Other themes look the same. ([#709](https://github.com/TiendaNube/nimbus-design-system/pull/709) by [@noecondoleo](https://github.com/noecondoleo))
-
-- Alert: Adds the `container__title` class, a row for the icon next to the title that Alert renders in the Norte UI themes. Its gap comes from `components.alert.title.gap`, the title inside it gets the Norte UI title values and wraps long words, and the icon keeps its size. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
 ## 2026-12-04 `9.77.0`
 
