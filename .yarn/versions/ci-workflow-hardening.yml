@@ -1,5 +1,5 @@
 releases:
-  "@nimbus-ds/scripts": patch
+  "@nimbus-ds/scripts": major
 
 declined:
   - nimbus-design-system
