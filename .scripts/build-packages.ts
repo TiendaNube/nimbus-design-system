@@ -13,7 +13,7 @@ try {
     args.includes("--all") || args.includes("--all-packages");
   const paths = globSync(path.join(".yarn/versions/*.yml"), {
     windowsPathsNoEscape: true,
-  }).sort((a, b) => a.localeCompare(b));
+  }).sort((a: string, b: string): number => a.localeCompare(b));
 
   if (!paths.length && !buildAll) {
     console.log(

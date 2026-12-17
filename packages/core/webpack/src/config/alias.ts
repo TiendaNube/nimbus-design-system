@@ -10,7 +10,7 @@ import { rootDir } from "../utils/constants";
 const paths = globSync(
   `${join(rootDir, "./packages/react/src/{atomic,composite}/*/src")}`,
   { windowsPathsNoEscape: true }
-).sort((a, b) => a.localeCompare(b));
+).sort((a: string, b: string): number => a.localeCompare(b));
 
 const packages = paths.reduce((prev: { [key: string]: string }, curr) => {
   const componentDirName = basename(dirname(curr));

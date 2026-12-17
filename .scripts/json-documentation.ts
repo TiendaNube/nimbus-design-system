@@ -13,14 +13,14 @@ try {
   const paths = {
     components: globSync(
       path.join("packages/react/src/*/*/src/!(*.spec|*.stories).types.ts"),
-      { windowsPathsNoEscape: true }
-    ).sort((a, b) => a.localeCompare(b)),
+      { windowsPathsNoEscape: true, posix: true }
+    ).sort((a: string, b: string): number => a.localeCompare(b)),
     subComponents: globSync(
       path.join(
         "packages/react/src/*/*/src/components/*/!(*.spec|*.stories).types.ts"
       ),
       { windowsPathsNoEscape: true }
-    ).sort((a, b) => a.localeCompare(b)),
+    ).sort((a: string, b: string): number => a.localeCompare(b)),
   };
 
   const options: DocgenOptions = {
