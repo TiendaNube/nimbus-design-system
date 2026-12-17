@@ -11,7 +11,7 @@ Package-specific changes not released in any package will be added here just bef
 
 #### 🐛 Bug fixes
 
-- Stops storing a personal access token in the publishing workspace environment, serializes release workflows, gates release environments, pins workflow action revisions, and validates release-candidate inputs against command injection. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+- Stops storing a personal access token in the publishing workspace environment, serializes release workflows, scopes publishing jobs to dedicated release environments (requiring administrator-configured reviewers for release-candidate approval), pins workflow action revisions, and validates release-candidate inputs against command injection. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-15
 
