@@ -3,11 +3,13 @@ import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 
 import { vars } from "./contract.css";
 import { accordionNorteui } from "./accordionNorteui";
+import { alertNorteui } from "./alertNorteui";
 import { avatarNorteui } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
 import { segmentedControlNorteui } from "./segmentedControlNorteui";
 import { sliderNorteui } from "./sliderNorteui";
+import { splitButtonNorteui } from "./splitButtonNorteui";
 import { stepperNorteui } from "./stepperNorteui";
 import { tableNorteui } from "./tableNorteui";
 import { tabsNorteui } from "./tabsNorteui";
@@ -134,6 +136,7 @@ export const variables = createTheme(vars, {
       background: vars.colors.neutral.surfaceHighlight,
     },
     slider: sliderNorteui,
+    splitButton: splitButtonNorteui,
     stepper: stepperNorteui,
     tabs: tabsNorteui,
     list: {
@@ -600,6 +603,7 @@ export const variables = createTheme(vars, {
       // Hover darkens toward textHigh so it no longer reads as disabled.
       neutral: { hoverColor: vars.colors.neutral.textHigh },
     },
+    alert: alertNorteui,
   },
   gradients: {
     aiGenerative: aiGenerativeGradients,

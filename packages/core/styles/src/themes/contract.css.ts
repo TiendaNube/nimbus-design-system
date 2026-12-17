@@ -411,6 +411,13 @@ export const vars = createGlobalThemeContract(
         boxShadow: "",
         padding: { base: "" },
       },
+      splitButton: {
+        height: "",
+        primary: { padding: "" },
+        secondary: { padding: "" },
+        focus: { boxShadow: "", borderColor: "" },
+        disabled: { background: "", borderColor: "" },
+      },
       stepper: {
         icon: {
           borderRadius: "",
@@ -586,6 +593,22 @@ export const vars = createGlobalThemeContract(
         paddingInlineEnd: "",
         boxShadow: "",
         primary: { background: "" },
+      },
+      alert: {
+        padding: "",
+        gap: "",
+        borderRadius: "",
+        borderWidth: "",
+        title: { fontSize: "", lineHeight: "", fontWeight: "", gap: "" },
+        body: { gap: "" },
+        content: { gap: "", fontSize: "", lineHeight: "" },
+        close: { padding: "", neutral: { hoverBackground: "" } },
+        skeleton: { height: "", borderRadius: "" },
+        neutral: { background: "" },
+        primary: { background: "" },
+        success: { background: "" },
+        warning: { background: "" },
+        danger: { background: "" },
       },
     },
     gradients: {
