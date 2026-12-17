@@ -11,7 +11,9 @@ try {
   const args = process.argv.slice(2);
   const buildAll =
     args.includes("--all") || args.includes("--all-packages");
-  const paths = globSync(path.join(".yarn/versions/*.yml")).sort();
+  const paths = globSync(path.join(".yarn/versions/*.yml"), {
+    windowsPathsNoEscape: true,
+  }).sort((a, b) => a.localeCompare(b));
 
   if (!paths.length && !buildAll) {
     console.log(

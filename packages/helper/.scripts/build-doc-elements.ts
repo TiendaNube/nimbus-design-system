@@ -48,7 +48,8 @@ export class CopyDocs {
 export const copyDocs = new CopyDocs();
 
 const paths = globSync(
-  nodepath.join(__dirname, "../../react/src/*/*/src/*.docs.json")
-).sort();
+  nodepath.join(__dirname, "../../react/src/*/*/src/*.docs.json"),
+  { windowsPathsNoEscape: true }
+).sort((a, b) => a.localeCompare(b));
 
 copyDocs.generate(paths);
