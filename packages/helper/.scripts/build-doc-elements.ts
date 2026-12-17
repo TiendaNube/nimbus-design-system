@@ -1,4 +1,4 @@
-import glob from "glob";
+import { globSync } from "glob";
 import nodepath from "path";
 import { dotCase } from "change-case";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "fs";
@@ -47,8 +47,9 @@ export class CopyDocs {
 
 export const copyDocs = new CopyDocs();
 
-const paths = glob.sync(
-  nodepath.join(__dirname, "../../react/src/*/*/src/*.docs.json")
-);
+const paths = globSync(
+  nodepath.join(__dirname, "../../react/src/*/*/src/*.docs.json"),
+  { windowsPathsNoEscape: true }
+).sort((a: string, b: string): number => a.localeCompare(b));
 
 copyDocs.generate(paths);

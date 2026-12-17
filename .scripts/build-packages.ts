@@ -1,5 +1,5 @@
 import path from "path";
-import glob from "glob";
+import { globSync } from "glob";
 import * as dotenv from "dotenv";
 import { PackageBuilder } from "@nimbus-ds/scripts/src";
 
@@ -11,7 +11,9 @@ try {
   const args = process.argv.slice(2);
   const buildAll =
     args.includes("--all") || args.includes("--all-packages");
-  const paths = glob.sync(path.join(".yarn/versions/*.yml"));
+  const paths = globSync(path.join(".yarn/versions/*.yml"), {
+    windowsPathsNoEscape: true,
+  }).sort((a: string, b: string): number => a.localeCompare(b));
 
   if (!paths.length && !buildAll) {
     console.log(

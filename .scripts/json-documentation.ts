@@ -1,4 +1,4 @@
-import glob from "glob";
+import { globSync } from "glob";
 import path from "path";
 
 import {
@@ -11,14 +11,16 @@ import fs from "fs";
 
 try {
   const paths = {
-    components: glob.sync(
-      path.join("packages/react/src/*/*/src/!(*.spec|*.stories).types.ts")
-    ),
-    subComponents: glob.sync(
+    components: globSync(
+      path.join("packages/react/src/*/*/src/!(*.spec|*.stories).types.ts"),
+      { windowsPathsNoEscape: true, posix: true }
+    ).sort((a: string, b: string): number => a.localeCompare(b)),
+    subComponents: globSync(
       path.join(
         "packages/react/src/*/*/src/components/*/!(*.spec|*.stories).types.ts"
-      )
-    ),
+      ),
+      { windowsPathsNoEscape: true }
+    ).sort((a: string, b: string): number => a.localeCompare(b)),
   };
 
   const options: DocgenOptions = {
