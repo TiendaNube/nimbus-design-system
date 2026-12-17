@@ -2,15 +2,15 @@
 
 This package is intended for internal use in generating custom script builds at design system build time.
 
-## 2026-12-01 `2.0.0`
+## 2026-12-17 `2.0.0`
 
 #### 🛠 Breaking changes
 
-- Removed the unused remote GitHub Action build trigger from the package builder so credentials cannot be sent to arbitrary destinations; consumers calling that capability must remove the call. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+- Removes the unused remote GitHub Action build trigger from the package builder so credentials cannot be sent to arbitrary destinations; consumers calling that capability must remove the call. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 
-- Stopped storing a personal access token in the publishing workspace environment and hardened release workflow inputs against command injection. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+- Stops storing a personal access token in the publishing workspace environment and validates release workflow inputs against command injection. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-25 `1.12.1`
 
