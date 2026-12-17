@@ -70,8 +70,11 @@ const config: Config.InitialOptions = {
   },
   transform: {
     "^.+\\.css\\.ts$": "babel-jest",
+    // css-what 8 ships ESM only; Jest 28 cannot load it untransformed.
+    "/node_modules/css-what/.+\\.js$": "babel-jest",
     ".+\\.(ts|tsx)$": "ts-jest",
   },
+  transformIgnorePatterns: ["/node_modules/(?!css-what/)"],
   testPathIgnorePatterns: [
     "/node_modules/",
     "/dist/",

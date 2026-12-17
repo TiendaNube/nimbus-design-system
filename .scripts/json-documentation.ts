@@ -1,4 +1,4 @@
-import glob from "glob";
+import { globSync } from "glob";
 import path from "path";
 
 import {
@@ -11,14 +11,14 @@ import fs from "fs";
 
 try {
   const paths = {
-    components: glob.sync(
+    components: globSync(
       path.join("packages/react/src/*/*/src/!(*.spec|*.stories).types.ts")
-    ),
-    subComponents: glob.sync(
+    ).sort(),
+    subComponents: globSync(
       path.join(
         "packages/react/src/*/*/src/components/*/!(*.spec|*.stories).types.ts"
       )
-    ),
+    ).sort(),
   };
 
   const options: DocgenOptions = {

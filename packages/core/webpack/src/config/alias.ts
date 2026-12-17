@@ -3,13 +3,13 @@
  * @see https://webpack.js.org/configuration/dev-server/
  */
 import dashify from "dashify";
-import glob from "glob";
+import { globSync } from "glob";
 import { basename, dirname, join } from "path";
 import { rootDir } from "../utils/constants";
 
-const paths = glob.sync(
+const paths = globSync(
   `${join(rootDir, "./packages/react/src/{atomic,composite}/*/src")}`
-);
+).sort();
 
 const packages = paths.reduce((prev: { [key: string]: string }, curr) => {
   const componentDirName = basename(dirname(curr));

@@ -1,0 +1,5 @@
+declined:
+  - nimbus-design-system
+  - "@nimbus-ds/styles"
+  - "@nimbus-ds/webpack"
+  - nimbus-helper
