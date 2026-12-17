@@ -4,9 +4,13 @@ This package is intended for internal use in generating custom script builds at 
 
 ## 2026-12-01 `1.12.2`
 
-#### 🔒 Security
+#### 🛠 Breaking changes
 
-- Removed `PackageBuilder.triggerBuildGithubAction`, which had no callers and sent `GITHUB_TOKEN` to any caller-supplied URL. The publish workflows no longer write a personal access token to `.env`.
+- Removed the unused remote GitHub Action build trigger from the package builder so credentials cannot be sent to arbitrary destinations; consumers calling that capability must remove the call. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Stopped storing a personal access token in the publishing workspace environment and hardened release workflow inputs against command injection. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-25 `1.12.1`
 
