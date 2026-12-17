@@ -15,7 +15,7 @@ jobs:
       discussions: write
     steps:
       - name: Generate tag release
-        uses: StephaneBour/actions-calver@v1.5
+        uses: StephaneBour/actions-calver@7efba78fb83e03f47f340aae613ce7fe7b77aa67 # v1.5
         id: calver
         with:
           date_format: "%Y.%m.%d"
@@ -24,8 +24,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: actions/checkout@v3
-      - uses: rickstaa/action-create-tag@v1
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+      - uses: rickstaa/action-create-tag@a1c7777fcb2fee4f19b0f283ba888afa11678b72 # v1
         with:
           tag: ${{ steps.calver.outputs.release }}
 

@@ -3,6 +3,16 @@
 This is the log of notable changes to the Design System Nimbus that are developer-facing.
 Package-specific changes not released in any package will be added here just before the release. Until then, you can find them in changelogs of the individual packages (see [packages](./packages) directory).
 
+## 2026-12-17
+
+#### 🛠 Breaking changes
+
+- Removes the unused remote GitHub Action build trigger in `@nimbus-ds/scripts@2.0.0` so credentials cannot be sent to arbitrary destinations; consumers calling that capability must remove the call. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Stops storing a personal access token in the publishing workspace environment, serializes release workflows, scopes publishing jobs to dedicated release environments (requiring administrator-configured reviewers for release-candidate approval), pins workflow action revisions, and validates release-candidate inputs against command injection. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-15
 
 #### 🎉 New features

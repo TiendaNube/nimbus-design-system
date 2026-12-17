@@ -22,11 +22,11 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
 
       - name: Send slack notification on chanel Ninbus updates
         id: slack-nimbus-updates
-        uses: slackapi/slack-github-action@v1.23.0
+        uses: slackapi/slack-github-action@007b2c3c751a190b6f0f040e47ed024deaa72844 # v1.23.0
         with:
           payload-file-path: ./.github/resources/payload-notification.json
         env:
@@ -35,7 +35,7 @@ jobs:
 
       - name: Send slack notification on chanel Ninbus deploying
         id: slack-deploying
-        uses: slackapi/slack-github-action@v1.23.0
+        uses: slackapi/slack-github-action@007b2c3c751a190b6f0f040e47ed024deaa72844 # v1.23.0
         with:
           payload-file-path: ./.github/resources/payload-notification.json
         env:
@@ -44,7 +44,7 @@ jobs:
 
       - name: Send slack notification on chanel Tech product updates
         id: slack-tech-product-updates
-        uses: slackapi/slack-github-action@v1.23.0
+        uses: slackapi/slack-github-action@007b2c3c751a190b6f0f040e47ed024deaa72844 # v1.23.0
         with:
           payload-file-path: ./.github/resources/payload-notification.json
         env:

@@ -89,33 +89,6 @@ export class PackageBuilder {
     execSync(command, { stdio: "inherit" });
   }
 
-  public async triggerBuildGithubAction(
-    url: string,
-    body: { [key: string]: string }
-  ) {
-    try {
-      if (!process.env.GITHUB_TOKEN) {
-        throw new Error(
-          "You need to set an environment variable called GITHUB_TOKEN with your personal git token"
-        );
-      }
-
-      await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `token ${process.env.GITHUB_TOKEN}`,
-        },
-        body: JSON.stringify(body),
-      });
-      console.log(`\x1b[32m 🏃‍♂️ Running building github action...  \x1b[0m`);
-    } catch (error: any) {
-      throw new Error(
-        `An error occurred while executing an action: ${error.message}`
-      );
-    }
-  }
-
   private getContentVersions(path: string): string {
     try {
       return fs.readFileSync(path, "utf8");
