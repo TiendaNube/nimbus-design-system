@@ -1,5 +1,6 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { ThemeProvider } from "@nimbus-ds/styles";
 
 import { Alert } from "./Alert";
 import { type AlertProps } from "./alert.types";
@@ -91,5 +92,38 @@ describe("GIVEN <Alert />", () => {
       makeSut({ show: false });
       expect(screen.queryByRole("status")).toBeNull();
     });
+  });
+
+  describe("WHEN it renders inside a theme", () => {
+    const markupIn = (
+      theme: React.ComponentProps<typeof ThemeProvider>["theme"],
+      title?: string
+    ): string | undefined => {
+      const { container, unmount } = render(
+        <ThemeProvider theme={theme}>
+          <Alert title={title} onRemove={jest.fn()}>
+            {alertChildren}
+          </Alert>
+        </ThemeProvider>
+      );
+      const markup = container.firstElementChild?.innerHTML;
+      unmount();
+      return markup;
+    };
+
+    it.each([
+      "dark",
+      "next",
+      "next-dark",
+      "next-norteui",
+      "next-norteui-dark",
+    ] as const)(
+      "THEN %s renders the same markup as base, with and without a title",
+      (theme) => {
+        expect(markupIn("base", alertTitle)).toContain(alertTitle);
+        expect(markupIn(theme, alertTitle)).toBe(markupIn("base", alertTitle));
+        expect(markupIn(theme)).toBe(markupIn("base"));
+      }
+    );
   });
 });

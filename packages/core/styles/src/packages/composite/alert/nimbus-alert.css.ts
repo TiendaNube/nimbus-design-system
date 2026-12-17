@@ -18,6 +18,15 @@ const base = vanillaStyle({
   borderStyle: "solid",
   borderWidth: alertVars.borderWidth,
   borderRadius: alertVars.borderRadius,
+  // Forced-colors mode drops the background and the Norte UI themes have no
+  // border, so an outline keeps the edge of the Alert visible there.
+  "@media": {
+    "(forced-colors: active)": {
+      selectors: {
+        [inNorteUi("&")]: { outline: "1px solid CanvasText" },
+      },
+    },
+  },
 });
 
 export const appearance = styleVariants({
@@ -103,7 +112,8 @@ const container__close = vanillaStyle({
   borderStyle: "solid",
   borderColor: "transparent",
   borderWidth: varsThemeBase.shape.border.width[1],
-  borderRadius: varsThemeBase.shape.border.radius[2],
+  // The button sits in the corner of the Alert, so it takes the same radius.
+  borderRadius: alertVars.borderRadius,
   transition: `all ${varsThemeBase.motion.speed.base}`,
   ":focus": {
     boxShadow: varsThemeBase.utils.focus,
@@ -182,4 +192,27 @@ globalStyle(inNorteUi(`${container__body} > h6`), {
   fontSize: alertVars.title.fontSize,
   lineHeight: alertVars.title.lineHeight,
   fontWeight: alertVars.title.fontWeight,
+  // A title without spaces (a URL, an id) wraps instead of overflowing.
+  overflowWrap: "anywhere",
+});
+
+// In the Norte UI themes the icon sits in a row with the title, and the content
+// starts below at the left edge of the Alert. The markup is the same in every
+// theme: the container becomes a grid and the body gives its box up, so the
+// title and the content are placed next to the icon. Without a title the icon
+// stays in its own column beside the content.
+globalStyle(inNorteUi(`${container}:has(> ${container__body} > h6)`), {
+  display: "grid",
+  gridTemplateColumns: "auto minmax(0, 1fr)",
+  alignItems: "center",
+  columnGap: alertVars.title.gap,
+  rowGap: alertVars.body.gap,
+});
+
+globalStyle(inNorteUi(`${container__body}:has(> h6)`), {
+  display: "contents",
+});
+
+globalStyle(inNorteUi(`${container__body} > h6 + ${container__content}`), {
+  gridColumn: "1 / -1",
 });

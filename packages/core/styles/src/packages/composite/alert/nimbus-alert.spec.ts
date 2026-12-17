@@ -233,6 +233,19 @@ describe("GIVEN the Alert styles", () => {
         });
       }
     );
+
+    it.each(tones)(
+      "THEN %s has an outline in forced-colors mode only under Norte UI, which has no border",
+      (tone) => {
+        expect(captured.styleRules[styles.appearance[tone]]["@media"]).toEqual({
+          "(forced-colors: active)": {
+            selectors: {
+              [inNorteUi("&")]: { outline: "1px solid CanvasText" },
+            },
+          },
+        });
+      }
+    );
   });
 
   describe("WHEN reading the container, body and content rules", () => {
@@ -262,11 +275,17 @@ describe("GIVEN the Alert styles", () => {
   });
 
   describe("WHEN reading the dismiss button rules", () => {
-    it.each(tones)("THEN %s reads its padding from the theme", (tone) => {
-      expect(
-        captured.styleRules[styles.container__close_appearance[tone]]
-      ).toMatchObject({ padding: alertVars.close.padding });
-    });
+    it.each(tones)(
+      "THEN %s reads its padding and the radius of the Alert from the theme",
+      (tone) => {
+        expect(
+          captured.styleRules[styles.container__close_appearance[tone]]
+        ).toMatchObject({
+          padding: alertVars.close.padding,
+          borderRadius: alertVars.borderRadius,
+        });
+      }
+    );
 
     it.each(["primary", "success", "warning", "danger"] as const)(
       "THEN %s uses its surfaceHighlight on hover",
@@ -290,27 +309,51 @@ describe("GIVEN the Alert styles", () => {
     });
   });
 
-  describe("WHEN styling the title", () => {
-    const titleSelector = inNorteUi(`${styles.container__body} > h6`);
+  describe("WHEN styling the title and its row", () => {
+    const body = styles.container__body;
+    const selectors = {
+      title: `${body} > h6`,
+      container: `${styles.container}:has(> ${body} > h6)`,
+      body: `${body}:has(> h6)`,
+      content: `${body} > h6 + ${styles.container__content}`,
+    };
+    const ruleOf = (target: string): GlobalStyleRule | undefined =>
+      captured.globalRules[inNorteUi(target)];
 
-    it("THEN the h6 title reads its size, line height and weight from the theme", () => {
-      expect(captured.globalRules[titleSelector]).toEqual({
+    it("THEN the h6 title reads its size, line height and weight from the theme and wraps long words", () => {
+      expect(ruleOf(selectors.title)).toEqual({
         fontSize: alertVars.title.fontSize,
         lineHeight: alertVars.title.lineHeight,
         fontWeight: alertVars.title.fontWeight,
+        overflowWrap: "anywhere",
       });
     });
 
-    it("THEN no other rule targets the title, so the other themes keep the Title styles", () => {
+    it("THEN the icon and the title share a row, with the gaps of the theme", () => {
+      expect(ruleOf(selectors.container)).toEqual({
+        display: "grid",
+        gridTemplateColumns: "auto minmax(0, 1fr)",
+        alignItems: "center",
+        columnGap: alertVars.title.gap,
+        rowGap: alertVars.body.gap,
+      });
+      expect(ruleOf(selectors.body)).toEqual({ display: "contents" });
+    });
+
+    it("THEN the content takes the full width below the title", () => {
+      expect(ruleOf(selectors.content)).toEqual({ gridColumn: "1 / -1" });
+    });
+
+    it("THEN every global rule is scoped to Norte UI, so the other themes keep the Alert they had", () => {
       expect(
         Object.keys(captured.globalRules).filter((selector) =>
-          selector.includes(styles.container__body)
+          selector.includes(body)
         )
-      ).toEqual([titleSelector]);
+      ).toEqual(Object.values(selectors).map(inNorteUi));
     });
 
     // Builds nested theme wrappers (outermost first) around an Alert body
-    // with a title, and says whether the title rule matches it.
+    // and says whether the title rule matches its title.
     const titleMatchesIn = (themes: string[]): boolean => {
       document.body.innerHTML = "";
       const parent = themes.reduce<HTMLElement>((outer, themeClass) => {
@@ -319,12 +362,12 @@ describe("GIVEN the Alert styles", () => {
         outer.appendChild(wrapper);
         return wrapper;
       }, document.body);
-      const body = document.createElement("div");
-      body.className = styles.container__body;
+      const bodyElement = document.createElement("div");
+      bodyElement.className = body;
       const title = document.createElement("h6");
-      body.appendChild(title);
-      parent.appendChild(body);
-      return title.matches(cssInNorteUi(`.${styles.container__body} > h6`));
+      bodyElement.appendChild(title);
+      parent.appendChild(bodyElement);
+      return title.matches(cssInNorteUi(`.${body} > h6`));
     };
 
     it.each([

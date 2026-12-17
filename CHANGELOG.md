@@ -17,7 +17,8 @@ Package-specific changes not released in any package will be added here just bef
 
 #### 🎉 New features
 
-- Alert followed the Norte UI design in `next-norteui` and `next-norteui-dark`. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Alert follows the Norte UI design in `next-norteui` and `next-norteui-dark`. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Alert shows the icon in a row with the title in `next-norteui` and `next-norteui-dark`. ([#699](https://github.com/TiendaNube/nimbus-design-system/pull/699) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
 ## 2026-12-09
 
