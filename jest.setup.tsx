@@ -20,9 +20,13 @@ jest.mock("@nimbus-ds/icons", () => ({
   ChevronDownIcon: () => <svg />,
   ChevronUpIcon: () => <svg />,
   CameraIcon: () => <svg />,
+  ChevronFirstIcon: () => <svg />,
+  ChevronLastIcon: () => <svg />,
   ChevronLeftIcon: () => <svg />,
   ChevronRightIcon: () => <svg />,
   ClockIcon: () => <svg />,
+  CheckIcon: () => <svg />,
+  ArrowLeftIcon: () => <svg />,
 }));
 
 // Mock ResizeObserver

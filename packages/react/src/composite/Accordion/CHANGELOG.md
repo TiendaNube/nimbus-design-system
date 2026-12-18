@@ -2,6 +2,28 @@
 
 The Accordion component allows us to compress content into containers that can be opened or closed.
 
+## 2026-12-04 `1.9.0`
+
+#### 🎉 New features
+
+- Reads its header padding, icon spacing and box, title and description size, chevron color, first-header border, open background and divider color from the `components.accordion` theme values of `@nimbus-ds/styles`. In `next-norteui` and `next-norteui-dark` the header padding is 8px by 12px with an 8px gap between icon and title, the icon lines up with the first line of the title, the first item has no top border (this wins over the header's `borderTop="base"`, explicit or default, and needs each `Accordion.Item` to be a direct child of `Accordion`, as it is by default), the open header and body keep the component background, dividers use `neutral.surfaceHighlight`, the title uses the h6 size (it keeps its `h5` tag) with 2px to a caption-height description, the icon sits in a fixed 32px `neutral.surfaceHighlight` box with 8px padding and radius, whatever the icon size, a title without description is centered on that box, the chevron uses `neutral.textDisabled`, and a long word in the title breaks so the chevron stays inside a narrow header. The body keeps its 16px side and bottom padding, as in Figma. The API and the look in the other themes are unchanged. The Accordion follows the closest theme: a `dark`, `next` or `next-dark` `ThemeProvider` nested inside Norte UI keeps the previous Accordion, and a Norte UI one nested inside those gets the Norte UI Accordion again; a nested `base` one does not, because `base` adds no theme class to tell it apart. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Accordion (covered by the Accordion style spec in `@nimbus-ds/styles`). ([#705](https://github.com/TiendaNube/nimbus-design-system/pull/705) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 💡 Others
+
+- Declares `@nimbus-ds/styles` as a peer dependency, because Accordion now needs the `components.accordion` theme values added in `@nimbus-ds/styles` 9.77.0. ([#705](https://github.com/TiendaNube/nimbus-design-system/pull/705) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-04 `1.8.3`
+
+#### 💡 Others
+
+- Reissues the rounded-corner fix with the coordinated aggregate recovery. The pending patch predicted already-published `1.8.2`; an exact deferred `1.8.3` target reconciles that drift without changing the manifest by hand. ([#609](https://github.com/TiendaNube/nimbus-design-system/pull/609) by [@prescillahurbin-tiendanube](https://github.com/prescillahurbin-tiendanube))
+
+## 2026-11-04 `1.8.2`
+
+#### 🐛 Bug fixes
+
+- Fixes the first header and the last header or body covering the rounded corners of a parent `Card`: they now inherit the container's border radius. ([#605](https://github.com/TiendaNube/nimbus-design-system/pull/605) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
 ## 2026-02-12 `1.8.0`
 
 #### 🎉 New features

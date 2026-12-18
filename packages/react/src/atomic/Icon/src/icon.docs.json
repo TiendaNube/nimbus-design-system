@@ -3,7 +3,7 @@
   "name": "Icon",
   "totalProps": 3,
   "packageName": "@nimbus-ds/icon",
-  "version": "3.5.1",
+  "version": "3.6.1",
   "docLink": "https://nimbus.nuvemshop.com.br/documentation/atomic-components/icon",
   "props": [
     {
@@ -17,6 +17,7 @@
       "default": "neutral-textLow",
       "enum": [
         "ai-generative",
+        "ai-generativeTextLow",
         "ai-gradientPurpleHigh",
         "currentColor",
         "danger-interactive",

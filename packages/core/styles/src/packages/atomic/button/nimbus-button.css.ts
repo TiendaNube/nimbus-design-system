@@ -6,19 +6,19 @@ const base = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  height: "2rem",
+  height: varsThemeBase.components.button.medium.height,
   width: "fit-content",
   textDecoration: "none",
   cursor: "pointer",
   boxSizing: "border-box",
-  padding: `${varsThemeBase.spacing["1-5"]} ${varsThemeBase.spacing[3]}`,
+  padding: varsThemeBase.components.button.medium.padding,
   gap: varsThemeBase.spacing[1],
   fontWeight: varsThemeBase.fontWeight.medium,
   lineHeight: varsThemeBase.lineWeight.body.base,
   fontSize: varsThemeBase.fontSize.body.base,
   fontFamily: varsThemeBase.fontFamily.sans,
   color: varsThemeBase.colors.neutral.textHigh,
-  borderRadius: varsThemeBase.shape.border.radius[2],
+  borderRadius: varsThemeBase.components.button.medium.radius,
   borderWidth: varsThemeBase.shape.border.width[1],
   borderStyle: "solid",
   borderColor: varsThemeBase.colors.neutral.interactive,
@@ -28,7 +28,7 @@ const base = style({
     cursor: "not-allowed",
   },
   ":focus-visible": {
-    boxShadow: varsThemeBase.utils.focus,
+    boxShadow: varsThemeBase.components.button.focus,
     outline: "none",
   },
 });
@@ -40,18 +40,45 @@ export const fullWidth = style({
 export const size = styleVariants({
   medium: {},
   small: {
-    height: "1.75rem",
-    padding: `${varsThemeBase.spacing["1-5"]} ${varsThemeBase.spacing[2]}`,
+    height: varsThemeBase.components.button.small.height,
+    padding: varsThemeBase.components.button.small.padding,
+    borderRadius: varsThemeBase.components.button.small.radius,
     fontSize: varsThemeBase.fontSize.body.caption,
     lineHeight: varsThemeBase.lineWeight.body.caption,
   },
   large: {
-    height: "2.75rem",
-    padding: `${varsThemeBase.spacing[3]} ${varsThemeBase.spacing[4]}`,
+    height: varsThemeBase.components.button.large.height,
+    padding: varsThemeBase.components.button.large.padding,
     fontSize: varsThemeBase.fontSize.body.highlight,
-    borderRadius: varsThemeBase.shape.border.radius[3],
-    gap: varsThemeBase.spacing[2],
+    borderRadius: varsThemeBase.components.button.large.radius,
+    gap: varsThemeBase.components.button.large.gap,
     lineHeight: varsThemeBase.lineWeight.body.base,
+  },
+});
+
+/**
+ * Filled tone Button. danger keeps the exact styles it had; success and
+ * warning use the same recipe with their own tone.
+ */
+const toneAppearance = (tone: "danger" | "success" | "warning") => ({
+  background: varsThemeBase.components.button[tone].background,
+  borderColor: varsThemeBase.components.button[tone].border,
+  color: varsThemeBase.components.button[tone].text,
+  ":hover": {
+    background: varsThemeBase.components.button[tone].hoverBackground,
+    borderColor: varsThemeBase.colors[tone].interactiveHover,
+  },
+  ":active": {
+    background: varsThemeBase.components.button[tone].pressedBackground,
+    borderColor: varsThemeBase.colors[tone].interactivePressed,
+    color: varsThemeBase.components.button[tone].pressedText,
+  },
+  ":disabled": {
+    background: varsThemeBase.components.button[tone].disabledBackground,
+    borderColor: varsThemeBase.components.button[tone].disabledBorder,
+  },
+  ":focus": {
+    borderColor: varsThemeBase.components.button[tone].focusBorder,
   },
 });
 
@@ -71,37 +98,15 @@ export const appearance = styleVariants({
         borderColor: varsThemeBase.colors.primary.interactivePressed,
       },
       ":disabled": {
-        background: varsThemeBase.colors.neutral.surfaceDisabled,
-        borderColor: varsThemeBase.colors.primary.surfaceHighlight,
+        background: varsThemeBase.components.button.primary.disabledBackground,
+        borderColor: varsThemeBase.components.button.primary.disabledBorder,
       },
       ":focus": {
-        borderColor: varsThemeBase.colors.primary.interactiveHover,
+        borderColor: varsThemeBase.components.button.primary.focusBorder,
       },
     },
   ],
-  danger: [
-    base,
-    {
-      background: varsThemeBase.colors.danger.surface,
-      borderColor: varsThemeBase.colors.danger.interactive,
-      color: varsThemeBase.colors.danger.textLow,
-      ":hover": {
-        background: varsThemeBase.colors.danger.surfaceHighlight,
-        borderColor: varsThemeBase.colors.danger.interactiveHover,
-      },
-      ":active": {
-        background: varsThemeBase.colors.danger.interactive,
-        borderColor: varsThemeBase.colors.danger.interactivePressed,
-      },
-      ":disabled": {
-        background: varsThemeBase.colors.neutral.surfaceDisabled,
-        borderColor: varsThemeBase.colors.danger.surfaceHighlight,
-      },
-      ":focus": {
-        borderColor: varsThemeBase.colors.danger.interactive,
-      },
-    },
-  ],
+  danger: [base, toneAppearance("danger")],
   neutral: [
     base,
     {
@@ -117,11 +122,11 @@ export const appearance = styleVariants({
         borderColor: varsThemeBase.colors.neutral.interactivePressed,
       },
       ":disabled": {
-        background: varsThemeBase.colors.neutral.surfaceDisabled,
-        borderColor: varsThemeBase.colors.neutral.surfaceHighlight,
+        background: varsThemeBase.components.button.neutral.disabledBackground,
+        borderColor: varsThemeBase.components.button.neutral.disabledBorder,
       },
       ":focus": {
-        borderColor: varsThemeBase.colors.primary.interactive,
+        borderColor: varsThemeBase.components.button.neutral.focusBorder,
       },
     },
   ],
@@ -131,18 +136,33 @@ export const appearance = styleVariants({
       background: "transparent",
       borderColor: "transparent",
       color: varsThemeBase.colors.neutral.textHigh,
+      // Before :hover and :active, so their border still wins on a focused
+      // Button, as it did when focus set no border.
+      ":focus-visible": {
+        borderColor: varsThemeBase.components.button.transparent.focusBorder,
+        boxShadow: varsThemeBase.components.button.transparent.focus,
+      },
       ":hover": {
-        backgroundColor: varsThemeBase.colors.neutral.surface,
-        borderColor: varsThemeBase.colors.neutral.interactiveHover,
+        backgroundColor:
+          varsThemeBase.components.button.transparent.hoverBackground,
+        borderColor: varsThemeBase.components.button.transparent.hoverBorder,
       },
       ":active": {
-        backgroundColor: varsThemeBase.colors.neutral.surfaceHighlight,
-        borderColor: varsThemeBase.colors.neutral.interactivePressed,
+        backgroundColor:
+          varsThemeBase.components.button.transparent.pressedBackground,
+        borderColor: varsThemeBase.components.button.transparent.pressedBorder,
       },
       ":disabled": {
         color: varsThemeBase.colors.neutral.textDisabled,
         background: "transparent",
         borderColor: "transparent",
+      },
+      selectors: {
+        // A focused Button keeps a border while pressed. Norte UI has no
+        // pressed border, so :active alone would clear the focus one.
+        "&:focus-visible:active": {
+          borderColor: varsThemeBase.colors.neutral.interactivePressed,
+        },
       },
     },
   ],
@@ -153,11 +173,16 @@ export const appearance = styleVariants({
       border: "none",
       color: varsThemeBase.colors.neutral.background,
       transition: `box-shadow ${varsThemeBase.motion.speed.fast} ease`,
+      ":focus-visible": {
+        boxShadow: varsThemeBase.components.button.aiPrimary.focus,
+      },
       ":hover": {
         background: gradients.aiGenerativeHover,
       },
       ":active": {
-        background: varsThemeBase.colors.aiGenerative.textLow,
+        // In base, dark, next and next-dark the pressed gradient is the flat
+        // aiGenerative.textLow, so those themes look the same as before.
+        background: gradients.aiGenerativePressed,
       },
       ":disabled": {
         background: createBorderGradient(
@@ -173,31 +198,38 @@ export const appearance = styleVariants({
     {
       background: createBorderGradient(
         gradients.aiGenerativeInteractive,
-        varsThemeBase.colors.neutral.background
+        varsThemeBase.components.button.aiSecondary.background
       ),
       borderColor: "transparent",
-      color: varsThemeBase.colors.neutral.textHigh,
+      color: varsThemeBase.components.button.aiSecondary.text,
       position: "relative",
+      // Before :hover, so the hover glow still wins on a focused Button.
+      ":focus-visible": {
+        borderColor: varsThemeBase.components.button.aiSecondary.focusBorder,
+        boxShadow: varsThemeBase.components.button.aiFocus,
+      },
       ":hover": {
         background: createBorderGradient(
           gradients.aiGenerativeHover,
-          varsThemeBase.colors.neutral.surface
+          varsThemeBase.components.button.aiSecondary.hoverBackground
         ),
-        boxShadow: `0 0 16px color-mix(in srgb, ${varsThemeBase.colors.aiGenerative.interactiveHover} 70%, transparent)`,
+        boxShadow: `0 0 16px color-mix(in srgb, ${varsThemeBase.components.button.aiSecondary.hoverGlow} 70%, transparent)`,
       },
       ":active": {
         background: createBorderGradient(
-          gradients.aiGenerativeHover,
+          gradients.aiGenerativePressed,
           varsThemeBase.colors.aiGenerative.surfaceHighlight
         ),
       },
       ":disabled": {
         background: createBorderGradient(
           gradients.aiGenerativeDisabled,
-          varsThemeBase.colors.neutral.surfaceDisabled
+          varsThemeBase.components.button.aiSecondary.disabledBackground
         ),
         color: varsThemeBase.colors.neutral.textDisabled,
       },
     },
   ],
+  success: [base, toneAppearance("success")],
+  warning: [base, toneAppearance("warning")],
 });

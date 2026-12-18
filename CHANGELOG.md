@@ -3,6 +3,56 @@
 This is the log of notable changes to the Design System Nimbus that are developer-facing.
 Package-specific changes not released in any package will be added here just before the release. Until then, you can find them in changelogs of the individual packages (see [packages](./packages) directory).
 
+## 2026-12-17
+
+#### 🛠 Breaking changes
+
+- Removes the unused remote GitHub Action build trigger in `@nimbus-ds/scripts@2.0.0` so credentials cannot be sent to arbitrary destinations; consumers calling that capability must remove the call. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Stops storing a personal access token in the publishing workspace environment, serializes release workflows, scopes publishing jobs to dedicated release environments (requiring administrator-configured reviewers for release-candidate approval), pins workflow action revisions, and validates release-candidate inputs against command injection. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-12-15
+
+#### 🎉 New features
+
+- Alert followed the Norte UI design in `next-norteui` and `next-norteui-dark`. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
+## 2026-12-09
+
+#### 🎉 New features
+
+- Pagination follows the Norte UI design in `next-norteui` and `next-norteui-dark`. ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-27
+
+#### 🐛 Bug fixes
+
+- CI: The turbo `build` task now declares `dist/**` as its output, so a cache hit restores each package's build instead of only replaying its logs. Before, a cache hit on `@nimbus-ds/webpack` left it without `dist` and the `@nimbus-ds/components` build failed. The root `tsconfig.json`, which every package build extends, is now part of the cache key, so changing it rebuilds the packages instead of restoring an older `dist`. ([#676](https://github.com/TiendaNube/nimbus-design-system/pull/676) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-20
+
+#### 🎉 New features
+
+- Publishes Combobox in `@nimbus-ds/components@5.68.0` with its CSS in `@nimbus-ds/styles@9.74.0`. ([#636](https://github.com/TiendaNube/nimbus-design-system/pull/636) by [@claude](https://github.com/apps/claude))
+
+#### 🐛 Bug fixes
+
+- Ships the Popover portal fix in `@nimbus-ds/popover@4.5.1`. ([#636](https://github.com/TiendaNube/nimbus-design-system/pull/636) by [@claude](https://github.com/apps/claude))
+
+## 2026-11-05
+
+#### 🎉 New features
+
+- Adds coexisting `next-norteui` and `next-norteui-dark` themes, the `@nimbus-ds/components/next` subpath export, live Admin preview watcher (`yarn watch:admin`), CI guardrails (`check:base-invariance`, `check:next-breaking`, `check:version-declarations`, `check:no-rc-deps`), and agent skills for the Norte UI evolution workflow. ([#597](https://github.com/TiendaNube/nimbus-design-system/pull/597) by [@harrytiendanube](https://github.com/harrytiendanube))
+
+## 2026-11-04
+
+#### 🐛 Bug fixes
+
+- Recovers Pagination in the stable aggregate with `@nimbus-ds/components@5.64.0` and `@nimbus-ds/styles@9.70.0`; reissues the pending Accordion patch at `1.8.3` to avoid an already-published target. No component source behavior changes. ([#609](https://github.com/TiendaNube/nimbus-design-system/pull/609) by [@prescillahurbin-tiendanube](https://github.com/prescillahurbin-tiendanube))
+
 ## 2026-08-06
 
 #### 🐛 Bug fixes

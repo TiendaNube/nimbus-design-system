@@ -67,6 +67,41 @@ function readPackageName(
 }
 
 /**
+ * Resolves a component's package name from its own manifest, or for Path D
+ * `/next` components without a standalone manifest, from the parent workspace
+ * manifest (`<parent>/next`).
+ */
+function resolvePackageName(
+  group: string,
+  componentRoot: string,
+  relativeComponentRoot: string,
+  cwd: string
+): string {
+  const componentManifestPath = path.join(componentRoot, "package.json");
+
+  if (fs.existsSync(componentManifestPath)) {
+    return readPackageName(componentRoot, relativeComponentRoot);
+  }
+
+  if (group === "next") {
+    const parentLocation = path.posix.dirname(
+      path.posix.dirname(path.posix.dirname(relativeComponentRoot))
+    );
+    const candidates = [parentLocation, "packages/react"];
+
+    for (const candidateRel of candidates) {
+      const candidateRoot = path.join(cwd, candidateRel);
+
+      if (fs.existsSync(path.join(candidateRoot, "package.json"))) {
+        return `${readPackageName(candidateRoot, candidateRel)}/next`;
+      }
+    }
+  }
+
+  return readPackageName(componentRoot, relativeComponentRoot);
+}
+
+/**
  * Splits a component's `src/` files into the ones the conventions already
  * account for and everything else.
  */
@@ -158,7 +193,12 @@ export function buildComponentEntry(
   );
   const srcFiles = listFiles(srcDir);
   const { unclaimed } = classifySrcFiles(srcDir, srcFiles, normalizedName);
-  const packageName = readPackageName(componentRoot, relComponentRoot);
+  const packageName = resolvePackageName(
+    group,
+    componentRoot,
+    relComponentRoot,
+    cwd
+  );
   const nested = listDirs(path.join(srcDir, "components"));
   const contexts = listDirs(path.join(srcDir, "contexts"));
   const extras = collectExtras(componentRoot, unclaimed, unclaimedSrcDirs);

@@ -5,6 +5,7 @@
 */
 
 // atomics
+export * from "@nimbus-ds/avatar";
 export * from "@nimbus-ds/badge";
 export * from "@nimbus-ds/box";
 export * from "@nimbus-ds/button";
@@ -40,6 +41,7 @@ export * from "@nimbus-ds/accordion";
 export * from "@nimbus-ds/alert";
 export * from "@nimbus-ds/card";
 export * from "@nimbus-ds/collapsible";
+export * from "@nimbus-ds/combobox";
 export * from "@nimbus-ds/modal";
 export * from "@nimbus-ds/pagination";
 export * from "@nimbus-ds/scroll-pane";

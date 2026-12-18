@@ -2,11 +2,18 @@
 
 Use a select box when a user needs to select one option from a list.
 
+## 2026-11-18 `2.9.0`
+
+#### 🎉 New features
+
+- In `next-norteui` the Select follows the Norte UI Figma (28px medium, 24px small, 6px radius and the Input borders, hover and focus); `next-norteui-dark` takes the same measurements with its current colors, and the API and `base`, `dark`, `next` and `next-dark` are unchanged. ([#655](https://github.com/TiendaNube/nimbus-design-system/pull/655) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-08-31 `2.8.0`
 
 #### 🎉 New features
 
 - Added a `small` visual size variant to `Select` while preserving numeric `size` values for the native HTML attribute. ([#530](https://github.com/TiendaNube/nimbus-design-system/pull/530) by [@noecondoleo](https://github.com/noecondoleo))
+- Added a `size` prop (`medium` | `small`) to `Select.Skeleton`; `small` matches the height and border radius of the small `Select`. ([#530](https://github.com/TiendaNube/nimbus-design-system/pull/530) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-02-12 `2.7.0`
 

@@ -2,11 +2,33 @@
 
 This package is intended for internal use in generating custom script builds at design system build time.
 
-## 2026-09-30 `1.11.0`
+## 2026-12-18 `2.1.0`
 
 #### 🎉 New features
 
 - Enriched the source map with exact component and style paths, public exports, Nimbus dependencies and available icon exports. Component package names are read directly from manifests. ([#578](https://github.com/TiendaNube/nimbus-design-system/pull/578) by [@prescillahurbin-tiendanube](https://github.com/prescillahurbin-tiendanube))
+
+## 2026-12-17 `2.0.0`
+
+#### 🛠 Breaking changes
+
+- Removes the unused remote GitHub Action build trigger from the package builder so credentials cannot be sent to arbitrary destinations; consumers calling that capability must remove the call. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Stops storing a personal access token in the publishing workspace environment and validates release workflow inputs against command injection. ([#688](https://github.com/TiendaNube/nimbus-design-system/pull/688) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-25 `1.12.1`
+
+#### 🐛 Bug fixes
+
+- `yarn publish:rc`: a `workspace:^` peer on `@nimbus-ds/styles` is published with a range that accepts a `@nimbus-ds/styles` release candidate. The new `--styles-rc=<version>` option picks that RC (for example `--styles-rc=9.74.0-rc.2`, published as `^9.74.0-rc.2`). Without it, if all unreleased styles RCs (those whose version is not published as stable yet) share one version, the first RC of that version is used; if there are RCs for several versions, the publisher stops before building and asks for `--styles-rc`. The original range is restored after publishing, and regular releases keep `workspace:^`. `yarn publish:rc` now exits with code 1 when it cannot publish, so the `publish-rc-manual` workflow fails instead of passing; the workflow takes the styles RC in the new optional `styles_rc` input. ([#673](https://github.com/TiendaNube/nimbus-design-system/pull/673) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-05 `1.12.0`
+
+#### 🎉 New features
+
+- Added `/next` subpath support in `Docgen` and `SourceMap` (`validateNextInMemory`), and updated `PackageBuilder` to aggregate packages across all `.yarn/versions/*.yml` manifests. ([#597](https://github.com/TiendaNube/nimbus-design-system/pull/597) by [@harrytiendanube](https://github.com/harrytiendanube))
 
 ## 2026-09-03 `1.9.0`
 

@@ -88,4 +88,32 @@ describe("componentDiscovery", () => {
     fs.writeFileSync(path.join(componentDir, "box_.tsx"), "");
     expectGenerationToThrow(cwd, /Ambiguous implementation/);
   });
+  it("resolves Path D /next components via parent packages/react workspace", () => {
+    const nextButtonDir = path.join(cwd, "packages/react/src/next/Button/src");
+
+    fs.mkdirSync(nextButtonDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(cwd, "packages/react/package.json"),
+      JSON.stringify({ name: "@nimbus-ds/components" })
+    );
+    fs.writeFileSync(path.join(nextButtonDir, "index.ts"), "");
+    fs.writeFileSync(path.join(nextButtonDir, "Button.tsx"), "");
+    fs.writeFileSync(path.join(nextButtonDir, "button.types.ts"), "");
+
+    const cfg = baseConfig(cwd);
+
+    cfg.groups.next = "packages/react/src/next";
+
+    const doc = generateSourceMap(cfg);
+    const nextButton = doc.components.find(
+      (component) => component.group === "next" && component.name === "Button"
+    );
+
+    expect(nextButton).toEqual({
+      name: "Button",
+      group: "next",
+      package: "@nimbus-ds/components/next",
+      path: "packages/react/src/next/Button",
+    });
+  });
 });

@@ -1,5 +1,5 @@
 releases:
-  "@nimbus-ds/scripts": minor
+  "@nimbus-ds/scripts": major
 
 declined:
   - nimbus-design-system
