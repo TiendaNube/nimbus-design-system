@@ -258,8 +258,8 @@ export const globalTheme = {
   },
   components: {
     avatar: {
-      // small and medium fit the content box of Button medium and large;
-      // large (40px) is for headers and welcome screens, outside Buttons.
+      // Only small fits the content box of Button medium and large; medium
+      // (32px) is for lists and large (40px) for headers and welcome screens.
       // Colors reference the theme's own tones, so every theme resolves them
       // to its palette.
       small: {
@@ -268,9 +268,9 @@ export const globalTheme = {
         iconSize: vars.spacing[3],
       },
       medium: {
-        size: vars.spacing[6],
-        fontSize: vars.fontSize.body.base,
-        iconSize: vars.spacing[4],
+        size: vars.spacing[8],
+        fontSize: vars.fontSize.body.highlight,
+        iconSize: vars.spacing[5],
       },
       large: {
         size: vars.spacing[10],
@@ -286,6 +286,19 @@ export const globalTheme = {
       ai: {
         background: vars.colors.aiGenerative.surface,
         color: vars.colors.aiGenerative.textLow,
+      },
+      primary: {
+        background: vars.colors.primary.surface,
+        color: vars.colors.primary.interactive,
+        borderColor: vars.colors.primary.surfaceHighlight,
+      },
+      // The corner badge grows with the avatar; its ring takes the page
+      // background so it stands apart from any circle color. Icons sit inside
+      // the circle, small enough that a square glyph keeps its corners.
+      badge: {
+        medium: { size: vars.spacing[3], iconSize: vars.spacing[2] },
+        large: { size: vars.spacing[4], iconSize: vars.spacing["2-5"] },
+        ring: vars.colors.neutral.background,
       },
     },
     thumbnail: {

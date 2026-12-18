@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-18 `9.82.0`
+
+#### 🎉 New features
+
+- Avatar: Adds the `primary` appearance and the corner badge in every theme, and the `medium` size grows from 24px to 32px in every theme. ([#740](https://github.com/TiendaNube/nimbus-design-system/issues/740) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-15 `9.81.0`
 
 #### 🎉 New features

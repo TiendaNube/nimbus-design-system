@@ -6,18 +6,19 @@ export interface AvatarComponents {
 }
 
 /**
- * Size of the avatar. `small` (20px) fits inside a medium Button and next to a
- * line of text; `medium` (24px) identifies who a block of content belongs to;
- * `large` (40px) leads a header or a welcome screen. Only `small` and `medium`
- * fit inside a Button.
+ * Size of the avatar. `small` (20px) fits inside a Button and next to a line
+ * of text; `medium` (32px) identifies who a list item or a block of content
+ * belongs to; `large` (40px) leads a header or a welcome screen. Only `small`
+ * fits inside a Button.
  */
 export type AvatarSize = "small" | "medium" | "large";
 
 /**
  * Color scheme of the avatar. `neutral` identifies a store or a person;
- * `ai` identifies an AI assistant.
+ * `primary` identifies a person or a contact in the primary color; `ai`
+ * identifies an AI assistant.
  */
-export type AvatarAppearance = "neutral" | "ai";
+export type AvatarAppearance = "neutral" | "primary" | "ai";
 
 export interface AvatarProperties {
   /**
@@ -35,6 +36,13 @@ export interface AvatarProperties {
    * @default neutral
    */
   appearance?: AvatarAppearance;
+  /**
+   * Content of the corner badge, such as a channel logo. Shown only on
+   * `medium` and `large`, and always hidden from assistive technologies: put
+   * what it means in the accessible name or in visible text. An icon is centered inside it.
+   * @TJS-type React.ReactNode
+   */
+  badge?: ReactNode;
   /**
    * Accessible name of the avatar. Without it the avatar is decorative and
    * hidden from assistive technologies, which is right when the name it

@@ -115,6 +115,81 @@ describe("GIVEN <Avatar />", () => {
     });
   });
 
+  describe("WHEN rendered with appearance primary", () => {
+    it("THEN should use the primary appearance", () => {
+      makeSut({ appearance: "primary" });
+      expect(screen.getByTestId("avatar-element").className).toContain(
+        "appearance_primary"
+      );
+    });
+  });
+
+  describe.each(["medium", "large"] as const)(
+    "WHEN rendered with a badge and size %s",
+    (size) => {
+      it("THEN should show the badge inside the avatar", () => {
+        makeSut({ size, badge: <svg data-testid="badge-icon" /> });
+        expect(
+          screen
+            .getByTestId("avatar-element")
+            .contains(screen.getByTestId("badge-icon"))
+        ).toBe(true);
+      });
+
+      it("THEN should not clip the badge", () => {
+        makeSut({ size, badge: <svg data-testid="badge-icon" /> });
+        expect(screen.getByTestId("avatar-element").className).toContain(
+          "withBadge"
+        );
+      });
+
+      it("THEN should use the badge size of the avatar", () => {
+        makeSut({ size, badge: <svg data-testid="badge-icon" /> });
+        expect(
+          screen.getByTestId("badge-icon").parentElement?.className
+        ).toContain(`badgeSize_${size}`);
+      });
+    }
+  );
+
+  describe("WHEN rendered with a badge and size small", () => {
+    it("THEN should not render the badge", () => {
+      makeSut({ size: "small", badge: <svg data-testid="badge-icon" /> });
+      expect(screen.queryByTestId("badge-icon")).toBeNull();
+    });
+  });
+
+  describe("WHEN rendered with a badge and an aria-label", () => {
+    it("THEN should hide the badge from assistive technologies", () => {
+      makeSut({
+        "aria-label": "Avatar",
+        badge: <svg data-testid="badge-icon" />
+      });
+      expect(
+        screen
+          .getByTestId("badge-icon")
+          .parentElement?.getAttribute("aria-hidden")
+      ).toBe("true");
+    });
+
+    it("THEN should keep the avatar name", () => {
+      makeSut({
+        "aria-label": "Avatar",
+        badge: <svg data-testid="badge-icon" />
+      });
+      expect(screen.getByRole("img", { name: "Avatar" })).toBeDefined();
+    });
+  });
+
+  describe.each([undefined, null])("WHEN rendered with badge %s", (badge) => {
+    it("THEN should render only its content", () => {
+      makeSut({ badge });
+      const element = screen.getByTestId("avatar-element");
+      expect(element.childNodes.length).toBe(1);
+      expect(element.className).not.toContain("withBadge");
+    });
+  });
+
   describe("WHEN rendered with a className", () => {
     it("THEN should keep it next to the avatar classes", () => {
       makeSut({ className: "custom-class" });

@@ -10,13 +10,13 @@ const makeSut = (props?: AvatarSkeletonProps) => {
 
 describe("GIVEN <Avatar.Skeleton />", () => {
   describe("WHEN rendered without a size", () => {
-    it("THEN should render a 1.5rem circle", () => {
+    it("THEN should render a 2rem circle", () => {
       makeSut();
       const style = screen
         .getByTestId("skeleton-element")
         .getAttribute("style");
-      expect(style).toMatch(/--width__\w{0,9}: 1.5rem;/);
-      expect(style).toMatch(/--height__\w{0,9}: 1.5rem;/);
+      expect(style).toMatch(/--width__\w{0,9}: 2rem;/);
+      expect(style).toMatch(/--height__\w{0,9}: 2rem;/);
       expect(style).toMatch(/--borderRadius__\w{0,9}: 9999px;/);
     });
   });
