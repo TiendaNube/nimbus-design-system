@@ -4,7 +4,7 @@ import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 import { vars } from "./contract.css";
 import { accordionNorteui } from "./accordionNorteui";
 import { alertNorteui } from "./alertNorteui";
-import { avatarNorteui } from "./avatarNorteui";
+import { avatarNorteuiDark } from "./avatarNorteui";
 import { buttonNorteui } from "./buttonNorteui";
 import { modalNorteui } from "./modalNorteui";
 import { segmentedControlNorteui } from "./segmentedControlNorteui";
@@ -106,7 +106,7 @@ const nextNorteuiDarkTheme = {
   components: {
     accordion: accordionNorteui,
     table: { row: tableNorteui.row, cell: tableNorteui.cell },
-    avatar: avatarNorteui,
+    avatar: avatarNorteuiDark,
     progressBar: {
       background: vars.colors.neutral.surfaceHighlight,
     },
