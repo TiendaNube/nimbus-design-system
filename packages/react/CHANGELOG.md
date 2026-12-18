@@ -7,7 +7,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 🎉 New features
 
-- Avatar: Adds the `primary` appearance and the `badge` prop, and `medium` grows from 24px to 32px. Needs `@nimbus-ds/styles` 9.82.0 or later. ([#740](https://github.com/TiendaNube/nimbus-design-system/issues/740) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: Adds the `primary` appearance and the `badge` prop, and `medium` grows from 24px to 32px. Needs `@nimbus-ds/styles` 9.82.0 or later. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-14 `5.74.0`
 

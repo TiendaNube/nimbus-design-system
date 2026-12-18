@@ -163,7 +163,7 @@ describe("GIVEN <Avatar />", () => {
     it("THEN should hide the badge from assistive technologies", () => {
       makeSut({
         "aria-label": "Avatar",
-        badge: <svg data-testid="badge-icon" />
+        badge: <svg data-testid="badge-icon" />,
       });
       expect(
         screen
@@ -175,18 +175,30 @@ describe("GIVEN <Avatar />", () => {
     it("THEN should keep the avatar name", () => {
       makeSut({
         "aria-label": "Avatar",
-        badge: <svg data-testid="badge-icon" />
+        badge: <svg data-testid="badge-icon" />,
       });
       expect(screen.getByRole("img", { name: "Avatar" })).toBeDefined();
     });
   });
 
-  describe.each([undefined, null])("WHEN rendered with badge %s", (badge) => {
-    it("THEN should render only its content", () => {
-      makeSut({ badge });
-      const element = screen.getByTestId("avatar-element");
-      expect(element.childNodes.length).toBe(1);
-      expect(element.className).not.toContain("withBadge");
+  describe.each([undefined, null, false, true])(
+    "WHEN rendered with badge %s",
+    (badge) => {
+      it("THEN should render only its content", () => {
+        makeSut({ badge });
+        const element = screen.getByTestId("avatar-element");
+        expect(element.childNodes.length).toBe(1);
+        expect(element.className).not.toContain("withBadge");
+      });
+    }
+  );
+
+  describe("WHEN rendered with badge 0", () => {
+    it("THEN should keep 0 as badge content", () => {
+      makeSut({ badge: 0 });
+      expect(screen.getByTestId("avatar-element").className).toContain(
+        "withBadge"
+      );
     });
   });
 

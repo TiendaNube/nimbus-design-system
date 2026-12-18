@@ -80,6 +80,7 @@ export const primary: Story = {
 export const withBadge: Story = {
   args: {
     appearance: "primary",
+    "aria-label": "Avatar WhatsApp",
     badge: <Icon color="primary-interactive" source={<WhatsappIcon />} />,
     children: <Icon color="currentColor" source={<UserIcon />} />
   }
@@ -109,7 +110,7 @@ export const conversationList: Story = {
   render: () => (
     <Box display="flex" flexDirection="column" gap="4">
       {[
-        { name: "Avatar", channel: <WhatsappIcon /> },
+        { name: "Avatar WhatsApp", channel: <WhatsappIcon /> },
         { name: "Avatar Instagram", channel: <InstagramIcon /> },
         { name: "Avatar Store", channel: <OnlineStoreIcon /> }
       ].map(({ name, channel }) => (
@@ -131,7 +132,7 @@ export const conversationList: Story = {
         >
           <Icon color="currentColor" source={<UserIcon />} />
         </Avatar>
-        <Text fontWeight="bold">Avatar large</Text>
+        <Text fontWeight="bold">Avatar large WhatsApp</Text>
       </Box>
     </Box>
   )
