@@ -4,6 +4,10 @@ import { execSync, execFileSync } from "child_process";
 
 /* eslint no-console: "off" */
 export class PackageBuilder {
+  /**
+   * Parses one or more `.yarn/versions/*.yml` manifest files and returns the
+   * deduplicated union of planned package names.
+   */
   public getPackagesToBuild(paths: string | string[]): string[] {
     const files = typeof paths === "string" ? [paths] : paths;
     return [
@@ -13,6 +17,13 @@ export class PackageBuilder {
         )
       ),
     ];
+  }
+
+  /**
+   * Collects the deduplicated union of package names across multiple `.yarn/versions/*.yml` files.
+   */
+  public getPackagesToBuildFromPaths(paths: string[]): string[] {
+    return this.getPackagesToBuild(paths);
   }
 
   // Yarn writes a small YAML subset. Reject unsupported release syntax rather
@@ -118,33 +129,6 @@ export class PackageBuilder {
     if (!command.trim()) return;
     console.log(`\x1b[32m 🏃‍♂️ Running building packages...  \x1b[0m`);
     execSync(command, { stdio: "inherit" });
-  }
-
-  public async triggerBuildGithubAction(
-    url: string,
-    body: { [key: string]: string }
-  ) {
-    try {
-      if (!process.env.GITHUB_TOKEN) {
-        throw new Error(
-          "You need to set an environment variable called GITHUB_TOKEN with your personal git token"
-        );
-      }
-
-      await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `token ${process.env.GITHUB_TOKEN}`,
-        },
-        body: JSON.stringify(body),
-      });
-      console.log(`\x1b[32m 🏃‍♂️ Running building github action...  \x1b[0m`);
-    } catch (error: any) {
-      throw new Error(
-        `An error occurred while executing an action: ${error.message}`
-      );
-    }
   }
 
   private getContentVersions(path: string): string {

@@ -8,9 +8,13 @@ dotenv.config({
 });
 
 try {
+  const args = process.argv.slice(2);
+  const buildAll = args.includes("--all") || args.includes("--all-packages");
   const paths = glob.sync(path.join(".yarn/versions/*.yml"));
   const packageBuilder = new PackageBuilder();
-  const packagesToBuild = packageBuilder.getPackagesToBuild(paths);
+  const packagesToBuild = buildAll
+    ? ["@nimbus-ds/styles", "@nimbus-ds/components"]
+    : packageBuilder.getPackagesToBuild(paths);
   packageBuilder.build(packagesToBuild, [
     "nimbus-design-system",
     "nimbus-helper",

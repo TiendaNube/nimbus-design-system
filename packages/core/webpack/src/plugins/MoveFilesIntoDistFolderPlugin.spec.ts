@@ -5,6 +5,17 @@ import webpack from "webpack";
 import type { Compiler } from "webpack";
 import { MoveFilesIntoDistFolderPlugin } from "./MoveFilesIntoDistFolderPlugin";
 
+const closeCompiler = (instance: Compiler) =>
+  new Promise<void>((resolve, reject) => {
+    instance.close((error) => {
+      if (error) {
+        reject(error);
+        return;
+      }
+      resolve();
+    });
+  });
+
 describe("MoveFilesIntoDistFolderPlugin", () => {
   let projectRoot: string;
   let pkgPath: string;
@@ -38,15 +49,7 @@ describe("MoveFilesIntoDistFolderPlugin", () => {
 
   afterEach(async () => {
     jest.restoreAllMocks();
-    await new Promise<void>((resolve, reject) => {
-      compiler.close((error) => {
-        if (error) {
-          reject(error);
-          return;
-        }
-        resolve();
-      });
-    });
+    await closeCompiler(compiler);
     await fs.rm(projectRoot, { recursive: true, force: true });
   });
 
@@ -99,13 +102,9 @@ describe("MoveFilesIntoDistFolderPlugin", () => {
         jest.spyOn(fs, "rename").mockRejectedValue(failure);
       }
 
-      await runPlugin();
+      await expect(runPlugin()).rejects.toThrow(failure);
 
       expect(await fs.readFile(pkgPath, "utf8")).toBe(originalManifest);
-      expect(console.error).toHaveBeenCalledWith(
-        "Error in MoveFilesIntoDistFolderPlugin:",
-        failure
-      );
       expect((await fs.readdir(projectRoot)).sort()).toEqual([
         "README.md",
         "dist",
@@ -113,4 +112,29 @@ describe("MoveFilesIntoDistFolderPlugin", () => {
       ]);
     }
   );
+
+  it("skips rewriting package.json when transformed content is unchanged", async () => {
+    const unchangedManifest =
+      '{\n  "name": "@nimbus-ds/fixture",\n  "version": "1.0.0"\n}\n';
+    await fs.writeFile(pkgPath, unchangedManifest);
+    const writeSpy = jest.spyOn(fs, "writeFile");
+    const renameSpy = jest.spyOn(fs, "rename");
+
+    const unchangedCompiler = webpack({
+      context: projectRoot,
+      mode: "none",
+      output: { path: path.join(projectRoot, "dist") }
+    });
+    new MoveFilesIntoDistFolderPlugin().apply(unchangedCompiler);
+    const compilation = unchangedCompiler.newCompilation(
+      unchangedCompiler.newCompilationParams()
+    );
+    try {
+      await unchangedCompiler.hooks.afterEmit.promise(compilation);
+      expect(writeSpy).not.toHaveBeenCalled();
+      expect(renameSpy).not.toHaveBeenCalled();
+    } finally {
+      await closeCompiler(unchangedCompiler);
+    }
+  });
 });

@@ -5,6 +5,8 @@ export const fillLeftVar = createVar();
 export const fillRightVar = createVar();
 export const thumbLeftVar = createVar();
 
+type SliderTone = "primary" | "success" | "warning" | "danger" | "neutral";
+
 const baseTrack = style({
   position: "relative",
   width: "100%",
@@ -36,20 +38,34 @@ const baseThumb = style({
   height: varsThemeBase.spacing[4],
   borderRadius: varsThemeBase.shape.border.radius.full,
   backgroundColor: varsThemeBase.colors.neutral.background,
-  border: `2px solid ${varsThemeBase.colors.primary.interactive}`,
+  border: `2px solid ${varsThemeBase.components.slider.thumb.borderColor.primary}`,
   cursor: "pointer",
   transition: `box-shadow ${varsThemeBase.motion.speed.fast} ease`,
   ":hover": {
-    boxShadow: `0 0 0 4px ${varsThemeBase.colors.primary.surface}`,
+    boxShadow: varsThemeBase.components.slider.thumb.hover.boxShadow,
   },
   ":focus": {
     outline: "none",
-    boxShadow: varsThemeBase.utils.focus,
-  },
-  ":active": {
-    boxShadow: `0 0 0 6px ${varsThemeBase.colors.primary.surface}`,
+    boxShadow: varsThemeBase.components.slider.thumb.focus.boxShadow,
   },
 });
+
+// Border and pressed ring per appearance. Declared before thumbDisabled so
+// the disabled border and the disabled :active reset still win.
+const thumbTones: Record<SliderTone, SliderTone> = {
+  primary: "primary",
+  success: "success",
+  warning: "warning",
+  danger: "danger",
+  neutral: "neutral",
+};
+
+export const thumbAppearance = styleVariants(thumbTones, (tone) => ({
+  borderColor: varsThemeBase.components.slider.thumb.borderColor[tone],
+  ":active": {
+    boxShadow: varsThemeBase.components.slider.thumb.pressed.boxShadow[tone],
+  },
+}));
 
 export const thumbValue = style({
   marginTop: varsThemeBase.spacing[1],
@@ -62,7 +78,7 @@ export const thumbValue = style({
 
 const thumbDisabled = style({
   backgroundColor: varsThemeBase.colors.neutral.background,
-  border: `2px solid ${varsThemeBase.colors.neutral.surfaceHighlight}`,
+  border: `2px solid ${varsThemeBase.components.slider.thumb.disabled.borderColor}`,
   cursor: "not-allowed",
   ":hover": {
     boxShadow: "none",
@@ -79,7 +95,7 @@ const thumbDisabled = style({
 const fillDisabled = style([
   baseFill,
   {
-    backgroundColor: varsThemeBase.colors.neutral.surfaceHighlight,
+    backgroundColor: varsThemeBase.components.slider.fill.disabledBackground,
   },
 ]);
 
@@ -100,13 +116,13 @@ export const track = styleVariants({
   default: [
     baseTrack,
     {
-      backgroundColor: varsThemeBase.colors.neutral.surfaceDisabled,
+      backgroundColor: varsThemeBase.components.slider.track.background,
     },
   ],
   disabled: [
     baseTrack,
     {
-      backgroundColor: varsThemeBase.colors.neutral.surfaceDisabled,
+      backgroundColor: varsThemeBase.components.slider.track.background,
       cursor: "not-allowed",
     },
   ],
@@ -143,7 +159,7 @@ export const fill = styleVariants({
   neutral: [
     baseFill,
     {
-      backgroundColor: varsThemeBase.colors.neutral.interactive,
+      backgroundColor: varsThemeBase.components.slider.fill.neutral,
     },
   ],
 });

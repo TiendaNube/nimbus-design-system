@@ -3,13 +3,14 @@
   "name": "Badge",
   "totalProps": 4,
   "packageName": "@nimbus-ds/badge",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "docLink": "https://nimbus.nuvemshop.com.br/documentation/atomic-components/badge",
   "props": [
     {
       "description": "Change the visual style of the badge.",
       "default": "neutral",
       "enum": [
+        "ai-generative",
         "danger",
         "neutral",
         "primary",

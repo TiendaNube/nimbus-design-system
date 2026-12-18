@@ -3,7 +3,7 @@
   "name": "Button",
   "totalProps": 6,
   "packageName": "@nimbus-ds/button",
-  "version": "2.11.1",
+  "version": "2.13.2",
   "docLink": "https://nimbus.nuvemshop.com.br/documentation/atomic-components/button",
   "props": [
     {
@@ -39,7 +39,9 @@
         "danger",
         "neutral",
         "primary",
-        "transparent"
+        "success",
+        "transparent",
+        "warning"
       ],
       "type": "string",
       "title": "appearance",

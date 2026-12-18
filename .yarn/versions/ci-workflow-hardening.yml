@@ -1,0 +1,6 @@
+releases:
+  "@nimbus-ds/scripts": major
+
+declined:
+  - nimbus-design-system
+  - nimbus-helper

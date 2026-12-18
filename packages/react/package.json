@@ -1,11 +1,12 @@
 {
   "name": "@nimbus-ds/components",
-  "version": "5.63.0",
+  "version": "5.74.0",
   "license": "MIT",
   "main": "dist/index.js",
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "next"
   ],
   "sideEffects": false,
   "scripts": {
@@ -19,6 +20,7 @@
     "react-indiana-drag-scroll": "^2.2.0"
   },
   "peerDependencies": {
+    "@nimbus-ds/styles": "workspace:^",
     "react": "^16.8 || ^17.0 || ^18.0 || ^19.0",
     "react-dom": "^16.8 || ^17.0 || ^18.0 || ^19.0"
   },
@@ -38,9 +40,18 @@
       "import": "./dist/index.js",
       "require": "./dist/index.js"
     },
+    "./next": {
+      "types": "./dist/next/index.d.ts",
+      "import": "./dist/next/index.js",
+      "require": "./dist/next/index.js"
+    },
     "./components-props.json": {
       "import": "./dist/components-props.json",
       "require": "./dist/components-props.json"
+    },
+    "./Avatar": {
+      "import": "./dist/Avatar/index.js",
+      "require": "./dist/Avatar/index.js"
     },
     "./Badge": {
       "import": "./dist/Badge/index.js",
@@ -174,6 +185,10 @@
       "import": "./dist/Collapsible/index.js",
       "require": "./dist/Collapsible/index.js"
     },
+    "./Combobox": {
+      "import": "./dist/Combobox/index.js",
+      "require": "./dist/Combobox/index.js"
+    },
     "./Modal": {
       "import": "./dist/Modal/index.js",
       "require": "./dist/Modal/index.js"
@@ -213,6 +228,13 @@
     "./TimePicker": {
       "import": "./dist/TimePicker/index.js",
       "require": "./dist/TimePicker/index.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "next": [
+        "./dist/next/index.d.ts"
+      ]
     }
   }
 }

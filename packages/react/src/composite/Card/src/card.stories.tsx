@@ -69,6 +69,28 @@ export const WithHeader: Story = {
   },
 };
 
+export const WithHeaderAction: Story = {
+  args: {
+    children: (
+      <>
+        <Card.Header title="Title">
+          <Button appearance="transparent">Action</Button>
+        </Card.Header>
+        <Card.Body>
+          <Box
+            borderStyle="dashed"
+            padding="2"
+            borderWidth="1"
+            borderColor="neutral-interactive"
+          >
+            <Text textAlign="center">Replace me with your content</Text>
+          </Box>
+        </Card.Body>
+      </>
+    ),
+  },
+};
+
 export const WithFooterAndHeader: Story = {
   args: {
     children: (

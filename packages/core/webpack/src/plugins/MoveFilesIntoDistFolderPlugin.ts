@@ -51,21 +51,29 @@ export class MoveFilesIntoDistFolderPlugin {
             ? trailingWhitespaceMatch[1]
             : "";
 
-          // Replace atomically so concurrent Yarn readers never see a partial manifest.
+          // Replace atomically only when content changed, so concurrent Yarn
+          // readers never see a partial manifest and file watchers (e.g. Vite)
+          // do not trigger spurious full reloads.
           const newPackageJsonContent =
             JSON.stringify(transformedPackageJson, null, 2) +
             trailingWhitespace;
-          const temporaryPath = `${pkgPath}.${randomUUID()}.tmp`;
-          const { mode } = await fs.stat(pkgPath);
-          try {
-            await fs.writeFile(temporaryPath, newPackageJsonContent, {
-              mode,
-              flag: "wx"
-            });
-            await fs.chmod(temporaryPath, mode);
-            await fs.rename(temporaryPath, pkgPath);
-          } finally {
-            await fs.rm(temporaryPath, { force: true });
+          if (newPackageJsonContent !== packageJsonRaw) {
+            const temporaryPath = `${pkgPath}.${randomUUID()}.tmp`;
+            const { mode } = await fs.stat(pkgPath);
+            try {
+              await fs.writeFile(temporaryPath, newPackageJsonContent, {
+                mode,
+                flag: "wx"
+              });
+              await fs.chmod(temporaryPath, mode);
+              await fs.rename(temporaryPath, pkgPath);
+            } finally {
+              await fs.rm(temporaryPath, { force: true });
+            }
+          }
+
+          if (process.env.NIMBUS_SKIP_DTS === "true") {
+            return;
           }
 
           // Move additional files (defaults: CHANGELOG.md, README.md)
@@ -87,7 +95,7 @@ export class MoveFilesIntoDistFolderPlugin {
             })
           );
         } catch (error) {
-          console.error("Error in MoveFilesIntoDistFolderPlugin:", error);
+          throw error instanceof Error ? error : new Error(String(error));
         }
       }
     );

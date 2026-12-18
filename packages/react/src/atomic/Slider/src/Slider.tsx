@@ -130,6 +130,7 @@ const SliderBase = forwardRef<HTMLDivElement, SliderBaseProps>(
           >
             <SliderThumb
               type="single"
+              appearance={appearance}
               percentage={percentage}
               value={displayValue}
               minAriaValue={min}

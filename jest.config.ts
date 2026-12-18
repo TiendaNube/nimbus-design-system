@@ -9,6 +9,7 @@ const config: Config.InitialOptions = {
     "@nimbus-ds/styles": "<rootDir>/packages/core/styles/src",
     "@nimbus-ds/typings": "<rootDir>/packages/core/typings/src",
     // atomics
+    "@nimbus-ds/avatar": "<rootDir>/packages/react/src/atomic/Avatar/src",
     "@nimbus-ds/badge": "<rootDir>/packages/react/src/atomic/Badge/src",
     "@nimbus-ds/box": "<rootDir>/packages/react/src/atomic/Box/src",
     "@nimbus-ds/button": "<rootDir>/packages/react/src/atomic/Button/src",
@@ -44,6 +45,8 @@ const config: Config.InitialOptions = {
       "<rootDir>/packages/react/src/composite/Accordion/src",
     "@nimbus-ds/alert": "<rootDir>/packages/react/src/composite/Alert/src",
     "@nimbus-ds/card": "<rootDir>/packages/react/src/composite/Card/src",
+    "@nimbus-ds/combobox":
+      "<rootDir>/packages/react/src/composite/Combobox/src",
     "@nimbus-ds/modal": "<rootDir>/packages/react/src/composite/Modal/src",
     "@nimbus-ds/pagination":
       "<rootDir>/packages/react/src/composite/Pagination/src",

@@ -2,6 +2,150 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-15 `9.81.0`
+
+#### 🎉 New features
+
+- Alert: In `next-norteui` and `next-norteui-dark` the Alert follows the Norte UI design, with no border, tighter spacing, larger corners and smaller text, plus new background colors in `next-norteui`, while other themes look the same. ([#692](https://github.com/TiendaNube/nimbus-design-system/pull/692) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
+## 2026-12-14 `9.80.0`
+
+#### 🎉 New features
+
+- SplitButton: Adds the `components.splitButton` theme values (height, padding of each button, focus ring and border, and disabled colors). In `next-norteui` and `next-norteui-dark` both buttons are 28px tall with the 6px Button radius, the primary button uses the Norte UI padding, the focus is a 2px `neutral.interactive` ring outside the button with a 1px `primary.interactivePressed` border, and disabled uses the disabled primary Button fill with no separator. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the look of the previous SplitButton. ([#733](https://github.com/TiendaNube/nimbus-design-system/pull/733) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-12-11 `9.79.0`
+
+#### 🎉 New features
+
+- Table: Adds the `components.table` theme values (row divider color and cell vertical alignment), `neutral-surfaceDisabled` as a row `backgroundColor`, and rules that only match under a Norte UI theme and follow the closest theme class, as in Card and Modal. A `base` theme adds no class, so one nested inside Norte UI still gets these rules. In `base`, `dark`, `next` and `next-dark` outside a Norte UI theme the values reference the current Table ones and the rules match nothing, so the Table looks exactly as before. In `next-norteui` and `next-norteui-dark` the row dividers are `neutral.surfaceHighlight`, cell content is centered vertically, and the head row is always `neutral.surface`: it has no hover or pressed color and wins over the `backgroundColor` passed to the head row. Also under Norte UI, every enabled `Link` inside the table body is `neutral.textHigh` whatever `appearance` it asks for, a `Text` inside that link takes the link color instead of its own `color`, and the link is underlined on hover and when pressed even with `textDecoration="none"`. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in. `dark`, `next` and `next-dark` keep the exact previous Table, and `base` does too unless a Norte UI theme wraps it. ([#723](https://github.com/TiendaNube/nimbus-design-system/pull/723) by [@noecondoleo](https://github.com/noecondoleo))
+- TimePicker: Adds the `components.timePicker` theme values (panel padding and shadow, column height and gap, the colon between the columns, and the option width, padding, text size, text color, hover, current and selected look). In `base`, `dark`, `next` and `next-dark` they reference the current TimePicker values, so the TimePicker looks exactly as before. In `next-norteui` and `next-norteui-dark` the scroll panel has 12px of padding and a 2px `neutral.interactiveHover` outline, each column is 236px tall with 32px options, 2px between them, and no colon, and the options use the 12px caption size with `neutral.textHigh`, a `neutral.surfaceHighlight` hover, a `neutral.surfaceDisabled` chip without a border for the current time and a regular weight when selected, which has no hover or pressed color and keeps the default cursor. The dropdown mode keeps its own height and padding but shares the panel shadow, the option look and the AM/PM gap. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous TimePicker. ([#717](https://github.com/TiendaNube/nimbus-design-system/pull/717) by [@noecondoleo](https://github.com/noecondoleo))
+- Tabs: Adds the `components.tabs` theme values (divider width and color, and the tab height, padding, radius, label color and hover, pressed and focus styles). In `base`, `dark`, `next` and `next-dark` they reference the current Tabs values, so the Tabs look exactly as before. In `next-norteui` and `next-norteui-dark` the row is 37px tall (a 36px tab over a 1px `neutral.interactive` divider), the tabs have 16px side padding and a 20px line height, the inactive label is `neutral.textLow` and turns `neutral.textHigh` on hover, and the hover and pressed backgrounds are `neutral.surfaceDisabled` and `neutral.surfaceHighlight` with 4px top corners. The active indicator sits on the divider, is as wide as the tab without its padding and has 2px top corners; on hover, pressed and keyboard focus the active label and the indicator use `primary.interactiveHover` (`primary.interactivePressed` in `next-norteui-dark`, which keeps the label above 4.5:1 on the dark hover and pressed backgrounds). Keyboard focus (`:focus-visible`) shows a 2px `neutral.textLow` border inside the tab and a 2px `neutral.interactiveHover` ring, and a tab clicked with the mouse shows no ring. In forced-colors mode the focused tab shows a `Highlight` outline instead. The line height, hover color, focus and indicator rules only match under a Norte UI theme and follow the closest theme, as in Card and Modal. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Tabs. ([#711](https://github.com/TiendaNube/nimbus-design-system/pull/711) by [@noecondoleo](https://github.com/noecondoleo))
+- SegmentedControl: Adds the `components.segmentedControl` theme values (segment height, padding, radius, border width, typography, focus ring, full-width size, the background of each state, the selected shadow and text, and the skeleton size) and a container class whose rule only matches under a Norte UI theme and follows the closest theme, as in Card and Modal: a `dark`, `next` or `next-dark` theme nested inside Norte UI keeps its own look, while a nested `base` theme still gets the Norte UI rule, because `base` adds no theme class. The rule covers up to three nested Norte UI levels. In `base`, `dark`, `next` and `next-dark` the values reference the current SegmentedControl ones and the container class declares nothing, so it looks exactly as before. In `next-norteui` and `next-norteui-dark` the container has a `neutral.surfaceDisabled` background, a 1px `neutral.surfaceHighlight` border and 4px around the segments; segments are 20px tall (24px when full width) with a 4px radius, caption text and no border; the selected segment is a `neutral.background` pill with `primary.interactive` text; hover and pressed change the background instead of the border; and the focus ring is the Input one (2px `neutral.interactiveHover` in `next-norteui`). In `next-norteui` the selected segment also has the level 2 shadow in `neutral.interactiveHover`; `next-norteui-dark` has no shadow. In forced-colors mode, where box shadows are dropped, the focused segment gets a 2px `Highlight` outline and the selected segment an inner one, in every theme. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous SegmentedControl. ([#710](https://github.com/TiendaNube/nimbus-design-system/pull/710) by [@noecondoleo](https://github.com/noecondoleo))
+- Pagination: In `next-norteui` and `next-norteui-dark` the default buttons and spacing follow the Norte UI design, with a new hover fill on the pages that are not the current one, while other themes look the same. ([#712](https://github.com/TiendaNube/nimbus-design-system/pull/712) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Button: In `next-norteui` and `next-norteui-dark` the focused Button follows the Norte UI Figma with a 2px `neutral.interactive` ring (`aiGenerative.surfaceHighlight` on the AI appearances) and a darker 1px border, through new `components.button` focus theme values that keep `base`, `dark`, `next` and `next-dark` unchanged. ([#724](https://github.com/TiendaNube/nimbus-design-system/pull/724) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-12-09 `9.78.0`
+
+#### 🎉 New features
+
+- Stepper: Adds the `components.stepper` theme values (step radius, pending background and colors, completed color and its hover color, focus ring) and rules that only match under a Norte UI theme: the item drops the browser outline, every focused step draws the ring on its icon (an outline in forced-colors mode), a hovered or pressed completed step takes the hover check color and the current label is medium weight. Other themes look the same. ([#709](https://github.com/TiendaNube/nimbus-design-system/pull/709) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-12-04 `9.77.0`
+
+#### 🎉 New features
+
+- Card: Adds the `components.card` theme values (radius, shadow and `base` padding) and the `Card.Header` classes for the title size and the title row, whose rules only match under a Norte UI theme. They follow the closest theme: a `dark`, `next` or `next-dark` theme nested inside Norte UI keeps its own header, and Norte UI nested inside those gets the Norte UI header again; a nested `base` theme still gets the Norte UI rules, because `base` adds no theme class. In `base`, `dark`, `next` and `next-dark` they reference the current Card values, so the Card looks exactly as before. In `next-norteui` and `next-norteui-dark` the radius is 12px and the `base` padding stays at 16px; in `next-norteui` the shadow is level 2 with the Norte UI `neutral.interactiveHover`, and `next-norteui-dark` keeps the current shadow. In both Norte UI themes the `Card.Header` title uses the h5 size and wraps long words, and a header with `title` and `children` puts them in one row 16px apart, moving the children to a second line when they do not fit. In the other themes those classes declare nothing, so a custom header layout keeps working. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Card (verified by `yarn check:base-invariance`). ([#691](https://github.com/TiendaNube/nimbus-design-system/pull/691) by [@noecondoleo](https://github.com/noecondoleo))
+- Modal: Adds the `components.modal` theme values (radius, shadow, overlay color, `Modal.Header` title size, close button position and size, and the divider above `Modal.Footer`). In `base`, `dark`, `next` and `next-dark` they reference the current Modal values, so the Modal looks exactly as before. In `next-norteui` and `next-norteui-dark` the radius is 16px, the `Modal.Header` title uses the h5 size, the close button is 28px and centered on the title line, and `Modal.Footer` has a `neutral.interactive` divider above it with 16px under it. The divider follows the edges of the Modal even when the footer is inside a wrapper, such as a positioned form. The title size is a new class on the title `Modal.Header` renders, so a heading passed in `tag` keeps its own typography. The title and footer rules only match under a Norte UI theme and follow the closest theme, as in Card; in the other themes they declare nothing, so a custom `Modal.Footer` padding keeps working. In `next-norteui` the shadow is the Figma level 6 (12px offset and 16px blur in `neutral.textLow`) and the overlay is `neutral.textHigh` at 60%; `next-norteui-dark` keeps the current shadow and overlay. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Modal. ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
+- Accordion: Adds the `components.accordion` theme values so the Accordion follows the Norte UI design in `next-norteui` and `next-norteui-dark`, while other themes look the same. ([#705](https://github.com/TiendaNube/nimbus-design-system/pull/705) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Modal: The close button now shows its focus ring with `:focus-visible`, which browsers typically match on keyboard focus, so it usually no longer looks focused when the Modal is opened with the mouse. Focus still moves to the first tabbable control of the Modal on open: the first one in the content (a form field or an action that can be reached with Tab), or the close button when the content has none and the button is rendered (`onDismiss` is set and `renderDismissButton` is not `false`). ([#698](https://github.com/TiendaNube/nimbus-design-system/pull/698) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-12-01 `9.76.0`
+
+#### 🎉 New features
+
+- Slider: In `next-norteui` and `next-norteui-dark` the Slider now matches the Norte UI Figma, with a neutral track and a thumb that takes the color of its appearance, while other themes look the same. ([#680](https://github.com/TiendaNube/nimbus-design-system/pull/680) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-27 `9.75.0`
+
+#### 🎉 New features
+
+- Avatar: Adds the styles and theme values for the new Avatar component in every theme, without changing existing ones. ([#674](https://github.com/TiendaNube/nimbus-design-system/pull/674) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-27 `9.74.1`
+
+#### 🐛 Bug fixes
+
+- Button: In `next-norteui-dark` the pressed danger label goes from `danger.textHigh` (white) to `danger.surface`, because white on the light pressed danger fill was 2.62:1; it is now 7.00:1 (WCAG AA). `base`, `dark`, `next`, `next-dark` and `next-norteui` are unchanged. ([#676](https://github.com/TiendaNube/nimbus-design-system/pull/676) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-20 `9.74.0`
+
+#### 🛠 Breaking changes
+
+- FileUploader: Visual change for screens rendered with `next-norteui` or `next-norteui-dark`, to match the Norte UI Figma:
+
+  - The border width of the container and of `FileUploader.Overlay` (`overlay__content`) changes from `2px` to `1px`.
+  - The container padding changes from none to `8px` (`spacing[2]`), and the container uses `box-sizing: border-box`, so padding and border stay inside `width` and `height` (for example, `height="3rem"` renders 48px tall instead of 52px, and `width="100%"` no longer overflows its parent).
+  - The container background changes from `primary.surface` to `neutral.surface`, and the border from `primary.interactive` to `neutral.interactiveHover` (`next-norteui` reuses the Input rest border).
+  - A hover state is added (`primary.surface` background, `primary.interactiveHover` border), and dragging uses it instead of `primary.surfaceHighlight` with a `primary.textHigh` border.
+  - The icon changes from `20px` to `16px`, the placeholder from bold to regular, and the disabled icon and placeholder from `neutral.interactive` to `neutral.textDisabled`.
+
+  Props and the look in `base`, `dark`, `next` and `next-dark` are unchanged (verified by `yarn check:base-invariance`). Ships as `minor`: Norte UI themes are opt-in and this aligns FileUploader with its Figma contract. ([#657](https://github.com/TiendaNube/nimbus-design-system/pull/657) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🎉 New features
+
+- FileUploader: Adds the `components.fileUploader` theme values (border width, padding, background and border at rest, hover, dragging and disabled, and the overlay border width). In `base`, `dark`, `next` and `next-dark` they reference the current FileUploader values (hover keeps the rest colors), so the FileUploader looks exactly as before. In `next-norteui` the border is 1px and reuses the Input rest and disabled borders, the background is `neutral.surface`, padding is `8px`, and hover and dragging use `primary.surface` with a `primary.interactiveHover` border, aligned with the Norte UI Figma. `next-norteui-dark` uses the same color roles on the dark palette. Verified by `yarn check:base-invariance`. Adds the `norteui` class (`box-sizing: border-box`), which the FileUploader applies only in `next-norteui` and `next-norteui-dark`; other themes declare no `box-sizing`, so the host rule still applies. ([#657](https://github.com/TiendaNube/nimbus-design-system/pull/657) by [@noecondoleo](https://github.com/noecondoleo))
+- List: Adds the `components.list.markerColor` theme value for the numbers and bullets. In `base`, `dark`, `next` and `next-dark` it keeps `neutral.surfaceHighlight`; in `next-norteui` and `next-norteui-dark` they use `neutral.textDisabled`, aligned with the Norte UI Figma. ([#658](https://github.com/TiendaNube/nimbus-design-system/pull/658) by [@noecondoleo](https://github.com/noecondoleo))
+- ProgressBar: Adds the `components.progressBar.background` theme value for the default track. In `base`, `dark`, `next` and `next-dark` it keeps `neutral.surfaceDisabled`; in `next-norteui` and `next-norteui-dark` the track uses `neutral.surfaceHighlight`, aligned with the Norte UI Figma. ([#658](https://github.com/TiendaNube/nimbus-design-system/pull/658) by [@noecondoleo](https://github.com/noecondoleo))
+- Textarea: In `next-norteui` the Textarea follows the Norte UI Figma (6px radius, 6px by 8px padding, 20px lines and the Input borders, hover and focus); `next-norteui-dark` takes the same measurements with its current colors, and the API and `base`, `dark`, `next` and `next-dark` are unchanged. ([#655](https://github.com/TiendaNube/nimbus-design-system/pull/655) by [@noecondoleo](https://github.com/noecondoleo))
+- Select: In `next-norteui` the Select follows the Norte UI Figma (28px medium, 24px small, 6px radius and the Input borders, hover and focus); `next-norteui-dark` takes the same measurements with its current colors, and the API and `base`, `dark`, `next` and `next-dark` are unchanged. ([#655](https://github.com/TiendaNube/nimbus-design-system/pull/655) by [@noecondoleo](https://github.com/noecondoleo))
+- IconButton: Adds the Norte UI IconButton classes (`norteui`, `norteuiNoBorder`, `norteuiNeutral`, `norteuiTransparent`, `norteuiAiSurface`, `norteuiAiGenerative`): `6px` radius, no border, `neutral.surfaceHighlight` fill (hover `neutral.interactive`, pressed `neutral.interactiveHover`), transparent and AI surface states, and `2px` focus rings. The IconButton applies them only in `next-norteui` and `next-norteui-dark`, so `base`, `dark`, `next` and `next-dark` are unchanged. Pressed `ai-generative` IconButton uses `gradients.aiGenerativePressed` (flat `aiGenerative.textLow` outside Norte UI, as before). ([#642](https://github.com/TiendaNube/nimbus-design-system/pull/642) by [@noecondoleo](https://github.com/noecondoleo))
+- Popover: Adds Norte UI theme values so the Popover gets a smaller radius, lighter shadow and tighter default padding in Norte UI, with no change in other themes. ([#637](https://github.com/TiendaNube/nimbus-design-system/pull/637) by [@noecondoleo](https://github.com/noecondoleo))
+- Checkbox, Radio and Toggle: Adds the `components.checkbox`, `components.radio` and `components.toggle` theme values, so in `next-norteui` the three components follow the Norte UI Figma (hover, pressed, checked, disabled and AI-generated states, a 12px label, a darker focus border and a 2px focus ring). `next-norteui-dark` takes the 12px label and keeps the current colors, and `base`, `dark`, `next` and `next-dark` are unchanged (opt-in `minor` under Decision 0081). ([#649](https://github.com/TiendaNube/nimbus-design-system/pull/649) by [@noecondoleo](https://github.com/noecondoleo))
+- Combobox: Adds the `combobox` styles (field layout, list, rows, back control, level title, selected path and the always-visible thin scrollbar of the list) for the new `@nimbus-ds/combobox` package. ([#636](https://github.com/TiendaNube/nimbus-design-system/pull/636) by [@claude](https://github.com/apps/claude))
+- Toast: Adds the `components.toast` theme values (`borderRadius`, `gap`, `paddingInlineEnd`, `boxShadow` and `primary.background`). In `base`, `dark`, `next` and `next-dark` they reference the current Toast values, so the Toast looks exactly as before. ([#644](https://github.com/TiendaNube/nimbus-design-system/pull/644) by [@noecondoleo](https://github.com/noecondoleo))
+- Toast: Visual change for screens rendered with `next-norteui` or `next-norteui-dark`:
+
+  - The gap between icon and text changes from `4px` to `6px`.
+  - The end padding changes from `8px` to `12px`.
+  - The border radius changes from `8px` to fully rounded (`radius.full`).
+  - `next-norteui` adds a box shadow (`neutral.surfaceHighlight` and `neutral.interactiveHover`).
+  - `next-norteui` changes the `primary` background from `primary.textLow` to `primary.interactiveHover`.
+
+  `base`, `dark`, `next` and `next-dark` keep the exact previous Toast. ([#644](https://github.com/TiendaNube/nimbus-design-system/pull/644) by [@noecondoleo](https://github.com/noecondoleo))
+
+- Link: Adds the `components.link.neutral.hoverColor` theme value for the neutral Link hover. In `base`, `dark`, `next`, `next-dark` and `next-norteui-dark` it references `neutral.textDisabled`, so the hover looks exactly as before. In `next-norteui` it uses `neutral.textHigh`, so the hover darkens instead of looking disabled. The disabled Link keeps `neutral.textDisabled` in every appearance. ([#630](https://github.com/TiendaNube/nimbus-design-system/pull/630) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Button: Adds the `components.button.success` and `components.button.warning` theme values (same shape as `danger`) and the `success` and `warning` appearance classes. In `next-norteui` and `next-norteui-dark` they are filled buttons (`interactive` background, tone hover, pressed and `surfaceDisabled`), as in the Norte UI Figma, with a `textHigh` label in `next-norteui` and a tone `surface` label in `next-norteui-dark`; in `base`, `dark`, `next` and `next-dark` they follow the danger Button of those themes with their own tone. Adds `pressedText` to the danger, success and warning Button values (danger keeps its current label color): pressed success and warning use `textHigh` in `base` and `next` and the tone `surface` in `dark` and `next-dark`, so their label stays at or above 4.5:1 in every state and theme. Adds `components.button.transparent.hoverBackground` and `pressedBackground`: `base`, `dark`, `next` and `next-dark` keep `neutral.surface` and `neutral.surfaceHighlight`; `next-norteui` and `next-norteui-dark` use `neutral.surfaceHighlight` and `neutral.interactive`. Existing Button styles in `base`, `dark`, `next` and `next-dark` are unchanged (verified by `yarn check:base-invariance`). ([#673](https://github.com/TiendaNube/nimbus-design-system/pull/673) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Input, Select and Textarea: The AI-generative hover in `next-norteui` keeps its border gradient in browsers without `color-mix()` support. ([#655](https://github.com/TiendaNube/nimbus-design-system/pull/655) by [@noecondoleo](https://github.com/noecondoleo))
+- Scrollbar: `thinScrollbarAlways` sets the standard `scrollbar-width` and `scrollbar-color` only where `::-webkit-scrollbar` is not supported (Firefox). In Chromium they replaced the thin WebKit scrollbar, so with macOS overlay scrollbars the bar of the Combobox list stayed hidden until the person scrolled. ([#636](https://github.com/TiendaNube/nimbus-design-system/pull/636) by [@claude](https://github.com/apps/claude))
+
+## 2026-11-17 `9.73.0`
+
+#### 🎉 New features
+
+- Input: Adds the `components.input` theme values (field height and padding, radius, background, border, hover and focus per appearance, AI hover overlay and focus rings, disabled border and skeleton size). In `base`, `dark`, `next` and `next-dark` they reference the current Input values, so the Input looks exactly as before. In `next-norteui` the Input is 28px tall with a 6px radius, `success`, `warning` and `danger` use a white background, the borders of `success`, `warning` and `danger` use `interactivePressed` at rest and `textLow` on hover and focus for stronger contrast, and focus shows a 2px `neutral.interactiveHover` ring, aligned with the Norte UI Figma. `next-norteui-dark` takes the Norte UI measurements and keeps the current colors. Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Input (verified by `yarn check:base-invariance`). ([#634](https://github.com/TiendaNube/nimbus-design-system/pull/634) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-12 `9.72.0`
+
+#### 🎉 New features
+
+- Themes: Adds the `gradients.aiGenerative` (`interactive`, `hover`, `pressed`, `disabled`) and `gradients.aiGenerativeLinear` theme values. In `base`, `dark`, `next` and `next-dark` they hold the current linear AI gradients, so those themes look exactly as before. In `next-norteui` and `next-norteui-dark` the AI gradient is radial, with the blue layer above the purple one, and the linear version for borders and icons goes `to bottom left` (purple, blue, pink). Also adds the Norte UI `aiGradient` colors. ([#622](https://github.com/TiendaNube/nimbus-design-system/pull/622) by [@noecondoleo](https://github.com/noecondoleo))
+- Gradients: `aiGenerativeInteractive`, `aiGenerativeHover` and `aiGenerativeDisabled` now return the theme values as CSS variables, and the new `aiGenerativePressed` and `aiGenerativeLinearInteractive`, `aiGenerativeLinearHover` and `aiGenerativeLinearDisabled` exports are available. `createBorderGradient` uses the linear version of the AI gradients for borders. Code that reads the gradient string to extract colors should use the `aiGenerativeLinear*` exports. ([#622](https://github.com/TiendaNube/nimbus-design-system/pull/622) by [@noecondoleo](https://github.com/noecondoleo))
+- Button: Adds the `components.button` theme values (sizes, padding, radius, gap, focus ring, and primary, neutral, transparent, danger and ai-secondary colors). Visual change for screens rendered with `next-norteui` or `next-norteui-dark`: heights go from `1.75rem` / `2rem` / `2.75rem` to `1.5rem` / `1.75rem` / `2rem` (small / medium / large); radius goes from `8px` (`12px` in large) to `6px`; padding goes to `4px 8px` (small) and `4px 12px` (medium and large); the large gap goes from `8px` to `4px`; danger becomes a filled button (`danger.interactive` background, `danger.textHigh` text); the focus ring becomes `2px` `neutral.textLow`; primary and neutral disabled colors change; transparent loses its hover and pressed border; ai-secondary uses AI text and surface colors and a lighter hover glow. Pressed `ai-primary` and `ai-secondary` use the `aiGenerativePressed` gradient (unchanged look outside Norte UI). Not a breaking change under Decision 0081: Norte UI ships as `minor` because both themes are opt-in, and `base`, `dark`, `next` and `next-dark` keep the exact previous Button (verified by `yarn check:base-invariance`). ([#628](https://github.com/TiendaNube/nimbus-design-system/pull/628) by [@noecondoleo](https://github.com/noecondoleo))
+- Spinner: Adds the `warning-textLow` and `ai-generativeTextLow` colors, used by the Norte UI Spinner `warning` and `AI` colors. ([#631](https://github.com/TiendaNube/nimbus-design-system/pull/631) by [@noecondoleo](https://github.com/noecondoleo))
+
+## 2026-11-05 `9.71.0`
+
+#### 🎉 New features
+
+- Themes: Adds the `next-norteui` and `next-norteui-dark` themes in `ThemeProvider` and exports `useNextThemeWarning`. ([#597](https://github.com/TiendaNube/nimbus-design-system/pull/597) by [@harrytiendanube](https://github.com/harrytiendanube))
+- Themes: Maps Norte UI semantic color palettes (`primary`, `success`, `warning`, `danger`, `neutral`, `aiGenerative`) and `surfaceDisabled` tone colors in `next-norteui`, while `next-norteui-dark` applies the `13px` `body.base` font size, the `Title` `500` weight and the Norte UI `Divider` over the existing dark palette. ([#610](https://github.com/TiendaNube/nimbus-design-system/pull/610), [#611](https://github.com/TiendaNube/nimbus-design-system/pull/611), [#613](https://github.com/TiendaNube/nimbus-design-system/pull/613) by [@FedeTrevi-se](https://github.com/FedeTrevi-se) and [@noecondoleo](https://github.com/noecondoleo))
+- Icon: Adds the `ai-generativeTextLow` color, used by the Norte UI `AI` icon in `surface` mode. ([#616](https://github.com/TiendaNube/nimbus-design-system/pull/616) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Title: Adds the `fontWeight.title` theme token (`bold` by default, `medium` in Norte UI) and `title.classnames.defaultFontWeight`. ([#617](https://github.com/TiendaNube/nimbus-design-system/pull/617) by [@noecondoleo](https://github.com/noecondoleo))
+- Divider: Adds the `components.divider.color` theme value (`neutral.surfaceHighlight` in existing themes, `neutral.interactive` in Norte UI). ([#620](https://github.com/TiendaNube/nimbus-design-system/pull/620) by [@noecondoleo](https://github.com/noecondoleo))
+- Tag: Adds the `components.tag` theme values. In `base`, `dark`, `next`, `next-dark` and `next-norteui-dark` they reference the current Tag colors, so the Tag looks exactly as before. In `next-norteui` the borders are removed, the tones use `surfaceDisabled` as the background, `neutral` uses `surfaceHighlight` with `neutral.textLow` as the content color, and `ai-generative` uses `aiGenerative.surfaceDisabled` with the `aiGenerativeInteractive` gradient border and `aiGenerative.textLow` as the content color, aligned with the Norte UI Figma. ([#621](https://github.com/TiendaNube/nimbus-design-system/pull/621) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Badge: Adds the `components.badge` theme values for the `surface`, `light` and `dot` variants. In `base`, `dark`, `next`, `next-dark` and `next-norteui-dark` they reference the current Badge colors, so the Badge looks exactly as before. In `next-norteui` they follow the Norte UI Figma. Also adds the `ai-generative` appearance. ([#623](https://github.com/TiendaNube/nimbus-design-system/pull/623) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Chip: Adds the `components.chip` theme values (radius, neutral and `aiGenerative` backgrounds, borders, content color and focus rings per state). In `base`, `dark`, `next`, `next-dark` and `next-norteui-dark` they reference the current Chip values, so the Chip looks exactly as before. In `next-norteui` they follow the Norte UI Figma. `aiInteractiveBorder` accepts an optional overlay color and a new `aiHoverBorder` helper paints the `aiGenerativeHover` gradient border. ([#624](https://github.com/TiendaNube/nimbus-design-system/pull/624) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
+#### 💡 Others
+
+- Thumbnail: Adds the `components.thumbnail.background` theme value (`neutral.surfaceHighlight` in `next-norteui`, `neutral.surfaceDisabled` in the existing themes, which stay unchanged), aligned with the Norte UI Figma. ([#619](https://github.com/TiendaNube/nimbus-design-system/pull/619) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
+## 2026-11-04 `9.70.0`
+
+#### 💡 Others
+
+- Reissues Pagination styles alongside the recovered `@nimbus-ds/components@5.64.0` aggregate. These styles first shipped in `9.69.1`, not `9.69.0`. ([#609](https://github.com/TiendaNube/nimbus-design-system/pull/609) by [@prescillahurbin-tiendanube](https://github.com/prescillahurbin-tiendanube))
+
 ## 2026-11-03 `9.69.1`
 
 #### 🐛 Bug fixes
@@ -9,16 +153,19 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 - Radio: Changes the checked indicator size from `0.563rem` to `0.5rem` (8px), so it stays centered inside the radio on 1x pixel density screens instead of shifting by a subpixel. ([#599](https://github.com/TiendaNube/nimbus-design-system/pull/599) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 - Accordion: Adds the `container` class and makes the first header and the last header or body inherit the parent's border radius, so they no longer cover the rounded corners of a `Card`. ([#605](https://github.com/TiendaNube/nimbus-design-system/pull/605) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
-## 2026-08-31 `9.69.0`
-
 #### 🎉 New features
 
-- Select: Adds a `small` size style variant. ([#530](https://github.com/TiendaNube/nimbus-design-system/pull/530) by [@noecondoleo](https://github.com/noecondoleo))
 - Pagination: Adds the styles for the "go to page" input and the compact layout shown below the `md` breakpoint when `pageCount` is 6 or more; the input width follows its content. ([#585](https://github.com/TiendaNube/nimbus-design-system/pull/585) by [@claude[bot]](https://github.com/apps/claude))
 
 #### 💡 Others
 
 - Behavior change: Existing `Pagination` instances with a `pageCount` of 6 or more now show the compact first / previous / go-to-page / next / last layout below the `md` breakpoint (672px) instead of the page numbers, without any code change; the list is now also wrapped in a `<nav>` element. The API is unchanged. ([#585](https://github.com/TiendaNube/nimbus-design-system/pull/585) by [@claude[bot]](https://github.com/apps/claude))
+
+## 2026-08-31 `9.69.0`
+
+#### 🎉 New features
+
+- Select: Adds a `small` size style variant. ([#530](https://github.com/TiendaNube/nimbus-design-system/pull/530) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-09-08 `9.68.1`
 

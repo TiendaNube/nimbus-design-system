@@ -6,12 +6,14 @@
 
 export * from "./components";
 export { vars } from "./utils";
+export { vars as themeVars } from "./themes/contract.css";
 export {
   gradients,
   createLinearGradient,
   createBorderGradient,
 } from "./gradients";
 
+export { avatar } from "./packages/atomic/avatar";
 export { badge } from "./packages/atomic/badge";
 export { box } from "./packages/atomic/box";
 export { button } from "./packages/atomic/button";
@@ -46,6 +48,7 @@ export { accordion } from "./packages/composite/accordion";
 export { alert } from "./packages/composite/alert";
 export { card } from "./packages/composite/card";
 export { collapsible } from "./packages/composite/collapsible";
+export { combobox } from "./packages/composite/combobox";
 export { modal } from "./packages/composite/modal";
 export { pagination } from "./packages/composite/pagination";
 export { sidebar } from "./packages/composite/sidebar";

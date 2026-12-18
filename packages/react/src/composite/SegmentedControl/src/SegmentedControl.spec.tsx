@@ -43,6 +43,13 @@ describe("<SegmentedControl />", () => {
     expect(container).toBeInTheDocument();
   });
 
+  it("keeps a consumer className next to the container class", () => {
+    render(<SegmentedControl {...defaultProps} className="custom-class" />);
+    const container = screen.getByTestId("segmented-control-container");
+    expect(container).toHaveClass("custom-class");
+    expect(container.className).toContain("nimbus-segmented-control_container");
+  });
+
   it("selects the first segment by default", () => {
     render(<SegmentedControl {...defaultProps} />);
     const buttons = screen.getAllByRole("button");
