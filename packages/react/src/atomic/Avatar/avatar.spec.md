@@ -255,7 +255,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 ### Visual Accessibility
 
-- The content color of each appearance reaches at least 3:1 against its surface in every theme, so icons and initials stay legible.
+- The content color of each appearance reaches at least 3:1 against its surface in every theme, so icons stay legible. `primary` reaches 4.5:1 in every theme, so its initials meet the text minimum too: the dark themes (`dark`, `next-dark`, `next-norteui-dark`) use `primary.textLow` for its content, because `primary.interactive` stays under 4.5:1 there.
 - The badge ring separates the badge from the circle with the page background color, without relying on color alone to convey the channel.
 
 ---

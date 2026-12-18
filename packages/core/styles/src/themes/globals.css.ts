@@ -1084,6 +1084,18 @@ export const buttonDark = {
   },
 };
 
+/**
+ * Avatar for dark themes: primary initials and icons use primary.textLow,
+ * because primary.interactive on primary.surface stays under 4.5:1 there.
+ */
+export const avatarDark = {
+  ...globalTheme.components.avatar,
+  primary: {
+    ...globalTheme.components.avatar.primary,
+    color: vars.colors.primary.textLow,
+  },
+};
+
 // Matches Figma's text rendering on macOS: without this, WebKit/Blink/Gecko
 // rasterize the same Geist weight visibly heavier than the design tool does.
 globalStyle("html", {

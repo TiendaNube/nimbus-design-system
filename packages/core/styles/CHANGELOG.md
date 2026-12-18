@@ -10,7 +10,7 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 
 #### 🎉 New features
 
-- Avatar: Adds the `primary` appearance and the corner badge in every theme. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: Adds the `primary` appearance and the corner badge in every theme. `primary` content is `primary.interactive` in the light themes and `primary.textLow` in `dark`, `next-dark` and `next-norteui-dark`, so initials reach 4.5:1 everywhere. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-15 `9.81.0`
 

@@ -15,3 +15,15 @@ export const avatarNorteui = {
     background: vars.colors.neutral.interactiveHover
   }
 };
+
+/**
+ * next-norteui-dark: primary initials and icons use primary.textLow, because
+ * primary.interactive on primary.surface stays under 4.5:1 there.
+ */
+export const avatarNorteuiDark = {
+  ...avatarNorteui,
+  primary: {
+    ...avatarNorteui.primary,
+    color: vars.colors.primary.textLow
+  }
+};
