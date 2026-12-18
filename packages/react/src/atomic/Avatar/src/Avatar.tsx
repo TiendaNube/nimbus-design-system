@@ -10,7 +10,10 @@ import { AvatarSkeleton } from "./components";
  *
  * @example
  * <Avatar size="small">R</Avatar>
- * <Avatar appearance="primary" badge={<WhatsappIcon />}>
+ * <Avatar
+ *   appearance="primary"
+ *   badge={<Icon color="primary-interactive" source={<WhatsappIcon />} />}
+ * >
  *   <Icon source={<UserIcon />} color="currentColor" />
  * </Avatar>
  */
@@ -25,11 +28,17 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
   ...rest
 }: AvatarProps) => {
   const isDecorative = !ariaLabel && !ariaLabelledBy;
-  // React renders null, undefined and booleans as nothing, so they mean no
-  // badge (`badge={hasChannel && <Icon />}`); 0 is still content.
-  const hasBadge =
-    badge !== null && badge !== undefined && typeof badge !== "boolean";
-  const badgeSize = hasBadge && size !== "small" ? size : null;
+  // Content React renders as nothing (null, undefined, booleans, "" or an
+  // empty list, as in `badge={channel && <Icon />}`) means no badge; 0 is
+  // still content.
+  const hasBadge = React.Children.toArray(badge).some((child) => child !== "");
+  // An older @nimbus-ds/styles has no badge classes: skip the badge instead of
+  // rendering it unpositioned inside the circle.
+  const hasBadgeStyles = Boolean(
+    avatar.classnames.badge && avatar.classnames.withBadge
+  );
+  const badgeSize =
+    hasBadge && hasBadgeStyles && size !== "small" ? size : null;
   // The types leave out tabIndex, but a wrapper can still forward it at
   // runtime. The avatar is never focusable, so drop it before the span.
   const spanProps: HTMLAttributes<HTMLElement> = { ...rest };

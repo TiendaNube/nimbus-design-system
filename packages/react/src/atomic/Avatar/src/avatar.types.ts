@@ -39,7 +39,10 @@ export interface AvatarProperties {
   /**
    * Content of the corner badge, such as a channel logo. Shown only on
    * `medium` and `large`, and always hidden from assistive technologies: put
-   * what it means in the accessible name or in visible text. An icon is centered inside it.
+   * what it means in the accessible name or in visible text. Pass only
+   * decorative, non-interactive content: a focusable element inside it would
+   * be reachable with the keyboard but hidden from screen readers. An icon is
+   * centered inside it.
    * @TJS-type React.ReactNode
    */
   badge?: ReactNode;

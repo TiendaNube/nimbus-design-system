@@ -157,6 +157,22 @@ describe("GIVEN <Avatar />", () => {
       makeSut({ size: "small", badge: <svg data-testid="badge-icon" /> });
       expect(screen.queryByTestId("badge-icon")).toBeNull();
     });
+
+    it("THEN should render only its content", () => {
+      makeSut({ size: "small", badge: <svg data-testid="badge-icon" /> });
+      const element = screen.getByTestId("avatar-element");
+      expect(element.childNodes.length).toBe(1);
+      expect(element.className).not.toContain("withBadge");
+    });
+  });
+
+  describe("WHEN rendered with a badge and no size", () => {
+    it("THEN should use the medium badge size", () => {
+      makeSut({ badge: <svg data-testid="badge-icon" /> });
+      expect(
+        screen.getByTestId("badge-icon").parentElement?.className
+      ).toContain("badgeSize_medium");
+    });
   });
 
   describe("WHEN rendered with a badge and an aria-label", () => {
@@ -181,7 +197,7 @@ describe("GIVEN <Avatar />", () => {
     });
   });
 
-  describe.each([undefined, null, false, true])(
+  describe.each([undefined, null, false, true, "", []])(
     "WHEN rendered with badge %s",
     (badge) => {
       it("THEN should render only its content", () => {
@@ -199,6 +215,14 @@ describe("GIVEN <Avatar />", () => {
       expect(screen.getByTestId("avatar-element").className).toContain(
         "withBadge"
       );
+    });
+
+    it("THEN should render 0 inside the hidden badge", () => {
+      makeSut({ badge: 0 });
+      const badge = screen
+        .getByTestId("avatar-element")
+        .querySelector('[aria-hidden="true"]');
+      expect(badge?.textContent).toBe("0");
     });
   });
 

@@ -4,9 +4,13 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 
 ## 2026-12-18 `9.82.0`
 
+#### 🛠 Breaking changes
+
+- Avatar: `components.avatar.medium` changes in every theme: `size` from `spacing[6]` to `spacing[8]` (24px to 32px), `iconSize` from `spacing[4]` to `spacing[5]` (16px to 20px) and `fontSize` from `body.base` to `body.highlight`. Norte UI drops its 14px `medium` initial override, so the initial is 16px there too. Where a 24px avatar was intended, use `size="small"` (20px). Released as `minor` under a scoped exception to the base invariance gate, since Avatar has no `medium` consumers yet. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
+
 #### 🎉 New features
 
-- Avatar: Adds the `primary` appearance and the corner badge in every theme, and the `medium` size grows from 24px to 32px in every theme. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: Adds the `primary` appearance and the corner badge in every theme. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-15 `9.81.0`
 

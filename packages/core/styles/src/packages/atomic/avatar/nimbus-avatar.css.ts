@@ -56,10 +56,15 @@ export const appearance = styleVariants({
   }
 });
 
-/* With a badge the circle stops clipping, so the badge can overflow it. */
+/*
+ * With a badge the circle stops clipping, so the badge can overflow it. The
+ * doubled selector outranks `base` whatever order the rules are emitted in.
+ */
 export const withBadge = style({
   position: "relative",
-  overflow: "visible"
+  selectors: {
+    [`${base}&`]: { overflow: "visible" }
+  }
 });
 
 /* Corner badge: overflows the circle by 1px, with a ring in the page background. */

@@ -4,13 +4,13 @@ The Avatar component shows the identity of a store, a person or an AI assistant 
 
 ## 2026-12-18 `1.1.0`
 
+#### 🛠 Breaking changes
+
+- `medium`, the default size, grows from 24px to 32px in every theme, with a 20px icon and a 16px initial, and `Avatar.Skeleton` `medium` grows to 32px too. Only `small` fits inside a Button now. Where a 24px avatar was intended, use `size="small"` (20px). Released as `minor`: Avatar has no `medium` consumers yet, so the team made a scoped exception to the base invariance gate. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
+
 #### 🎉 New features
 
 - Adds the `primary` appearance and the `badge` prop, which shows a logo or an icon at the bottom-right corner on `medium` and `large`, hidden from assistive technologies. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
-
-#### 💡 Others
-
-- `medium`, the default size, grows from 24px to 32px with a 20px icon, and only `small` fits inside a Button. Where a 24px avatar was intended, use `size="small"`. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-24 `1.0.0`
 

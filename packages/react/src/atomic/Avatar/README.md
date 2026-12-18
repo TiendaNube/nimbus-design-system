@@ -35,6 +35,7 @@ A circle with a background color and a single initial or an icon centered inside
 - `badge` shows a logo or an icon at the bottom-right corner, such as the channel a conversation comes from. It sits in a 12px circle on `medium` and a 16px circle on `large`, with a ring in the page background color, and its icon is centered at 8px or 10px so no corner is cut.
 - It is not shown on `small`, where it would be too small to read.
 - It is always hidden from assistive technologies: put what it means in `aria-label` or in visible text next to the avatar.
+- Pass only decorative, non-interactive content, such as an `Icon`. A button or a link inside it would be reachable with the keyboard but hidden from screen readers.
 
 ## Usage recommendations
 
