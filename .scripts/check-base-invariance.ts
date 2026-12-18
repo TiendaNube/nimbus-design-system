@@ -75,14 +75,20 @@ const exceptionsRel = ".scripts/base-invariance-exceptions.json";
  * Reads the approved, path-scoped exceptions. Each entry allows one value of
  * one theme path to change from exactly `from` to exactly `to`.
  */
-const exceptionFields = [
-  "file",
-  "path",
-  "from",
-  "to",
-  "reason",
-  "pr",
-] as const satisfies readonly (keyof InvarianceException)[];
+// Every field of InvarianceException must be listed: a missing or unknown key
+// fails to compile.
+const exceptionFieldSet = {
+  file: true,
+  path: true,
+  from: true,
+  to: true,
+  reason: true,
+  pr: true,
+} as const satisfies Record<keyof InvarianceException, true>;
+
+const exceptionFields = Object.keys(
+  exceptionFieldSet
+) as (keyof typeof exceptionFieldSet)[];
 
 export const isInvarianceException = (
   entry: unknown
