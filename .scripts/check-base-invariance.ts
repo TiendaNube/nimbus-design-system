@@ -60,7 +60,7 @@ const resolveCssVarValue = (
   );
 };
 
-interface InvarianceException {
+export interface InvarianceException {
   file: string;
   path: string;
   from: string;
@@ -75,6 +75,23 @@ const exceptionsRel = ".scripts/base-invariance-exceptions.json";
  * Reads the approved, path-scoped exceptions. Each entry allows one value of
  * one theme path to change from exactly `from` to exactly `to`.
  */
+const exceptionFields = [
+  "file",
+  "path",
+  "from",
+  "to",
+  "reason",
+  "pr",
+] as const satisfies readonly (keyof InvarianceException)[];
+
+export const isInvarianceException = (
+  entry: unknown
+): entry is InvarianceException =>
+  isRecord(entry) &&
+  exceptionFields.every(
+    (field) => typeof entry[field] === "string" && entry[field] !== ""
+  );
+
 const readInvarianceExceptions = (): InvarianceException[] => {
   const fullPath = path.join(rootDir, exceptionsRel);
   if (!fs.existsSync(fullPath)) return [];
@@ -82,17 +99,15 @@ const readInvarianceExceptions = (): InvarianceException[] => {
   if (!Array.isArray(parsed)) {
     throw new Error(`${exceptionsRel} must hold an array.`);
   }
-  return parsed.map((entry, index) => {
-    const fields = ["file", "path", "from", "to", "reason", "pr"] as const;
-    if (
-      !isRecord(entry) ||
-      fields.some((field) => typeof entry[field] !== "string" || !entry[field])
-    ) {
+  return parsed.map((entry: unknown, index: number): InvarianceException => {
+    if (!isInvarianceException(entry)) {
       throw new Error(
-        `${exceptionsRel} entry ${index} needs non-empty ${fields.join(", ")}.`
+        `${exceptionsRel} entry ${index} needs non-empty ${exceptionFields.join(
+          ", "
+        )}.`
       );
     }
-    return entry as unknown as InvarianceException;
+    return entry;
   });
 };
 
@@ -101,7 +116,7 @@ const readInvarianceExceptions = (): InvarianceException[] => {
  * (for example `components.avatar.medium.size`), following `key: {` openings
  * and brace depth. A path can repeat across objects, so it keeps every value.
  */
-const collectAssignmentsByPath = (
+export const collectAssignmentsByPath = (
   content: string
 ): Record<string, string[]> => {
   const byPath: Record<string, string[]> = {};
@@ -167,6 +182,109 @@ const readGitFileAtRef = (ref: string, relPath: string): string | null => {
   } catch {
     return null;
   }
+};
+
+export interface ThemeFileComparison {
+  errors: string[];
+  warnings: string[];
+  allowed: string[];
+}
+
+/**
+ * Compares one protected theme file with its baseline, applying the
+ * exceptions declared for that file. Pure: it returns the errors, the stale
+ * exception warnings and the applied exception messages instead of logging.
+ */
+const normalizeLine = (line: string): string => line.trim().replace(/,$/, "");
+
+export const compareThemeFile = (
+  relFile: string,
+  baselineContent: string,
+  currentContent: string,
+  fileExceptions: InvarianceException[]
+): ThemeFileComparison => {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const allowed: string[] = [];
+  const currentNormalizedLines = new Set(
+    currentContent.split(/\r?\n/).map(normalizeLine).filter(Boolean)
+  );
+  const baselineByPath = collectAssignmentsByPath(baselineContent);
+  const currentByPath = collectAssignmentsByPath(currentContent);
+
+  // An exception applies only when its path held exactly `from` in the
+  // baseline and holds exactly `to` now.
+  const appliedExceptions = fileExceptions.filter((exception) => {
+    const before = baselineByPath[exception.path] ?? [];
+    const after = currentByPath[exception.path] ?? [];
+    if (before.length === 1 && before[0] === exception.to) {
+      warnings.push(
+        `⚠️  Stale exception in ${exceptionsRel}: ${relFile} ${exception.path} is already "${exception.to}" at the baseline. Remove it.`
+      );
+      return false;
+    }
+    const matches =
+      before.length === 1 &&
+      before[0] === exception.from &&
+      after.length === 1 &&
+      after[0] === exception.to;
+    if (!matches) {
+      errors.push(
+        `${exceptionsRel}: ${relFile} ${exception.path} does not change from "${
+          exception.from
+        }" to "${exception.to}" (baseline: ${JSON.stringify(
+          before
+        )}, current: ${JSON.stringify(after)}).`
+      );
+    }
+    return matches;
+  });
+  const exceptedPaths = new Set(
+    appliedExceptions.map((exception) => exception.path)
+  );
+  for (const exception of appliedExceptions) {
+    allowed.push(
+      `ℹ️  Allowed by ${exceptionsRel}: ${relFile} ${exception.path} "${exception.from}" → "${exception.to}" (${exception.pr}).`
+    );
+  }
+
+  // Path-aware comparison: every baseline path keeps its values, unless an
+  // applied exception covers it. This also catches a changed line whose old
+  // text still appears elsewhere in the file.
+  for (const [assignmentPath, beforeValues] of Object.entries(baselineByPath)) {
+    if (exceptedPaths.has(assignmentPath)) continue;
+    const afterValues = currentByPath[assignmentPath] ?? [];
+    if (JSON.stringify(beforeValues) !== JSON.stringify(afterValues)) {
+      errors.push(
+        `Existing theme invariance violation in ${relFile}: ${assignmentPath} changed from ${JSON.stringify(
+          beforeValues
+        )} to ${JSON.stringify(afterValues)}.`
+      );
+    }
+  }
+
+  const exceptedLines = new Set(
+    appliedExceptions.map(
+      (exception) => `${exception.path.split(".").pop()}: ${exception.from}`
+    )
+  );
+  const assignmentRegex = /^\s*([A-Za-z0-9_"]+)\s*:\s*(.+?),?\s*$/gm;
+  let match = assignmentRegex.exec(baselineContent);
+  while (match !== null) {
+    const fullLine = normalizeLine(match[0]);
+    const rhs = match[2].trim();
+    if (
+      !rhs.endsWith("{") &&
+      !currentNormalizedLines.has(fullLine) &&
+      !exceptedLines.has(fullLine)
+    ) {
+      errors.push(
+        `Existing theme invariance violation in ${relFile}: baseline assignment "${fullLine}" was modified or removed.`
+      );
+    }
+    match = assignmentRegex.exec(baselineContent);
+  }
+  return { errors, warnings, allowed };
 };
 
 const verifyTokenAndThemeSourceInvariance = (baseRef: string): string[] => {
@@ -301,7 +419,6 @@ const verifyTokenAndThemeSourceInvariance = (baseRef: string): string[] => {
     "packages/core/styles/src/themes/nimbus-theme-next.css.ts",
     "packages/core/styles/src/themes/nimbus-theme-nextDark.css.ts",
   ];
-  const normalizeLine = (line: string): string => line.trim().replace(/,$/, "");
 
   let exceptions: InvarianceException[] = [];
   try {
@@ -331,93 +448,24 @@ const verifyTokenAndThemeSourceInvariance = (baseRef: string): string[] => {
       continue;
     }
     const currentContent = fs.readFileSync(currentPath, "utf8");
-    const currentNormalizedLines = new Set(
-      currentContent.split(/\r?\n/).map(normalizeLine).filter(Boolean)
-    );
-    const baselineByPath = collectAssignmentsByPath(baselineContent);
-    const currentByPath = collectAssignmentsByPath(currentContent);
     const fileExceptions = exceptions.filter(
       (exception) => exception.file === relFile
     );
-
-    // An exception applies only when its path held exactly `from` in the
-    // baseline and holds exactly `to` now.
-    const appliedExceptions = fileExceptions.filter((exception) => {
-      const before = baselineByPath[exception.path] ?? [];
-      const after = currentByPath[exception.path] ?? [];
-      if (before.length === 1 && before[0] === exception.to) {
-        // eslint-disable-next-line no-console
-        console.warn(
-          `⚠️  Stale exception in ${exceptionsRel}: ${relFile} ${exception.path} is already "${exception.to}" at the baseline. Remove it.`
-        );
-        return false;
-      }
-      const matches =
-        before.length === 1 &&
-        before[0] === exception.from &&
-        after.length === 1 &&
-        after[0] === exception.to;
-      if (!matches) {
-        errors.push(
-          `${exceptionsRel}: ${relFile} ${
-            exception.path
-          } does not change from "${exception.from}" to "${
-            exception.to
-          }" (baseline: ${JSON.stringify(before)}, current: ${JSON.stringify(
-            after
-          )}).`
-        );
-      }
-      return matches;
-    });
-    const exceptedPaths = new Set(
-      appliedExceptions.map((exception) => exception.path)
+    const result = compareThemeFile(
+      relFile,
+      baselineContent,
+      currentContent,
+      fileExceptions
     );
-    for (const exception of appliedExceptions) {
+    for (const warning of result.warnings) {
       // eslint-disable-next-line no-console
-      console.log(
-        `ℹ️  Allowed by ${exceptionsRel}: ${relFile} ${exception.path} "${exception.from}" → "${exception.to}" (${exception.pr}).`
-      );
+      console.warn(warning);
     }
-
-    // Path-aware comparison: every baseline path keeps its values, unless an
-    // applied exception covers it. This also catches a changed line whose old
-    // text still appears elsewhere in the file.
-    for (const [assignmentPath, beforeValues] of Object.entries(
-      baselineByPath
-    )) {
-      if (exceptedPaths.has(assignmentPath)) continue;
-      const afterValues = currentByPath[assignmentPath] ?? [];
-      if (JSON.stringify(beforeValues) !== JSON.stringify(afterValues)) {
-        errors.push(
-          `Existing theme invariance violation in ${relFile}: ${assignmentPath} changed from ${JSON.stringify(
-            beforeValues
-          )} to ${JSON.stringify(afterValues)}.`
-        );
-      }
+    for (const allowed of result.allowed) {
+      // eslint-disable-next-line no-console
+      console.log(allowed);
     }
-
-    const exceptedLines = new Set(
-      appliedExceptions.map(
-        (exception) => `${exception.path.split(".").pop()}: ${exception.from}`
-      )
-    );
-    const assignmentRegex = /^\s*([A-Za-z0-9_"]+)\s*:\s*(.+?),?\s*$/gm;
-    let match = assignmentRegex.exec(baselineContent);
-    while (match !== null) {
-      const fullLine = normalizeLine(match[0]);
-      const rhs = match[2].trim();
-      if (
-        !rhs.endsWith("{") &&
-        !currentNormalizedLines.has(fullLine) &&
-        !exceptedLines.has(fullLine)
-      ) {
-        errors.push(
-          `Existing theme invariance violation in ${relFile}: baseline assignment "${fullLine}" was modified or removed.`
-        );
-      }
-      match = assignmentRegex.exec(baselineContent);
-    }
+    errors.push(...result.errors);
   }
 
   // 3. If compiled CSS exists in packages/core/styles/dist, validate recursive CSS var resolution
@@ -531,4 +579,6 @@ const run = () => {
   console.log("🎉 Base & Dark invariance gate passed with 0 regressions.");
 };
 
-run();
+if (require.main === module) {
+  run();
+}

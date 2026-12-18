@@ -10,7 +10,7 @@ The Avatar component shows the identity of a store, a person or an AI assistant 
 
 #### 🎉 New features
 
-- Adds the `primary` appearance and the `badge` prop, which shows a logo or an icon at the bottom-right corner on `medium` and `large`, hidden from assistive technologies. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
+- Adds the `primary` appearance and the `badge` prop, which shows a logo or an icon at the bottom-right corner on `medium` and `large`, hidden from assistive technologies. Needs `@nimbus-ds/styles` 9.82.0 or later: with an older version the badge is not rendered. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-11-24 `1.0.0`
 
