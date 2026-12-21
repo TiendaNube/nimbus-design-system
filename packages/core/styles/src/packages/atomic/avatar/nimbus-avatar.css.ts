@@ -76,14 +76,12 @@ export const withBadge = style({
 });
 
 /*
- * Corner badge: overflows the circle by 1px, with a 1.5px ring in the page
- * background that cuts into the circle. Its content, such as a channel logo,
- * fills it and is clipped to a circle.
+ * Corner badge: its center sits on the circle's edge, low on the right side,
+ * with a 1px ring in the page background that cuts into the circle. Its
+ * content, such as a channel logo, fills it and is clipped to a circle.
  */
 export const badge = style({
   position: "absolute",
-  right: `calc(${varsThemeBase.shape.border.width[1]} * -1)`,
-  bottom: `calc(${varsThemeBase.shape.border.width[1]} * -1)`,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
@@ -92,7 +90,7 @@ export const badge = style({
   lineHeight: 0,
   overflow: "hidden",
   background: tokens.badge.ring,
-  boxShadow: `0 0 0 calc(${varsThemeBase.shape.border.width[1]} * 1.5) ${tokens.badge.ring}`
+  boxShadow: `0 0 0 ${varsThemeBase.shape.border.width[1]} ${tokens.badge.ring}`
 });
 
 const badgeSizes = {
@@ -100,10 +98,26 @@ const badgeSizes = {
   large: tokens.badge.large
 };
 
-export const badgeSize = styleVariants(badgeSizes, ({ size: diameter }) => ({
-  width: diameter,
-  height: diameter
-}));
+/*
+ * 5px past the right edge on both sizes; 1px below the bottom edge on medium
+ * and 1px above it on large. That puts the 16px logo's center on the circle's
+ * edge, about 35deg below the horizontal, so it overlaps the avatar less.
+ */
+const onePx = varsThemeBase.shape.border.width[1];
+const logoOffsets = {
+  medium: { bottom: `calc(${onePx} * -1)` },
+  large: { bottom: onePx }
+};
+
+export const badgeSize = styleVariants(
+  { medium: "medium", large: "large" } as const,
+  (name) => ({
+    width: badgeSizes[name].size,
+    height: badgeSizes[name].size,
+    right: `calc((${varsThemeBase.spacing[1]} + ${onePx}) * -1)`,
+    bottom: logoOffsets[name].bottom
+  })
+);
 
 /*
  * A dot without a glyph is smaller than a logo badge: 8px on medium and 10px

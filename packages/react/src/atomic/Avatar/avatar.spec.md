@@ -118,7 +118,7 @@ With `aria-label` or `aria-labelledby`, the avatar MUST be exposed as an image w
 
 ### B-006 - Badge
 
-When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show the badge at its bottom-right corner, 16px on `medium` and `large`, overflowing the circle by 1px, round, with a 1.5px ring in the page background color that cuts into the circle. An svg or img passed straight as the badge content, the element passed as its content, and an svg directly inside that element MUST fill the badge; deeper nested content keeps its own size. All badge content MUST be clipped to the badge circle. The circle MUST NOT clip the badge.
+When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show the badge at its bottom-right corner, 16px on `medium` and `large`, 5px past the right edge and with its center on the circle's edge (1px below the bottom edge on `medium`, 1px above it on `large`), round, with a 1px ring in the page background color that cuts into the circle. An svg or img passed straight as the badge content, the element passed as its content, and an svg directly inside that element MUST fill the badge; deeper nested content keeps its own size. All badge content MUST be clipped to the badge circle. The circle MUST NOT clip the badge.
 
 ### B-007 - Badge ignored on small
 
@@ -142,7 +142,7 @@ Without a rendered badge, the avatar MUST render a single element containing onl
 
 ### B-012 - Dot badge
 
-When `badgeVariant` is `dot` and the badge is rendered, the badge MUST be 8px on `medium` and 10px on `large`, with its center on the avatar's edge at the bottom-right (45°), and the same 1.5px ring and clipping as B-006. Without `badgeVariant`, or with `logo`, the badge MUST keep the B-006 sizes.
+When `badgeVariant` is `dot` and the badge is rendered, the badge MUST be 8px on `medium` and 10px on `large`, with its center on the avatar's edge at the bottom-right (45°), and the same 1px ring and clipping as B-006. Without `badgeVariant`, or with `logo`, the badge MUST keep the B-006 sizes.
 
 ### B-013 - Outline
 
@@ -200,7 +200,7 @@ The avatar never receives focus (B-010). When it is placed inside a Button or a 
 ### Sizing
 
 - The avatar keeps its diameter and does not shrink inside a flex row (B-001).
-- The badge overflows the circle by 1px plus its 1.5px ring at the bottom-right corner and does not change the space the avatar takes in the layout.
+- The badge overflows the circle by 5px plus its 1px ring to the right and does not change the space the avatar takes in the layout.
 
 ### Alignment
 
@@ -318,7 +318,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 **Given** an avatar of size medium or large with a `badge`
 **When** it is rendered
-**Then** the badge appears at the bottom-right corner, 16px, with its 1.5px ring, its immediate content (and an svg directly inside it, as in `Icon`) fills it while deeper content keeps its own size, and all content is clipped to its circle, so nothing larger than the badge is visible outside it (B-006).
+**Then** the badge appears at the bottom-right corner, 16px, 5px past the right edge with its center on the circle's edge, with its 1px ring, its immediate content (and an svg directly inside it, as in `Icon`) fills it while deeper content keeps its own size, and all content is clipped to its circle, so nothing larger than the badge is visible outside it (B-006).
 
 ### AC-007 - Badge on small
 
@@ -354,7 +354,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 **Given** an avatar of size medium or large with a `badge` and `badgeVariant="dot"`
 **When** it is rendered
-**Then** the badge is 8px or 10px respectively, centered on the avatar's edge at the bottom-right, with its 1.5px ring and its content clipped to its circle; with `logo` or no `badgeVariant` it keeps 16px (B-012).
+**Then** the badge is 8px or 10px respectively, centered on the avatar's edge at the bottom-right, with its 1px ring and its content clipped to its circle; with `logo` or no `badgeVariant` it keeps 16px (B-012).
 
 ### AC-013 - Outline
 
@@ -385,7 +385,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 | AC-004 | B-004 | Supported | reconstructed | `avatar.spec.tsx` accessibility tests |
 | AC-005 | B-005 | Supported | reconstructed | `avatar.spec.tsx` accessibility tests |
 | AC-006 | B-006 | Supported | established | Issue #740: channel badge at the bottom-right corner |
-| AC-006 | B-006 (16px on large, ring, full-bleed content) | Supported | established | Issue #740 asks the badge to scale with the avatar; the Nuvem Chat design fills the badge with the channel logo and a 1.5px white ring |
+| AC-006 | B-006 (16px on large, ring, full-bleed content) | Supported | established | Issue #740 asks the badge to scale with the avatar; the Nuvem Chat design fills the badge with the channel logo and a 1px white ring |
 | AC-007 | B-007 | Supported | established | Issue #740: badge on medium and large only |
 | AC-008 | B-008 | Design choice | — | §11 requires a single source for the name; the channel goes in the name or visible text |
 | AC-009 | B-009 | Supported | reconstructed | `avatarSkeleton.spec.tsx`, updated for the 32px medium |

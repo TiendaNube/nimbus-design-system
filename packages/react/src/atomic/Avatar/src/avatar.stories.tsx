@@ -163,7 +163,7 @@ export const conversationList: Story = {
           icon: <TiendanubeIcon size={10} />
         }
       ].map(({ name, channel: logo, icon }) => (
-        <Box key={name} display="flex" alignItems="center" gap="2">
+        <Box key={name} display="flex" alignItems="center" gap="3">
           <Avatar
             appearance="primary"
             badge={<ChannelLogo channel={logo} source={icon} />}
@@ -173,7 +173,7 @@ export const conversationList: Story = {
           <Text fontWeight="bold">{name}</Text>
         </Box>
       ))}
-      <Box display="flex" alignItems="center" gap="2">
+      <Box display="flex" alignItems="center" gap="3">
         <Avatar
           size="large"
           appearance="primary"
@@ -188,7 +188,7 @@ export const conversationList: Story = {
         </Avatar>
         <Text fontWeight="bold">Avatar large WhatsApp</Text>
       </Box>
-      <Box display="flex" alignItems="center" gap="2">
+      <Box display="flex" alignItems="center" gap="3">
         <Avatar
           appearance="primary"
           badgeVariant="dot"
@@ -201,7 +201,7 @@ export const conversationList: Story = {
       <Box
         display="flex"
         alignItems="center"
-        gap="2"
+        gap="3"
         padding="2"
         backgroundColor="primary-surface"
       >
