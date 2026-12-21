@@ -26,6 +26,7 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
   size = "medium",
   appearance = "neutral",
   badge,
+  badgeVariant = "logo",
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   ...rest
@@ -59,7 +60,7 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
         avatar.classnames.base,
         avatar.classnames.size[size],
         avatar.classnames.appearance[appearance],
-        badgeSize && avatar.classnames.withBadge,
+        badgeSize && avatar.classnames.withBadge
       ]
         .filter(Boolean)
         .join(" ")}
@@ -70,7 +71,11 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
           aria-hidden="true"
           className={[
             avatar.classnames.badge,
-            avatar.classnames.badgeSize?.[badgeSize],
+            // An older @nimbus-ds/styles has no dot sizes: fall back to the
+            // logo badge size.
+            (badgeVariant === "dot" &&
+              avatar.classnames.badgeDot?.[badgeSize]) ||
+              avatar.classnames.badgeSize?.[badgeSize]
           ]
             .filter(Boolean)
             .join(" ")}

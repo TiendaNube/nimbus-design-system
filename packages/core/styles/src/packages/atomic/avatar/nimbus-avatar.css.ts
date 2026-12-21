@@ -97,6 +97,15 @@ export const badgeSize = styleVariants(badgeSizes, ({ size: diameter }) => ({
 }));
 
 /*
+ * A dot without a glyph is smaller than a logo badge: 8px on medium and 10px
+ * on large, from the badge's iconSize, with the same corner and ring.
+ */
+export const badgeDot = styleVariants(badgeSizes, ({ iconSize }) => ({
+  width: iconSize,
+  height: iconSize
+}));
+
+/*
  * The badge content fills the badge, over the avatar's own icon size: a logo
  * or an image directly, or an svg inside one wrapper such as Icon. Deeper
  * content keeps its own size.

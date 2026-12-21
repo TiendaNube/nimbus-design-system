@@ -46,6 +46,7 @@ Do not use it:
 | `size` | `"small"` \| `"medium"` \| `"large"` | No | `"medium"` | Diameter of the avatar: 20px, 32px or 40px. |
 | `appearance` | `"neutral"` \| `"primary"` \| `"ai"` | No | `"neutral"` | Color scheme of the avatar. |
 | `badge` | node | No | — | Content of the corner badge, such as a channel logo. Ignored on `small`. |
+| `badgeVariant` | `"logo"` \| `"dot"` | No | `"logo"` | Shape of the badge: a full-bleed logo, or a smaller plain dot (B-012). |
 | `aria-label` | string | No | — | Accessible name. Exposes the avatar as an image. |
 | `aria-labelledby` | string | No | — | Id of the element that names the avatar. Exposes the avatar as an image. |
 | Other HTML attributes | — | No | — | Forwarded to the root element, except `style`, `children` and `tabIndex`. |
@@ -137,6 +138,10 @@ The avatar MUST NOT be reachable with the keyboard, even when a `tabIndex` is fo
 ### B-011 - Unchanged structure without badge
 
 Without a rendered badge, the avatar MUST render a single element containing only its content.
+
+### B-012 - Dot badge
+
+When `badgeVariant` is `dot` and the badge is rendered, the badge MUST be 8px on `medium` and 10px on `large`, at the same corner, with the same 1.5px ring and clipping as B-006. Without `badgeVariant`, or with `logo`, the badge MUST keep the B-006 sizes.
 
 ---
 
@@ -340,6 +345,12 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 **When** it is rendered
 **Then** it is a single element containing only its content (B-011).
 
+### AC-012 - Dot badge
+
+**Given** an avatar of size medium or large with a `badge` and `badgeVariant="dot"`
+**When** it is rendered
+**Then** the badge is 8px or 10px respectively, at the bottom-right corner, with its 1.5px ring and its content clipped to its circle; with `logo` or no `badgeVariant` it keeps 12px or 16px (B-012).
+
 ### Acceptance Criteria Rules
 
 - Every normative behavior MUST be covered by at least one Acceptance Criterion.
@@ -369,6 +380,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 | AC-009 | B-009 | Supported | reconstructed | `avatarSkeleton.spec.tsx`, updated for the 32px medium |
 | AC-010 | B-010 | Supported | reconstructed | `avatar.spec.tsx` tabIndex test |
 | AC-011 | B-011 | Design choice | — | Keeps existing consumers' structure unchanged when no badge is used |
+| AC-012 | B-012 | Design choice | — | A dot without a glyph needs less room than a logo; sizes reuse the badge iconSize tokens |
 
 ---
 
@@ -376,7 +388,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 | Area | Impact | Affected contract reference |
 |---|---|---|
-| Public API | Adds `appearance="primary"` and the optional `badge` input. | §3 |
+| Public API | Adds `appearance="primary"` and the optional `badge` and `badgeVariant` inputs. | §3 |
 | Behavior and defaults | `medium`, the default size, grows from 24px to 32px, with a 20px icon and a larger initial. | B-001, B-002 |
 | Layout and content | Avatars without `size` or with `size="medium"` take 8px more in width and height. | §9 |
 | Accessibility and interactions | No change. | §11 |
@@ -403,3 +415,4 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 | AC-009 | B-009 | The skeleton measures each size, 32px by default. | `atomic/Avatar/Avatar.Skeleton` stories | `avatarSkeleton.spec.tsx` |
 | AC-010 | B-010 | A forwarded `tabIndex` does not reach the element. | — | `avatar.spec.tsx` tabIndex test |
 | AC-011 | B-011 | Without a badge the root has only the content as child. | — | `avatar.spec.tsx` structure test |
+| AC-012 | B-012 | `dot` uses the dot size, `logo` the logo size. | `atomic/Avatar` Conversation list story | `avatar.spec.tsx` badgeVariant tests |

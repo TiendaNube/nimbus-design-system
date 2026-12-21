@@ -1,7 +1,7 @@
 releases:
-  "@nimbus-ds/avatar": patch
-  "@nimbus-ds/components": patch
-  "@nimbus-ds/styles": patch
+  "@nimbus-ds/avatar": minor
+  "@nimbus-ds/components": minor
+  "@nimbus-ds/styles": minor
 
 declined:
   - nimbus-design-system

@@ -175,11 +175,41 @@ describe("GIVEN <Avatar />", () => {
     });
   });
 
+  describe.each(["medium", "large"] as const)(
+    "WHEN rendered with badgeVariant dot and size %s",
+    (size) => {
+      it("THEN should use the smaller dot size", () => {
+        makeSut({
+          size,
+          badgeVariant: "dot",
+          badge: <span data-testid="badge-dot" />
+        });
+        const className =
+          screen.getByTestId("badge-dot").parentElement?.className;
+        expect(className).toContain(`badgeDot_${size}`);
+        expect(className).not.toContain("badgeSize_");
+      });
+    }
+  );
+
+  describe("WHEN rendered with badgeVariant logo", () => {
+    it("THEN should use the logo badge size", () => {
+      makeSut({
+        badgeVariant: "logo",
+        badge: <svg data-testid="badge-icon" />
+      });
+      const className =
+        screen.getByTestId("badge-icon").parentElement?.className;
+      expect(className).toContain("badgeSize_medium");
+      expect(className).not.toContain("badgeDot_");
+    });
+  });
+
   describe("WHEN rendered with a badge and an aria-label", () => {
     it("THEN should hide the badge from assistive technologies", () => {
       makeSut({
         "aria-label": "Avatar",
-        badge: <svg data-testid="badge-icon" />,
+        badge: <svg data-testid="badge-icon" />
       });
       expect(
         screen
@@ -191,7 +221,7 @@ describe("GIVEN <Avatar />", () => {
     it("THEN should keep the avatar name", () => {
       makeSut({
         "aria-label": "Avatar",
-        badge: <svg data-testid="badge-icon" />,
+        badge: <svg data-testid="badge-icon" />
       });
       expect(screen.getByRole("img", { name: "Avatar" })).toBeDefined();
     });
