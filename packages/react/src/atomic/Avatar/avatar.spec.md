@@ -46,6 +46,7 @@ Do not use it:
 | `size` | `"small"` \| `"medium"` \| `"large"` | No | `"medium"` | Diameter of the avatar: 20px, 32px or 40px. |
 | `appearance` | `"neutral"` \| `"primary"` \| `"ai"` | No | `"neutral"` | Color scheme of the avatar. |
 | `badge` | node | No | — | Content of the corner badge, such as a channel logo. Ignored on `small`. |
+| `outlined` | boolean | No | `false` | Draws a 1px ring in the page background inside the circle (B-013). |
 | `badgeVariant` | `"logo"` \| `"dot"` | No | `"logo"` | Shape of the badge: a full-bleed logo, or a smaller plain dot (B-012). |
 | `aria-label` | string | No | — | Accessible name. Exposes the avatar as an image. |
 | `aria-labelledby` | string | No | — | Id of the element that names the avatar. Exposes the avatar as an image. |
@@ -117,7 +118,7 @@ With `aria-label` or `aria-labelledby`, the avatar MUST be exposed as an image w
 
 ### B-006 - Badge
 
-When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show the badge at its bottom-right corner, 12px on `medium` and 16px on `large`, overflowing the circle by 1px, round, with a 1.5px ring in the page background color that cuts into the circle. An svg or img passed straight as the badge content, the element passed as its content, and an svg directly inside that element MUST fill the badge; deeper nested content keeps its own size. All badge content MUST be clipped to the badge circle. The circle MUST NOT clip the badge.
+When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show the badge at its bottom-right corner, 16px on `medium` and `large`, overflowing the circle by 1px, round, with a 1.5px ring in the page background color that cuts into the circle. An svg or img passed straight as the badge content, the element passed as its content, and an svg directly inside that element MUST fill the badge; deeper nested content keeps its own size. All badge content MUST be clipped to the badge circle. The circle MUST NOT clip the badge.
 
 ### B-007 - Badge ignored on small
 
@@ -142,6 +143,10 @@ Without a rendered badge, the avatar MUST render a single element containing onl
 ### B-012 - Dot badge
 
 When `badgeVariant` is `dot` and the badge is rendered, the badge MUST be 8px on `medium` and 10px on `large`, with its center on the avatar's edge at the bottom-right (45°), and the same 1.5px ring and clipping as B-006. Without `badgeVariant`, or with `logo`, the badge MUST keep the B-006 sizes.
+
+### B-013 - Outline
+
+When `outlined` is true, the avatar MUST draw a 1px ring in the page background color inside its circle, without changing its size. When it is false or omitted, the avatar MUST draw no ring.
 
 ---
 
@@ -313,7 +318,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 **Given** an avatar of size medium or large with a `badge`
 **When** it is rendered
-**Then** the badge appears at the bottom-right corner, 12px or 16px respectively, with its 1.5px ring, its immediate content (and an svg directly inside it, as in `Icon`) fills it while deeper content keeps its own size, and all content is clipped to its circle, so nothing larger than the badge is visible outside it (B-006).
+**Then** the badge appears at the bottom-right corner, 16px, with its 1.5px ring, its immediate content (and an svg directly inside it, as in `Icon`) fills it while deeper content keeps its own size, and all content is clipped to its circle, so nothing larger than the badge is visible outside it (B-006).
 
 ### AC-007 - Badge on small
 
@@ -349,7 +354,13 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 **Given** an avatar of size medium or large with a `badge` and `badgeVariant="dot"`
 **When** it is rendered
-**Then** the badge is 8px or 10px respectively, centered on the avatar's edge at the bottom-right, with its 1.5px ring and its content clipped to its circle; with `logo` or no `badgeVariant` it keeps 12px or 16px (B-012).
+**Then** the badge is 8px or 10px respectively, centered on the avatar's edge at the bottom-right, with its 1.5px ring and its content clipped to its circle; with `logo` or no `badgeVariant` it keeps 16px (B-012).
+
+### AC-013 - Outline
+
+**Given** an avatar with `outlined`
+**When** it is rendered
+**Then** a 1px ring in the page background color is drawn inside its circle and its size is unchanged; without `outlined` no ring is drawn (B-013).
 
 ### Acceptance Criteria Rules
 
@@ -381,6 +392,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 | AC-010 | B-010 | Supported | reconstructed | `avatar.spec.tsx` tabIndex test |
 | AC-011 | B-011 | Design choice | — | Keeps existing consumers' structure unchanged when no badge is used |
 | AC-012 | B-012 | Design choice | — | A dot without a glyph needs less room than a logo; sizes reuse the badge iconSize tokens |
+| AC-013 | B-013 | Supported | established | The Nuvem Chat design outlines the avatar on the selected row, whose surface matches the primary circle; proposed in #747 |
 
 ---
 
@@ -388,7 +400,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 | Area | Impact | Affected contract reference |
 |---|---|---|
-| Public API | Adds `appearance="primary"` and the optional `badge` and `badgeVariant` inputs. | §3 |
+| Public API | Adds `appearance="primary"` and the optional `badge`, `badgeVariant` and `outlined` inputs. | §3 |
 | Behavior and defaults | `medium`, the default size, grows from 24px to 32px, with a 20px icon and a larger initial. | B-001, B-002 |
 | Layout and content | Avatars without `size` or with `size="medium"` take 8px more in width and height. | §9 |
 | Accessibility and interactions | No change. | §11 |
@@ -416,3 +428,4 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 | AC-010 | B-010 | A forwarded `tabIndex` does not reach the element. | — | `avatar.spec.tsx` tabIndex test |
 | AC-011 | B-011 | Without a badge the root has only the content as child. | — | `avatar.spec.tsx` structure test |
 | AC-012 | B-012 | `dot` uses the dot size, `logo` the logo size. | `atomic/Avatar` Conversation list story | `avatar.spec.tsx` badgeVariant tests |
+| AC-013 | B-013 | `outlined` adds the outline class; without it there is none. | `atomic/Avatar` Conversation list story | `avatar.spec.tsx` outlined tests |

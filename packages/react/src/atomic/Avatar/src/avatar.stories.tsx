@@ -117,7 +117,7 @@ export const withBadge: Story = {
     appearance: "primary",
     "aria-label": "Avatar WhatsApp",
     badge: (
-      <ChannelLogo channel="whatsapp" source={<WhatsappIcon size={8} />} />
+      <ChannelLogo channel="whatsapp" source={<WhatsappIcon size={10} />} />
     ),
     children: <Icon color="currentColor" source={<UserIcon />} />
   }
@@ -150,17 +150,17 @@ export const conversationList: Story = {
         {
           name: "Avatar WhatsApp",
           channel: "whatsapp" as const,
-          icon: <WhatsappIcon size={8} />
+          icon: <WhatsappIcon size={10} />
         },
         {
           name: "Avatar Instagram",
           channel: "instagram" as const,
-          icon: <InstagramIcon size={8} />
+          icon: <InstagramIcon size={10} />
         },
         {
           name: "Avatar Store",
           channel: "store" as const,
-          icon: <TiendanubeIcon size={8} />
+          icon: <TiendanubeIcon size={10} />
         }
       ].map(({ name, channel: logo, icon }) => (
         <Box key={name} display="flex" alignItems="center" gap="2">
@@ -197,6 +197,27 @@ export const conversationList: Story = {
           <Icon color="currentColor" source={<UserIcon />} />
         </Avatar>
         <Text fontWeight="bold">Avatar Store dot</Text>
+      </Box>
+      <Box
+        display="flex"
+        alignItems="center"
+        gap="2"
+        padding="2"
+        backgroundColor="primary-surface"
+      >
+        <Avatar
+          appearance="primary"
+          outlined
+          badge={
+            <ChannelLogo
+              channel="whatsapp"
+              source={<WhatsappIcon size={10} />}
+            />
+          }
+        >
+          <Icon color="currentColor" source={<UserIcon />} />
+        </Avatar>
+        <Text fontWeight="bold">Selected conversation, outlined</Text>
       </Box>
     </Box>
   )

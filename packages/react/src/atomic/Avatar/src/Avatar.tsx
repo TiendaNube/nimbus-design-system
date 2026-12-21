@@ -27,6 +27,7 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
   appearance = "neutral",
   badge,
   badgeVariant = "logo",
+  outlined = false,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   ...rest
@@ -60,6 +61,7 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
         avatar.classnames.base,
         avatar.classnames.size[size],
         avatar.classnames.appearance[appearance],
+        outlined && avatar.classnames.outlined,
         badgeSize && avatar.classnames.withBadge
       ]
         .filter(Boolean)

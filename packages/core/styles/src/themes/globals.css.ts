@@ -295,10 +295,11 @@ export const globalTheme = {
         borderColor: vars.colors.primary.surfaceHighlight,
       },
       // The corner badge grows with the avatar; its ring takes the page
-      // background so it stands apart from any circle color. Its content
-      // fills it; iconSize is the diameter of the smaller dot badge.
+      // background so it stands apart from any circle color, and the outlined
+      // avatar uses it too. Its content fills it; iconSize is the diameter of
+      // the smaller dot badge.
       badge: {
-        medium: { size: vars.spacing[3], iconSize: vars.spacing[2] },
+        medium: { size: vars.spacing[4], iconSize: vars.spacing[2] },
         large: { size: vars.spacing[4], iconSize: vars.spacing["2-5"] },
         ring: vars.colors.neutral.background,
       },

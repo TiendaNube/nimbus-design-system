@@ -192,6 +192,24 @@ describe("GIVEN <Avatar />", () => {
     }
   );
 
+  describe("WHEN rendered with outlined", () => {
+    it("THEN should add the outline", () => {
+      makeSut({ outlined: true });
+      expect(screen.getByTestId("avatar-element").className).toContain(
+        "outlined"
+      );
+    });
+  });
+
+  describe("WHEN rendered without outlined", () => {
+    it("THEN should not add the outline", () => {
+      makeSut();
+      expect(screen.getByTestId("avatar-element").className).not.toContain(
+        "outlined"
+      );
+    });
+  });
+
   describe("WHEN rendered with badgeVariant logo", () => {
     it("THEN should use the logo badge size", () => {
       makeSut({

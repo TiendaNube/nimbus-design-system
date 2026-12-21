@@ -21,7 +21,7 @@ export type AvatarSize = "small" | "medium" | "large";
 export type AvatarAppearance = "neutral" | "primary" | "ai";
 
 /**
- * Shape of the corner badge. `logo` (12px on `medium`, 16px on `large`) holds
+ * Shape of the corner badge. `logo` (16px on `medium` and `large`) holds
  * a full-bleed logo, such as a channel's colored logo; `dot` (8px on `medium`,
  * 10px on `large`) is a smaller plain dot without a glyph.
  */
@@ -61,6 +61,13 @@ export interface AvatarProperties {
    * @default logo
    */
   badgeVariant?: AvatarBadgeVariant;
+  /**
+   * Draws a 1px ring in the page background inside the circle, to set it apart
+   * from a surface of the same color, such as a selected row of a conversation
+   * list.
+   * @default false
+   */
+  outlined?: boolean;
   /**
    * Accessible name of the avatar. Without it the avatar is decorative and
    * hidden from assistive technologies, which is right when the name it

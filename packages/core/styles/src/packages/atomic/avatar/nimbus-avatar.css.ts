@@ -56,6 +56,15 @@ export const appearance = styleVariants({
 });
 
 /*
+ * A 1px ring in the page background inside the circle, to set it apart from a
+ * surface of the same color, such as a selected list row. Inside, so the avatar
+ * keeps its size.
+ */
+export const outlined = style({
+  boxShadow: `inset 0 0 0 ${varsThemeBase.shape.border.width[1]} ${tokens.badge.ring}`
+});
+
+/*
  * With a badge the circle stops clipping, so the badge can overflow it. The
  * doubled selector outranks `base` whatever order the rules are emitted in.
  */
