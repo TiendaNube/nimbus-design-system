@@ -1,10 +1,10 @@
 import fs from "fs";
 import os from "os";
 import path from "path";
-import glob from "glob";
+import { globSync } from "glob";
 import { execFileSync } from "child_process";
 
-jest.mock("glob", () => ({ sync: jest.fn() }));
+jest.mock("glob", () => ({ globSync: jest.fn() }));
 jest.mock("dotenv", () => ({ config: jest.fn() }));
 jest.mock("child_process", () => ({
   execFileSync: jest.fn(),
@@ -20,7 +20,7 @@ it("builds packages from the second deferred file through the real CLI entrypoin
   const second = path.join(temporary, "second.yml");
   fs.writeFileSync(first, 'releases:\n  "@nimbus-ds/styles": patch\n');
   fs.writeFileSync(second, 'releases:\n  "@nimbus-ds/components": minor\n');
-  jest.mocked(glob.sync).mockReturnValue([first, second]);
+  jest.mocked(globSync).mockReturnValue([first, second]);
   try {
     await import("./build-packages");
     expect(execFileSync).toHaveBeenCalledWith(

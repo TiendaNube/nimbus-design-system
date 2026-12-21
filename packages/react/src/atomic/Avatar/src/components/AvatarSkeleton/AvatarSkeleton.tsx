@@ -8,7 +8,7 @@ import { type AvatarSkeletonProps } from "./avatarSkeleton.types";
 /** Skeleton diameter per avatar size, matching the avatar theme values. */
 export const AVATAR_SKELETON_SIZES: Record<AvatarSize, string> = {
   small: "1.25rem",
-  medium: "1.5rem",
+  medium: "2rem",
   large: "2.5rem"
 };
 

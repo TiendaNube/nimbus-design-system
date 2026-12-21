@@ -2,7 +2,7 @@ import { createTheme } from "@vanilla-extract/css";
 import tokens from "@nimbus-ds/tokens/dist/js/tokens";
 
 import { vars } from "./contract.css";
-import { buttonDark, globalTheme } from "./globals.css";
+import { avatarDark, buttonDark, globalTheme } from "./globals.css";
 import { withToneSurfaceDisabled } from "./toneSurfaceDisabled";
 
 const colors = tokens.color.dark;
@@ -84,6 +84,7 @@ const darkTheme = {
   }),
   components: {
     ...globalTheme.components,
+    avatar: avatarDark,
     button: buttonDark,
     badge: {
       ...globalTheme.components.badge,
