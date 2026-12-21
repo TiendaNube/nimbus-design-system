@@ -196,6 +196,12 @@ export const vars = createGlobalThemeContract(
         large: { size: "", fontSize: "", iconSize: "" },
         neutral: { background: "", color: "" },
         ai: { background: "", color: "" },
+        primary: { background: "", color: "", borderColor: "" },
+        badge: {
+          medium: { size: "", iconSize: "" },
+          large: { size: "", iconSize: "" },
+          ring: "",
+        },
       },
       divider: {
         color: "",
