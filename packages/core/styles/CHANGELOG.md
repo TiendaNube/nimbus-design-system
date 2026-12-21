@@ -6,7 +6,7 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 
 #### 🎉 New features
 
-- Avatar: added the `badgeDot` classes for a smaller dot badge without a glyph, 8px on `medium` and 10px on `large` (`components.avatar.badge.<size>.iconSize`), with the same corner and 1.5px ring. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: added the `badgeDot` classes for a smaller dot badge without a glyph, 8px on `medium` and 10px on `large` (`components.avatar.badge.<size>.iconSize`), centered on the avatar's edge at the bottom-right, with the same 1.5px ring. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🛠 Breaking changes
 

@@ -98,12 +98,18 @@ export const badgeSize = styleVariants(badgeSizes, ({ size: diameter }) => ({
 
 /*
  * A dot without a glyph is smaller than a logo badge: 8px on medium and 10px
- * on large, from the badge's iconSize, with the same corner and ring.
+ * on large, from the badge's iconSize, with the same ring. Its center sits on
+ * the avatar's edge at 45deg: (1 - 1/sqrt(2)) / 2 = 0.1464 of the diameter
+ * from the corner, minus half the dot.
  */
-export const badgeDot = styleVariants(badgeSizes, ({ iconSize }) => ({
-  width: iconSize,
-  height: iconSize
-}));
+export const badgeDot = styleVariants(
+  { medium: "medium", large: "large" } as const,
+  (name) => {
+    const { iconSize } = badgeSizes[name];
+    const inset = `calc(${sizes[name].size} * 0.1464 - ${iconSize} / 2)`;
+    return { width: iconSize, height: iconSize, right: inset, bottom: inset };
+  }
+);
 
 /*
  * The badge content fills the badge, over the avatar's own icon size: a logo

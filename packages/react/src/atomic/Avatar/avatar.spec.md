@@ -141,7 +141,7 @@ Without a rendered badge, the avatar MUST render a single element containing onl
 
 ### B-012 - Dot badge
 
-When `badgeVariant` is `dot` and the badge is rendered, the badge MUST be 8px on `medium` and 10px on `large`, at the same corner, with the same 1.5px ring and clipping as B-006. Without `badgeVariant`, or with `logo`, the badge MUST keep the B-006 sizes.
+When `badgeVariant` is `dot` and the badge is rendered, the badge MUST be 8px on `medium` and 10px on `large`, with its center on the avatar's edge at the bottom-right (45°), and the same 1.5px ring and clipping as B-006. Without `badgeVariant`, or with `logo`, the badge MUST keep the B-006 sizes.
 
 ---
 
@@ -349,7 +349,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 **Given** an avatar of size medium or large with a `badge` and `badgeVariant="dot"`
 **When** it is rendered
-**Then** the badge is 8px or 10px respectively, at the bottom-right corner, with its 1.5px ring and its content clipped to its circle; with `logo` or no `badgeVariant` it keeps 12px or 16px (B-012).
+**Then** the badge is 8px or 10px respectively, centered on the avatar's edge at the bottom-right, with its 1.5px ring and its content clipped to its circle; with `logo` or no `badgeVariant` it keeps 12px or 16px (B-012).
 
 ### Acceptance Criteria Rules
 
