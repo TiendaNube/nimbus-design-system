@@ -7,7 +7,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 💡 Others
 
-- Avatar: updated the look to match the Nuvem Chat design: `primary` has no border, and the `badge` takes a full-bleed logo that fills it, is clipped to its circle and has a 1.5px ring instead of 2px (with `@nimbus-ds/styles` 9.82.1 or later; 9.82.0 shows the earlier look and older versions no badge). ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: updated the look to match the Nuvem Chat design: `primary` has no border, and the `badge` takes a full-bleed logo that fills it (an `svg` or `img` passed straight, or the `svg` directly inside one wrapper such as `Icon`; deeper content, such as a small image inside a wrapper, keeps its own size), is clipped to its circle and has a 1.5px ring instead of 2px (with `@nimbus-ds/styles` 9.82.1 or later; 9.82.0 shows the earlier look and older versions no badge). ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-18 `5.75.0`
 
