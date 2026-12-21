@@ -6,7 +6,7 @@ The Avatar component shows the identity of a store, a person or an AI assistant 
 
 #### 💡 Others
 
-- Documented that the `badge` content fills the badge and is clipped to its circle, so it takes a full-bleed logo such as the channel's own colored logo. This follows the badge change in `@nimbus-ds/styles` 9.82.1, listed there under breaking changes. The look depends on the styles version: below 9.82.0 the badge is not rendered, 9.82.0 shows the earlier centered icon, and 9.82.1 or later fills and clips the content. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+- Documented that the `badge` content fills the badge and is clipped to its circle, so it takes a full-bleed logo such as the channel's own colored logo. What fills it: an svg or img passed straight as `badge`, the element passed, and an svg directly inside that element (as in `Icon`). Deeper content keeps its own size, so a small image inside a wrapper stays small. This follows the badge change in `@nimbus-ds/styles` 9.82.1, listed there under breaking changes. The look depends on the styles version: below 9.82.0 the badge is not rendered, 9.82.0 shows the earlier centered icon, and 9.82.1 or later fills and clips the content. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-18 `1.1.0`
 

@@ -116,7 +116,7 @@ With `aria-label` or `aria-labelledby`, the avatar MUST be exposed as an image w
 
 ### B-006 - Badge
 
-When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show the badge at its bottom-right corner, 12px on `medium` and 16px on `large`, overflowing the circle by 1px, round, with a 1.5px ring in the page background color that cuts into the circle. The badge content MUST fill the badge and be clipped to its circle. The circle MUST NOT clip the badge.
+When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show the badge at its bottom-right corner, 12px on `medium` and 16px on `large`, overflowing the circle by 1px, round, with a 1.5px ring in the page background color that cuts into the circle. An svg or img passed straight as the badge content, the element passed as its content, and an svg directly inside that element MUST fill the badge; deeper nested content keeps its own size. All badge content MUST be clipped to the badge circle. The circle MUST NOT clip the badge.
 
 ### B-007 - Badge ignored on small
 
@@ -308,7 +308,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 **Given** an avatar of size medium or large with a `badge`
 **When** it is rendered
-**Then** the badge appears at the bottom-right corner, 12px or 16px respectively, with its 1.5px ring, and its content fills it and is clipped to its circle, so content larger than the badge is not visible outside it (B-006).
+**Then** the badge appears at the bottom-right corner, 12px or 16px respectively, with its 1.5px ring, its immediate content (and an svg directly inside it, as in `Icon`) fills it while deeper content keeps its own size, and all content is clipped to its circle, so nothing larger than the badge is visible outside it (B-006).
 
 ### AC-007 - Badge on small
 
