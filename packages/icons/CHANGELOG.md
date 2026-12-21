@@ -2,6 +2,12 @@
 
 Nimbus-icons is an open source icon system built by Nuvemshop / Tiendanube.
 
+## 2026-12-21 `1.28.1`
+
+#### 🐛 Bug fixes
+
+- Shorten the straight sides below the shoulders of `UserIcon` to leave space at the bottom of its 16px grid. ([#745](https://github.com/TiendaNube/nimbus-design-system/issues/745) by [@karemcarvalho-hue](https://github.com/karemcarvalho-hue))
+
 ## 2026-10-05 `1.28.0` (minor version bump)
 
 #### 🎉 New features
