@@ -2,6 +2,12 @@
 
 The Avatar component shows the identity of a store, a person or an AI assistant with an initial or an icon inside a circle.
 
+## 2026-12-21 `1.1.1`
+
+#### 💡 Others
+
+- Documents that the `badge` content fills the badge and is clipped to its circle, so it takes a full-bleed logo such as the channel's own colored logo. With `@nimbus-ds/styles` older than 9.82.1 the badge keeps its earlier look. (by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-18 `1.1.0`
 
 #### 🛠 Breaking changes

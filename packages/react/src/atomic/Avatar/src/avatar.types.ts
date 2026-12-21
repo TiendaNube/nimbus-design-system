@@ -41,8 +41,9 @@ export interface AvatarProperties {
    * `medium` and `large`, and always hidden from assistive technologies: put
    * what it means in the accessible name or in visible text. Pass only
    * decorative, non-interactive content: a focusable element inside it would
-   * be reachable with the keyboard but hidden from screen readers. An icon is
-   * centered inside it.
+   * be reachable with the keyboard but hidden from screen readers. The content
+   * fills the badge and is clipped to a circle, so pass a full-bleed logo,
+   * such as the channel's own colored logo.
    * @TJS-type React.ReactNode
    */
   badge?: ReactNode;

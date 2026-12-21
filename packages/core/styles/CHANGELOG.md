@@ -2,6 +2,13 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-21 `9.82.1`
+
+#### 🐛 Bug fixes
+
+- Avatar: `appearance="primary"` no longer draws the 1px `primary.surfaceHighlight` ring, to match the Nuvem Chat design. `components.avatar.primary.borderColor` stays in the theme contract but is no longer used. (by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: the badge content now fills the badge and is clipped to its circle, and the ring is 1.5px instead of 2px, to match the Nuvem Chat design, where the channel's colored logo fills the badge. `components.avatar.badge.<size>.iconSize` stays in the theme contract but is no longer used. (by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-18 `9.82.0`
 
 #### 🛠 Breaking changes

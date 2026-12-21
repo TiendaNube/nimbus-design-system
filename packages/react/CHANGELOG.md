@@ -3,6 +3,12 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-12-21 `5.75.1`
+
+#### 💡 Others
+
+- Avatar: documents that the `badge` content fills the badge and is clipped to its circle, so it takes a full-bleed logo such as the channel's own colored logo. With `@nimbus-ds/styles` older than 9.82.1 the badge keeps its earlier look. (by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-18 `5.75.0`
 
 #### 🛠 Breaking changes

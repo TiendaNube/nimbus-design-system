@@ -32,10 +32,10 @@ A circle with a background color and a single initial or an icon centered inside
 
 ### Badge
 
-- `badge` shows a logo or an icon at the bottom-right corner, such as the channel a conversation comes from. It sits in a 12px circle on `medium` and a 16px circle on `large`, with a ring in the page background color, and its icon is centered at 8px or 10px so no corner is cut.
+- `badge` shows a logo at the bottom-right corner, such as the channel a conversation comes from. It is a 12px circle on `medium` and a 16px circle on `large`, with a 1.5px ring in the page background color that cuts into the avatar. Its content fills the circle and is clipped to it, so pass a full-bleed logo, such as the channel's own colored logo. Nimbus has no brand logos: the product provides them.
 - It is not shown on `small`, where it would be too small to read.
 - It is always hidden from assistive technologies: put what it means in `aria-label` or in visible text next to the avatar.
-- Pass only decorative, non-interactive content, such as an `Icon`. A button or a link inside it would be reachable with the keyboard but hidden from screen readers.
+- Pass only decorative, non-interactive content, such as an `img` or an `svg`. A button or a link inside it would be reachable with the keyboard but hidden from screen readers.
 
 ## Usage recommendations
 
@@ -47,14 +47,14 @@ A circle with a background color and a single initial or an icon centered inside
 ```jsx
 import { Avatar } from "@nimbus-ds/avatar";
 import { Icon } from "@nimbus-ds/icon";
-import { UserIcon, WhatsappIcon } from "@nimbus-ds/icons";
+import { UserIcon } from "@nimbus-ds/icons";
 
 <Avatar size="small">R</Avatar>;
 
 <Avatar
   appearance="primary"
   aria-label="Customer on WhatsApp"
-  badge={<Icon color="primary-interactive" source={<WhatsappIcon />} />}
+  badge={<img src={whatsappLogo} alt="" />}
 >
   <Icon color="currentColor" source={<UserIcon />} />
 </Avatar>;

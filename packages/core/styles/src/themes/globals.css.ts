@@ -290,11 +290,14 @@ export const globalTheme = {
       primary: {
         background: vars.colors.primary.surface,
         color: vars.colors.primary.interactive,
+        // No longer drawn: primary has no border. Kept so the published
+        // theme contract does not lose a value.
         borderColor: vars.colors.primary.surfaceHighlight,
       },
       // The corner badge grows with the avatar; its ring takes the page
-      // background so it stands apart from any circle color. Icons sit inside
-      // the circle, small enough that a square glyph keeps its corners.
+      // background so it stands apart from any circle color. Its content
+      // fills it, so iconSize is no longer drawn; it stays so the published
+      // theme contract does not lose a value.
       badge: {
         medium: { size: vars.spacing[3], iconSize: vars.spacing[2] },
         large: { size: vars.spacing[4], iconSize: vars.spacing["2-5"] },

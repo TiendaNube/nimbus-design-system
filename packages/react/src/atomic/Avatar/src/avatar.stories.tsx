@@ -10,9 +10,41 @@ import {
   UserIcon,
   WhatsappIcon
 } from "@nimbus-ds/icons";
+import { themeVars } from "@nimbus-ds/styles";
 import { Text } from "@nimbus-ds/text";
 
 import { Avatar } from "./Avatar";
+
+/*
+ * Stand-in for a channel logo, which fills the badge. Products pass the
+ * channel's own logo; Nimbus has no brand logos. The colors come from the
+ * theme: WhatsApp in success.interactive, Instagram in the darker AI pink.
+ */
+const channelColors = {
+  whatsapp: themeVars.colors.success.interactive,
+  instagram: themeVars.colors.aiGradient.pinkHigh,
+  store: themeVars.colors.neutral.textHigh
+};
+
+const ChannelLogo = ({
+  channel,
+  source
+}: {
+  channel: keyof typeof channelColors;
+  source: React.ReactNode;
+}) => (
+  <span
+    style={{
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      borderRadius: "50%",
+      background: channelColors[channel]
+    }}
+  >
+    <Icon color="neutral-background" source={source} />
+  </span>
+);
 
 const meta: Meta<typeof Avatar> = {
   title: "Atomic/Avatar",
@@ -81,7 +113,9 @@ export const withBadge: Story = {
   args: {
     appearance: "primary",
     "aria-label": "Avatar WhatsApp",
-    badge: <Icon color="primary-interactive" source={<WhatsappIcon />} />,
+    badge: (
+      <ChannelLogo channel="whatsapp" source={<WhatsappIcon size={8} />} />
+    ),
     children: <Icon color="currentColor" source={<UserIcon />} />
   }
 };
@@ -110,14 +144,26 @@ export const conversationList: Story = {
   render: () => (
     <Box display="flex" flexDirection="column" gap="4">
       {[
-        { name: "Avatar WhatsApp", channel: <WhatsappIcon /> },
-        { name: "Avatar Instagram", channel: <InstagramIcon /> },
-        { name: "Avatar Store", channel: <OnlineStoreIcon /> }
-      ].map(({ name, channel }) => (
+        {
+          name: "Avatar WhatsApp",
+          channel: "whatsapp" as const,
+          icon: <WhatsappIcon size={8} />
+        },
+        {
+          name: "Avatar Instagram",
+          channel: "instagram" as const,
+          icon: <InstagramIcon size={8} />
+        },
+        {
+          name: "Avatar Store",
+          channel: "store" as const,
+          icon: <OnlineStoreIcon size={8} />
+        }
+      ].map(({ name, channel: logo, icon }) => (
         <Box key={name} display="flex" alignItems="center" gap="2">
           <Avatar
             appearance="primary"
-            badge={<Icon color="primary-interactive" source={channel} />}
+            badge={<ChannelLogo channel={logo} source={icon} />}
           >
             <Icon color="currentColor" source={<UserIcon />} />
           </Avatar>
@@ -128,7 +174,12 @@ export const conversationList: Story = {
         <Avatar
           size="large"
           appearance="primary"
-          badge={<Icon color="primary-interactive" source={<WhatsappIcon />} />}
+          badge={
+            <ChannelLogo
+              channel="whatsapp"
+              source={<WhatsappIcon size={10} />}
+            />
+          }
         >
           <Icon color="currentColor" source={<UserIcon />} />
         </Avatar>

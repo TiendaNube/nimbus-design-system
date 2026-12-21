@@ -26,13 +26,13 @@ Do not use it:
 |---|---:|---|
 | Circle | Yes | The circular container. Its diameter and colors come from `size` and `appearance`. |
 | Content | Yes | A single initial or an icon, centered in the circle. |
-| Badge | No | A small circular slot at the bottom-right corner of the circle, with a ring in the page background color. |
+| Badge | No | A small circle at the bottom-right corner of the circle, filled by its content, with a ring in the page background color that cuts into the circle. |
 
 ### Rules
 
 - The content is centered in the circle; icons take the icon size of the avatar's `size`.
 - The badge is shown only on `medium` and `large` avatars (B-007).
-- The badge slightly overflows the circle at the bottom-right corner and is never clipped by it.
+- The badge slightly overflows the circle at the bottom-right corner and is not clipped by it; its own content is clipped to the badge circle.
 
 ---
 
@@ -104,7 +104,7 @@ The avatar MUST size an icon child to 12px on `small`, 20px on `medium` and 24px
 
 ### B-003 - Appearance
 
-The avatar MUST use the colors of its `appearance` in the active theme: `neutral` a gray surface, `primary` the primary surface with primary-colored content and a subtle primary ring, `ai` the AI surface. Without `appearance`, it MUST use `neutral`.
+The avatar MUST use the colors of its `appearance` in the active theme: `neutral` a gray surface, `primary` the primary surface with primary-colored content and no border, `ai` the AI surface. Without `appearance`, it MUST use `neutral`.
 
 ### B-004 - Decorative by default
 
@@ -116,7 +116,7 @@ With `aria-label` or `aria-labelledby`, the avatar MUST be exposed as an image w
 
 ### B-006 - Badge
 
-When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show the badge at its bottom-right corner, 12px on `medium` and 16px on `large`, overflowing the circle by 1px, round, with a 2px ring in the page background color. An icon inside the badge MUST be centered at 8px on `medium` and 10px on `large`, so a square icon keeps its corners inside the badge. Neither the badge nor its icon MUST be clipped.
+When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show the badge at its bottom-right corner, 12px on `medium` and 16px on `large`, overflowing the circle by 1px, round, with a 1.5px ring in the page background color that cuts into the circle. The badge content MUST fill the badge and be clipped to its circle. The circle MUST NOT clip the badge.
 
 ### B-007 - Badge ignored on small
 
@@ -173,7 +173,7 @@ The avatar never receives focus (B-010). When it is placed inside a Button or a 
 ### Icons
 
 - An Icon as content takes the avatar's icon size (B-002).
-- The badge takes a logo or an icon, centered inside its circle (B-006). It is not meant for text or numbers.
+- The badge takes a full-bleed logo, such as the channel's own colored logo, which fills its circle (B-006). It is not meant for text or numbers. Nimbus has no brand logos: the product provides them.
 
 ### Long Content
 
@@ -190,7 +190,7 @@ The avatar never receives focus (B-010). When it is placed inside a Button or a 
 ### Sizing
 
 - The avatar keeps its diameter and does not shrink inside a flex row (B-001).
-- The badge overflows the circle by 1px plus its 2px ring at the bottom-right corner and does not change the space the avatar takes in the layout.
+- The badge overflows the circle by 1px plus its 1.5px ring at the bottom-right corner and does not change the space the avatar takes in the layout.
 
 ### Alignment
 
@@ -198,7 +198,7 @@ The avatar never receives focus (B-010). When it is placed inside a Button or a 
 
 ### Overflow
 
-- Content larger than the circle is not supported; the badge is never clipped (B-006).
+- Content larger than the circle is not supported; the badge is not clipped by the circle, and its content is clipped to the badge (B-006).
 
 ### Responsive Behavior
 
@@ -308,7 +308,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 **Given** an avatar of size medium or large with a `badge`
 **When** it is rendered
-**Then** the badge appears at the bottom-right corner, 12px or 16px respectively, with its ring, and its icon is centered at 8px or 10px with no corner cut (B-006).
+**Then** the badge appears at the bottom-right corner, 12px or 16px respectively, with its 1.5px ring, and its content fills it (B-006).
 
 ### AC-007 - Badge on small
 
@@ -363,7 +363,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 | AC-004 | B-004 | Supported | reconstructed | `avatar.spec.tsx` accessibility tests |
 | AC-005 | B-005 | Supported | reconstructed | `avatar.spec.tsx` accessibility tests |
 | AC-006 | B-006 | Supported | established | Issue #740: channel badge at the bottom-right corner |
-| AC-006 | B-006 (16px on large, ring) | Design choice | — | Issue #740 asks the badge to scale with the avatar; the ring separates it from any circle color |
+| AC-006 | B-006 (16px on large, ring, full-bleed content) | Supported | established | Issue #740 asks the badge to scale with the avatar; the Nuvem Chat design fills the badge with the channel logo and a 1.5px white ring |
 | AC-007 | B-007 | Supported | established | Issue #740: badge on medium and large only |
 | AC-008 | B-008 | Design choice | — | §11 requires a single source for the name; the channel goes in the name or visible text |
 | AC-009 | B-009 | Supported | reconstructed | `avatarSkeleton.spec.tsx`, updated for the 32px medium |

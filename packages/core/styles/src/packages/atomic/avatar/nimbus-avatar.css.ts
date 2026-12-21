@@ -51,8 +51,7 @@ export const appearance = styleVariants({
   ai: { background: tokens.ai.background, color: tokens.ai.color },
   primary: {
     background: tokens.primary.background,
-    color: tokens.primary.color,
-    boxShadow: `inset 0 0 0 ${varsThemeBase.shape.border.width[1]} ${tokens.primary.borderColor}`
+    color: tokens.primary.color
   }
 });
 
@@ -67,7 +66,11 @@ export const withBadge = style({
   }
 });
 
-/* Corner badge: overflows the circle by 1px, with a ring in the page background. */
+/*
+ * Corner badge: overflows the circle by 1px, with a 1.5px ring in the page
+ * background that cuts into the circle. Its content, such as a channel logo,
+ * fills it and is clipped to a circle.
+ */
 export const badge = style({
   position: "absolute",
   right: `calc(${varsThemeBase.shape.border.width[1]} * -1)`,
@@ -78,8 +81,9 @@ export const badge = style({
   boxSizing: "border-box",
   borderRadius: varsThemeBase.shape.border.radius.full,
   lineHeight: 0,
+  overflow: "hidden",
   background: tokens.badge.ring,
-  boxShadow: `0 0 0 ${varsThemeBase.shape.border.width[2]} ${tokens.badge.ring}`
+  boxShadow: `0 0 0 calc(${varsThemeBase.shape.border.width[1]} * 1.5) ${tokens.badge.ring}`
 });
 
 const badgeSizes = {
@@ -92,12 +96,25 @@ export const badgeSize = styleVariants(badgeSizes, ({ size: diameter }) => ({
   height: diameter
 }));
 
-/* Icons in the badge sit inside its circle, over the avatar's own icon size. */
-(["medium", "large"] as const).forEach((name) => {
-  globalStyle(`${base} ${badgeSize[name]} svg`, {
-    width: badgeSizes[name].iconSize,
-    height: badgeSizes[name].iconSize
-  });
+/*
+ * The badge content fills the badge, over the avatar's own icon size: a logo
+ * or an image directly, or an svg inside one wrapper such as Icon. Deeper
+ * content keeps its own size.
+ */
+globalStyle(`${base} ${badge} > *, ${base} ${badge} > * > svg`, {
+  width: "100%",
+  height: "100%"
+});
+
+/* A logo or an image straight in the badge sits flush, with no inline gap. */
+globalStyle(`${base} ${badge} > svg, ${base} ${badge} > img`, {
+  display: "block"
+});
+
+/* Deeper svgs, such as a glyph inside a logo, keep their own size. */
+globalStyle(`${base} ${badge} > * * svg`, {
+  width: "auto",
+  height: "auto"
 });
 
 /* Keeps the skeleton circle at the avatar size inside a narrow flex row. */

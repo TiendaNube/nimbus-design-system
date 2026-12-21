@@ -12,7 +12,7 @@ import { AvatarSkeleton } from "./components";
  * <Avatar size="small">R</Avatar>
  * <Avatar
  *   appearance="primary"
- *   badge={<Icon color="primary-interactive" source={<WhatsappIcon />} />}
+ *   badge={<img src={whatsappLogo} alt="" />}
  * >
  *   <Icon source={<UserIcon />} color="currentColor" />
  * </Avatar>
