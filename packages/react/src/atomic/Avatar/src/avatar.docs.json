@@ -1,7 +1,7 @@
 {
   "id": "avatar",
   "name": "Avatar",
-  "totalProps": 5,
+  "totalProps": 6,
   "packageName": "@nimbus-ds/avatar",
   "version": "1.0.0",
   "docLink": "https://nimbus.nuvemshop.com.br/documentation/atomic-components/avatar",
@@ -29,10 +29,17 @@
       "default": "neutral",
       "enum": [
         "ai",
-        "neutral"
+        "neutral",
+        "primary"
       ],
       "type": "string",
       "title": "appearance",
+      "required": false
+    },
+    {
+      "description": "Content of the corner badge, such as a channel logo. Shown only on\n`medium` and `large`, and always hidden from assistive technologies: put\nwhat it means in the accessible name or in visible text. Pass only\ndecorative, non-interactive content: a focusable element inside it would\nbe reachable with the keyboard but hidden from screen readers. An icon is\ncentered inside it.",
+      "type": "React.ReactNode",
+      "title": "badge",
       "required": false
     },
     {
