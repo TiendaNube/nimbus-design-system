@@ -3,6 +3,16 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-12-18 `5.75.0`
+
+#### 🛠 Breaking changes
+
+- Avatar: `medium`, the default size, grows from 24px to 32px in every theme, with a 20px icon. Where a 24px avatar was intended, use `size="small"` (20px). Released as `minor` under a scoped exception to the base invariance gate, since Avatar has no `medium` consumers yet. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🎉 New features
+
+- Avatar: Adds the `primary` appearance and the `badge` prop. Needs `@nimbus-ds/styles` 9.82.0 or later. ([#741](https://github.com/TiendaNube/nimbus-design-system/pull/741) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-14 `5.74.0`
 
 #### 🎉 New features

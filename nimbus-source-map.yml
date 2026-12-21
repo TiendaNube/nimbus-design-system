@@ -41,7 +41,7 @@ groups:
   composite: "packages/react/src/composite"
 
 components:
-  - { name: "Avatar", group: "atomic", package: "@nimbus-ds/avatar", path: "packages/react/src/atomic/Avatar", styles: "packages/core/styles/src/packages/atomic/avatar", exports: ["Avatar", "AvatarProperties", "AvatarProps", "AvatarSkeleton", "AvatarSkeletonProps", "default"], dependencies: ["@nimbus-ds/skeleton", "@nimbus-ds/styles"], nested: ["AvatarSkeleton"] }
+  - { name: "Avatar", group: "atomic", package: "@nimbus-ds/avatar", path: "packages/react/src/atomic/Avatar", styles: "packages/core/styles/src/packages/atomic/avatar", exports: ["Avatar", "AvatarProperties", "AvatarProps", "AvatarSkeleton", "AvatarSkeletonProps", "default"], dependencies: ["@nimbus-ds/skeleton", "@nimbus-ds/styles"], nested: ["AvatarSkeleton"], extras: ["avatar.spec.md"] }
   - { name: "Badge", group: "atomic", package: "@nimbus-ds/badge", path: "packages/react/src/atomic/Badge", styles: "packages/core/styles/src/packages/atomic/badge", exports: ["Badge", "BadgeProps", "BadgeSkeleton", "default"], dependencies: ["@nimbus-ds/skeleton", "@nimbus-ds/styles", "@nimbus-ds/text"], nested: ["BadgeSkeleton"] }
   - { name: "Box", group: "atomic", package: "@nimbus-ds/box", path: "packages/react/src/atomic/Box", styles: "packages/core/styles/src/packages/atomic/box", exports: ["Box", "BoxProps", "default"], dependencies: ["@nimbus-ds/styles", "@nimbus-ds/typings"] }
   - { name: "Button", group: "atomic", package: "@nimbus-ds/button", path: "packages/react/src/atomic/Button", styles: "packages/core/styles/src/packages/atomic/button", exports: ["Button", "ButtonProps", "ButtonSkeleton", "default"], dependencies: ["@nimbus-ds/skeleton", "@nimbus-ds/styles", "@nimbus-ds/typings"], nested: ["ButtonSkeleton"] }

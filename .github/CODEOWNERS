@@ -5,3 +5,7 @@
 # Shared with nimbus-patterns as the reusable-workflow source (nimbus-design-system#519)
 .github/workflows/ @TiendaNube/access-tech-smb
 .github/actions/ @TiendaNube/access-tech-smb
+
+# Approved exceptions to check:base-invariance: the Nimbus team signs off on
+# every base theme value that is allowed to change.
+.scripts/base-invariance-exceptions.json @TiendaNube/access-tech-nimbus
