@@ -37,13 +37,21 @@ export interface AvatarProperties {
    */
   appearance?: AvatarAppearance;
   /**
+   * Use `conversation` on medium avatars to separate the circle from a
+   * selected row and fit an 18px channel logo with its own border.
+   * Small and large avatars keep their usual layout.
+   * @default default
+   */
+  readonly variant?: "default" | "conversation";
+  /**
    * Content of the corner badge, such as a channel logo. Shown only on
    * `medium` and `large`, and always hidden from assistive technologies: put
    * what it means in the accessible name or in visible text. Pass only
    * decorative, non-interactive content: a focusable element inside it would
    * be reachable with the keyboard but hidden from screen readers. The content
    * fills the badge and is clipped to a circle, so pass a full-bleed logo,
-   * such as the channel's own colored logo.
+   * such as the channel's own colored logo. For the medium conversation
+   * variant, include the border in the artwork.
    * @TJS-type React.ReactNode
    */
   badge?: ReactNode;

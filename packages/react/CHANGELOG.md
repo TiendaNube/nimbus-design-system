@@ -3,11 +3,15 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
-## 2026-12-21 `5.75.1`
+## 2026-12-21 `5.76.0`
+
+#### 🎉 New features
+
+- Add the optional `conversation` variant for medium avatars. It separates the avatar from the selected row and fits an 18px channel logo with its own border. ([Proposal on #744](https://github.com/TiendaNube/nimbus-design-system/pull/744#issuecomment-7919877581) by [@karemcarvalho-hue](https://github.com/karemcarvalho-hue))
 
 #### 💡 Others
 
-- Avatar: updated the look to match the Nuvem Chat design: `primary` has no border, and the `badge` takes a full-bleed logo that fills it (an `svg` or `img` passed straight, or the `svg` directly inside one wrapper such as `Icon`; deeper content, such as a small image inside a wrapper, keeps its own size), is clipped to its circle and has a 1.5px ring instead of 2px (with `@nimbus-ds/styles` 9.82.1 or later; 9.82.0 shows the earlier look and older versions no badge). ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: updated the look to match the Nuvem Chat design: `primary` has no border, and the `badge` takes a full-bleed logo that fills it (an `svg` or `img` passed straight, or the `svg` directly inside one wrapper such as `Icon`; deeper content, such as a small image inside a wrapper, keeps its own size), is clipped to its circle and has a 1.5px ring instead of 2px (with `@nimbus-ds/styles` 9.83.0 or later; 9.82.0 shows the earlier look and older versions no badge). ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-18 `5.75.0`
 

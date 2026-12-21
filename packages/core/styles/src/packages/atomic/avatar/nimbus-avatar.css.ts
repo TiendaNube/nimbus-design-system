@@ -96,6 +96,22 @@ export const badgeSize = styleVariants(badgeSizes, ({ size: diameter }) => ({
   height: diameter
 }));
 
+/* A selected row may use the same surface as the avatar. Keep the separator
+ * outside the circle so the avatar and its content retain their sizes. */
+export const conversation = style({
+  boxShadow: `0 0 0 ${varsThemeBase.shape.border.width[1]} ${tokens.badge.ring}`
+});
+
+/* The channel artwork includes its own border. */
+globalStyle(`${conversation} > ${badge}`, {
+  width: varsThemeBase.spacing["4-5"],
+  height: varsThemeBase.spacing["4-5"],
+  right: `calc(${varsThemeBase.spacing["1-5"]} * -1)`,
+  bottom: `calc(${varsThemeBase.spacing["0-5"]} * -1)`,
+  background: "transparent",
+  boxShadow: "none"
+});
+
 /*
  * The badge content fills the badge, over the avatar's own icon size: a logo
  * or an image directly, or an svg inside one wrapper such as Icon. Deeper

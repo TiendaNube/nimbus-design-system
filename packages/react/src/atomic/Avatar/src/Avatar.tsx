@@ -25,11 +25,12 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
   children,
   size = "medium",
   appearance = "neutral",
+  variant = "default",
   badge,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   ...rest
-}: AvatarProps) => {
+}: Readonly<AvatarProps>) => {
   const isDecorative = !ariaLabel && !ariaLabelledBy;
   // Content React renders as nothing (null, undefined, booleans, "" or an
   // empty list, as in `badge={channel && <Icon />}`) means no badge; 0 is
@@ -42,6 +43,7 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
   );
   const badgeSize =
     hasBadge && hasBadgeStyles && size !== "small" ? size : null;
+  const isConversation = variant === "conversation" && size === "medium";
   // The types leave out tabIndex, but a wrapper can still forward it at
   // runtime. The avatar is never focusable, so drop it before the span.
   const spanProps: HTMLAttributes<HTMLElement> = { ...rest };
@@ -59,6 +61,7 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
         avatar.classnames.base,
         avatar.classnames.size[size],
         avatar.classnames.appearance[appearance],
+        isConversation && avatar.classnames.conversation,
         badgeSize && avatar.classnames.withBadge,
       ]
         .filter(Boolean)

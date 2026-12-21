@@ -189,6 +189,37 @@ export const conversationList: Story = {
   )
 };
 
+/** The product supplies one bordered image. The example simulates it with a padded logo. */
+export const ConversationWithBorderedLogo: Story = {
+  args: {
+    appearance: "primary",
+    variant: "conversation",
+    "aria-label": "Customer on WhatsApp",
+    children: <Icon color="currentColor" source={<UserIcon />} />,
+    badge: (
+      <Box
+        as="span"
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        backgroundColor="neutral-background"
+      >
+        <ChannelLogo channel="whatsapp" source={<WhatsappIcon size={14} />} />
+      </Box>
+    )
+  },
+  render: (args) => (
+    <Box display="flex" flexDirection="column">
+      <Box backgroundColor="primary-surface" padding="4">
+        <Avatar {...args} />
+      </Box>
+      <Box backgroundColor="neutral-background" padding="4">
+        <Avatar {...args} />
+      </Box>
+    </Box>
+  )
+};
+
 export const withAccessibleName: Story = {
   args: {
     "aria-label": "Avatar",

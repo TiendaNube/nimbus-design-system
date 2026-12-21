@@ -166,6 +166,50 @@ describe("GIVEN <Avatar />", () => {
     });
   });
 
+  describe("WHEN used in a conversation list", () => {
+    it("THEN should separate a medium avatar from the row without a badge", () => {
+      makeSut({ variant: "conversation" });
+      expect(screen.getByTestId("avatar-element").className).toContain(
+        "conversation"
+      );
+    });
+
+    it("THEN should use the conversation layout with a channel logo", () => {
+      makeSut({ variant: "conversation", badge: <img alt="" /> });
+      expect(screen.getByTestId("avatar-element").className).toContain(
+        "conversation"
+      );
+    });
+
+    it("THEN should keep the channel in the accessible name", () => {
+      makeSut({
+        variant: "conversation",
+        badge: <img alt="" />,
+        "aria-label": "Customer on WhatsApp"
+      });
+      expect(
+        screen.getByRole("img", { name: "Customer on WhatsApp" })
+      ).toBeDefined();
+    });
+
+    it.each(["small", "large"] as const)(
+      "THEN should preserve the %s layout",
+      (size) => {
+        makeSut({ size, variant: "conversation", badge: <img alt="" /> });
+        expect(screen.getByTestId("avatar-element").className).not.toContain(
+          "conversation"
+        );
+      }
+    );
+
+    it("THEN should keep the standard layout unless requested", () => {
+      makeSut({ appearance: "primary", badge: <img alt="" /> });
+      expect(screen.getByTestId("avatar-element").className).not.toContain(
+        "conversation"
+      );
+    });
+  });
+
   describe("WHEN rendered with a badge and no size", () => {
     it("THEN should use the medium badge size", () => {
       makeSut({ badge: <svg data-testid="badge-icon" /> });
