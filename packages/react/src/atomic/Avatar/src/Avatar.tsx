@@ -9,6 +9,9 @@ import { AvatarSkeleton } from "./components";
  * initial or an icon inside a circle.
  *
  * @example
+ * // whatsappLogo: the channel logo, provided by the product.
+ * import whatsappLogo from "./assets/whatsapp-logo.svg";
+ *
  * <Avatar size="small">R</Avatar>
  * <Avatar
  *   appearance="primary"

@@ -48,6 +48,8 @@ A circle with a background color and a single initial or an icon centered inside
 import { Avatar } from "@nimbus-ds/avatar";
 import { Icon } from "@nimbus-ds/icon";
 import { UserIcon } from "@nimbus-ds/icons";
+// Channel logo provided by your product; Nimbus has no brand logos.
+import whatsappLogo from "./assets/whatsapp-logo.svg";
 
 <Avatar size="small">R</Avatar>;
 

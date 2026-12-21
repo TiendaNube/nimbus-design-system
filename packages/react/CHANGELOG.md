@@ -7,7 +7,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 💡 Others
 
-- Avatar: documents that the `badge` content fills the badge and is clipped to its circle, so it takes a full-bleed logo such as the channel's own colored logo. With `@nimbus-ds/styles` older than 9.82.1 the badge keeps its earlier look. (by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: documented that the `badge` content fills the badge and is clipped to its circle, so it takes a full-bleed logo such as the channel's own colored logo. This follows the badge change in `@nimbus-ds/styles` 9.82.1, listed there under breaking changes. The look depends on the styles version: below 9.82.0 the badge is not rendered, 9.82.0 shows the earlier centered icon, and 9.82.1 or later fills and clips the content. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-18 `5.75.0`
 

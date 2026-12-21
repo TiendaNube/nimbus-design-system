@@ -290,7 +290,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 **Given** an avatar with `appearance` neutral, primary, ai or none
 **When** it is rendered in each theme
-**Then** it uses that appearance's colors, and neutral when none is given (B-003).
+**Then** it uses that appearance's colors, primary has no border, and neutral is used when none is given (B-003).
 
 ### AC-004 - Decorative
 
@@ -308,7 +308,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 **Given** an avatar of size medium or large with a `badge`
 **When** it is rendered
-**Then** the badge appears at the bottom-right corner, 12px or 16px respectively, with its 1.5px ring, and its content fills it (B-006).
+**Then** the badge appears at the bottom-right corner, 12px or 16px respectively, with its 1.5px ring, and its content fills it and is clipped to its circle, so content larger than the badge is not visible outside it (B-006).
 
 ### AC-007 - Badge on small
 
