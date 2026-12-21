@@ -6,7 +6,7 @@ import { Icon } from "@nimbus-ds/icon";
 import {
   GenerativeStarsIcon,
   InstagramIcon,
-  OnlineStoreIcon,
+  TiendanubeIcon,
   UserIcon,
   WhatsappIcon
 } from "@nimbus-ds/icons";
@@ -18,12 +18,15 @@ import { Avatar } from "./Avatar";
 /*
  * Stand-in for a channel logo, which fills the badge. Products pass the
  * channel's own logo; Nimbus has no brand logos. The colors come from the
- * theme: WhatsApp in success.interactive, Instagram in the darker AI pink.
+ * theme, as in the Nuvem Chat design: WhatsApp in success.interactive,
+ * Instagram in the darker AI pink, the online store (Tiendanube logo) in
+ * primary.interactive. The glyph is optional: without it, and with
+ * badgeVariant="dot", the badge is a smaller plain dot in the channel color.
  */
 const channelColors = {
   whatsapp: themeVars.colors.success.interactive,
   instagram: themeVars.colors.aiGradient.pinkHigh,
-  store: themeVars.colors.neutral.textHigh
+  store: themeVars.colors.primary.interactive
 };
 
 const ChannelLogo = ({
@@ -42,7 +45,7 @@ const ChannelLogo = ({
       background: channelColors[channel]
     }}
   >
-    <Icon color="neutral-background" source={source} />
+    {source && <Icon color="neutral-background" source={source} />}
   </span>
 );
 
@@ -157,7 +160,7 @@ export const conversationList: Story = {
         {
           name: "Avatar Store",
           channel: "store" as const,
-          icon: <OnlineStoreIcon size={8} />
+          icon: <TiendanubeIcon size={8} />
         }
       ].map(({ name, channel: logo, icon }) => (
         <Box key={name} display="flex" alignItems="center" gap="2">
@@ -184,6 +187,16 @@ export const conversationList: Story = {
           <Icon color="currentColor" source={<UserIcon />} />
         </Avatar>
         <Text fontWeight="bold">Avatar large WhatsApp</Text>
+      </Box>
+      <Box display="flex" alignItems="center" gap="2">
+        <Avatar
+          appearance="primary"
+          badgeVariant="dot"
+          badge={<ChannelLogo channel="store" source={null} />}
+        >
+          <Icon color="currentColor" source={<UserIcon />} />
+        </Avatar>
+        <Text fontWeight="bold">Avatar Store dot</Text>
       </Box>
     </Box>
   )

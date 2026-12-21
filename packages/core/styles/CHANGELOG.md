@@ -6,11 +6,12 @@ Nimbus Styles deprive all styles needed to build nimbus components.
 
 #### 🎉 New features
 
-- Add styles for the optional `conversation` variant for medium avatars. It separates the avatar from the selected row and fits an 18px channel logo with its own border. ([#747](https://github.com/TiendaNube/nimbus-design-system/pull/747) by [@karemcarvalho-hue](https://github.com/karemcarvalho-hue))
+- Avatar: add styles for the optional `conversation` variant for medium avatars. It separates the avatar from the selected row and fits an 18px channel logo with its own border. ([#747](https://github.com/TiendaNube/nimbus-design-system/pull/747) by [@karemcarvalho-hue](https://github.com/karemcarvalho-hue))
+- Avatar: added the `badgeDot` classes for a smaller dot badge without a glyph, 8px on `medium` and 10px on `large` (`components.avatar.badge.<size>.iconSize`), centered on the avatar's edge at the bottom-right, with the same 1.5px ring. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🛠 Breaking changes
 
-- Avatar: the badge content now fills the badge (`width` and `height` 100%) on `medium` and `large` and is clipped to its circle, instead of an icon centered at `components.avatar.badge.<size>.iconSize` (8px or 10px). An svg or img straight in the badge, or the svg inside one wrapper such as `Icon`, takes the full 12px or 16px; deeper svgs keep their own size. The ring is 1.5px instead of 2px. This matches the Nuvem Chat design, where the channel's colored logo fills the badge: pass a full-bleed logo. `iconSize` stays in the theme contract but is no longer used. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: the badge content now fills the badge (`width` and `height` 100%) on `medium` and `large` and is clipped to its circle, instead of an icon centered at `components.avatar.badge.<size>.iconSize` (8px or 10px). An svg or img straight in the badge, or the svg inside one wrapper such as `Icon`, takes the full 12px or 16px; deeper svgs keep their own size. The ring is 1.5px instead of 2px. This matches the Nuvem Chat design, where the channel's colored logo fills the badge: pass a full-bleed logo. `iconSize` now sets the size of the new dot badge. Released as `minor` with the dot badge below; the badge shipped in 9.82.0 the same day and has no consumers yet. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 🐛 Bug fixes
 

@@ -45,8 +45,9 @@ Do not use it:
 | `children` | node | Yes | — | A single initial or an Icon. |
 | `size` | `"small"` \| `"medium"` \| `"large"` | No | `"medium"` | Diameter of the avatar: 20px, 32px or 40px. |
 | `appearance` | `"neutral"` \| `"primary"` \| `"ai"` | No | `"neutral"` | Color scheme of the avatar. |
-| `variant` | `"default"` \| `"conversation"` | No | `"default"` | Layout for medium avatars in conversation lists (B-012). |
+| `variant` | `"default"` \| `"conversation"` | No | `"default"` | Layout for medium avatars in conversation lists (B-013). |
 | `badge` | node | No | — | Content of the corner badge, such as a channel logo. Ignored on `small`. |
+| `badgeVariant` | `"logo"` \| `"dot"` | No | `"logo"` | Shape of the badge: a full-bleed logo, or a smaller plain dot (B-012). |
 | `aria-label` | string | No | — | Accessible name. Exposes the avatar as an image. |
 | `aria-labelledby` | string | No | — | Id of the element that names the avatar. Exposes the avatar as an image. |
 | Other HTML attributes | — | No | — | Forwarded to the root element, except `style`, `children` and `tabIndex`. |
@@ -117,7 +118,7 @@ With `aria-label` or `aria-labelledby`, the avatar MUST be exposed as an image w
 
 ### B-006 - Badge
 
-When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show a round badge at its bottom-right corner. By default, the badge measures 12px on `medium` and 16px on `large`, overflows by 1px and has a 1.5px ring in the page background color. B-012 defines the medium conversation layout. An svg or img passed straight as the badge content, the element passed as its content, and an svg directly inside that element MUST fill the badge; deeper nested content keeps its own size. All badge content MUST be clipped to the badge circle. The circle MUST NOT clip the badge.
+When `badge` is provided and `size` is `medium` or `large`, the avatar MUST show a round badge at its bottom-right corner. By default, the badge measures 12px on `medium` and 16px on `large`, overflows by 1px and has a 1.5px ring in the page background color. B-012 defines dot sizes and B-013 defines the medium conversation layout. An svg or img passed straight as the badge content, the element passed as its content, and an svg directly inside that element MUST fill the badge; deeper nested content keeps its own size. All badge content MUST be clipped to the badge circle. The circle MUST NOT clip the badge.
 
 ### B-007 - Badge ignored on small
 
@@ -139,9 +140,13 @@ The avatar MUST NOT be reachable with the keyboard, even when a `tabIndex` is fo
 
 Without a rendered badge, the avatar MUST render a single element containing only its content.
 
-### B-012 - Conversation variant
+### B-012 - Dot badge
 
-A `medium` avatar with `variant="conversation"` MUST have a 1px outer ring in the page background color, even without a badge. When provided, the badge MUST measure 18px, extend 6px to the right and 2px below the circle, and use only the border in the logo. This variant MUST preserve the default layout on `small` and `large`.
+When `badgeVariant` is `dot` and the badge is rendered, the badge MUST be 8px on `medium` and 10px on `large`, with its center on the avatar's edge at the bottom-right (45°), and the same 1.5px ring and clipping as B-006. Without `badgeVariant`, or with `logo`, the badge MUST keep the B-006 sizes except for the medium conversation logo (B-013).
+
+### B-013 - Conversation variant
+
+A `medium` avatar with `variant="conversation"` MUST have a 1px outer ring in the page background color, even without a badge. When provided, a logo badge MUST measure 18px, extend 6px to the right and 2px below the circle, and use only the border in the logo. A dot MUST keep its B-012 size, position and ring. This variant MUST preserve the default layout on `small` and `large`.
 
 ---
 
@@ -195,7 +200,7 @@ The avatar never receives focus (B-010). When it is placed inside a Button or a 
 ### Sizing
 
 - The avatar keeps its diameter and does not shrink inside a flex row (B-001).
-- The badge takes no layout space. Allow for the default 1px overflow plus the 1.5px ring (B-006), or the conversation logo offsets (B-012).
+- The badge takes no layout space. Allow for the default 1px overflow plus the 1.5px ring (B-006), the dot position (B-012), or the conversation logo offsets (B-013).
 
 ### Alignment
 
@@ -311,7 +316,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 ### AC-006 - Badge on medium and large
 
-**Given** an avatar of size medium or large with a `badge` and the default variant
+**Given** an avatar of size medium or large with a `badge` and the default layout and logo variant
 **When** it is rendered
 **Then** the badge appears at the bottom-right corner, 12px or 16px respectively, with its 1.5px ring, its immediate content (and an svg directly inside it, as in `Icon`) fills it while deeper content keeps its own size, and all content is clipped to its circle, so nothing larger than the badge is visible outside it (B-006).
 
@@ -345,11 +350,17 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 **When** it is rendered
 **Then** it is a single element containing only its content (B-011).
 
-### AC-012 - Conversation variant
+### AC-012 - Dot badge
+
+**Given** an avatar of size medium or large with a `badge` and `badgeVariant="dot"`
+**When** it is rendered
+**Then** the badge is 8px or 10px respectively, centered on the avatar's edge at the bottom-right, with its 1.5px ring and its content clipped to its circle; the default layout with `logo` or no `badgeVariant` keeps 12px or 16px (B-012).
+
+### AC-013 - Conversation variant
 
 **Given** a medium conversation avatar on a selected or unselected row
 **When** rendered with or without a channel
-**Then** a 1px ring surrounds the 32px avatar. A supplied logo measures 18px including its border, extends 6px right and 2px down, and has no additional ring. Other sizes keep their default layout (B-012).
+**Then** a 1px ring surrounds the 32px avatar. A supplied logo measures 18px including its border, extends 6px right and 2px down, and has no additional ring. A dot keeps its 8px diameter, position and ring. Other sizes keep their default layout (B-013).
 
 ### Acceptance Criteria Rules
 
@@ -380,7 +391,8 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 | AC-009 | B-009 | Supported | reconstructed | `avatarSkeleton.spec.tsx`, updated for the 32px medium |
 | AC-010 | B-010 | Supported | reconstructed | `avatar.spec.tsx` tabIndex test |
 | AC-011 | B-011 | Design choice | — | Keeps existing consumers' structure unchanged when no badge is used |
-| AC-012 | B-012 | Design choice | — | Nuvem Chat proposal on PR #744 for selected rows and bordered channel logos |
+| AC-012 | B-012 | Design choice | — | A dot without a glyph needs less room than a logo; sizes reuse the badge iconSize tokens |
+| AC-013 | B-013 | Design choice | — | Nuvem Chat proposal on PR #747 for selected rows and bordered channel logos |
 
 ---
 
@@ -388,7 +400,7 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 
 | Area | Impact | Affected contract reference |
 |---|---|---|
-| Public API | Adds `appearance="primary"` and the optional `badge` and `variant` inputs. | §3 |
+| Public API | Adds `appearance="primary"` and the optional `badge`, `badgeVariant` and `variant` inputs. | §3 |
 | Behavior and defaults | `medium`, the default size, grows from 24px to 32px, with a 20px icon and a larger initial. | B-001, B-002 |
 | Layout and content | Avatars without `size` or with `size="medium"` take 8px more in width and height. | §9 |
 | Accessibility and interactions | No change. | §11 |
@@ -415,4 +427,5 @@ A decorative avatar is not announced. A named avatar is announced as an image wi
 | AC-009 | B-009 | The skeleton measures each size, 32px by default. | `atomic/Avatar/Avatar.Skeleton` stories | `avatarSkeleton.spec.tsx` |
 | AC-010 | B-010 | A forwarded `tabIndex` does not reach the element. | — | `avatar.spec.tsx` tabIndex test |
 | AC-011 | B-011 | Without a badge the root has only the content as child. | — | `avatar.spec.tsx` structure test |
-| AC-012 | B-012 | Only medium uses the conversation layout. | `atomic/Avatar` ConversationWithBorderedLogo story | `avatar.spec.tsx` conversation tests |
+| AC-012 | B-012 | `dot` uses the dot size, `logo` the logo size. | `atomic/Avatar` Conversation list story | `avatar.spec.tsx` badgeVariant tests |
+| AC-013 | B-013 | Only medium uses the conversation layout. | `atomic/Avatar` ConversationWithBorderedLogo story | `avatar.spec.tsx` conversation tests |

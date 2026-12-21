@@ -102,8 +102,8 @@ export const conversation = style({
   boxShadow: `0 0 0 ${varsThemeBase.shape.border.width[1]} ${tokens.badge.ring}`
 });
 
-/* The channel artwork includes its own border. */
-globalStyle(`${conversation} > ${badge}`, {
+/* Only the logo includes its own border. Dots keep their size and ring. */
+globalStyle(`${conversation} > ${badgeSize.medium}`, {
   width: varsThemeBase.spacing["4-5"],
   height: varsThemeBase.spacing["4-5"],
   right: `calc(${varsThemeBase.spacing["1-5"]} * -1)`,
@@ -111,6 +111,21 @@ globalStyle(`${conversation} > ${badge}`, {
   background: "transparent",
   boxShadow: "none"
 });
+
+/*
+ * A dot without a glyph is smaller than a logo badge: 8px on medium and 10px
+ * on large, from the badge's iconSize, with the same ring. Its center sits on
+ * the avatar's edge at 45deg: (1 - 1/sqrt(2)) / 2 = 0.1464 of the diameter
+ * from the corner, minus half the dot.
+ */
+export const badgeDot = styleVariants(
+  { medium: "medium", large: "large" } as const,
+  (name) => {
+    const { iconSize } = badgeSizes[name];
+    const inset = `calc(${sizes[name].size} * 0.1464 - ${iconSize} / 2)`;
+    return { width: iconSize, height: iconSize, right: inset, bottom: inset };
+  }
+);
 
 /*
  * The badge content fills the badge, over the avatar's own icon size: a logo

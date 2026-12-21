@@ -20,6 +20,13 @@ export type AvatarSize = "small" | "medium" | "large";
  */
 export type AvatarAppearance = "neutral" | "primary" | "ai";
 
+/**
+ * Shape of the corner badge. A `logo` measures 12px on `medium` (18px for
+ * `conversation`) and 16px on `large`. A `dot` is a plain circle without a
+ * glyph, 8px on `medium` and 10px on `large`.
+ */
+export type AvatarBadgeVariant = "logo" | "dot";
+
 export interface AvatarProperties {
   /**
    * Content of the avatar: a single initial or an Icon.
@@ -39,7 +46,7 @@ export interface AvatarProperties {
   /**
    * Use `conversation` on medium avatars to separate the circle from a
    * selected row and fit an 18px channel logo with its own border.
-   * Small and large avatars keep their usual layout.
+   * Dot badges keep their size and ring. Small and large avatars keep their usual layout.
    * @default default
    */
   readonly variant?: "default" | "conversation";
@@ -55,6 +62,13 @@ export interface AvatarProperties {
    * @TJS-type React.ReactNode
    */
   badge?: ReactNode;
+  /**
+   * Shape of the corner badge: `logo` for a full-bleed logo, `dot` for a
+   * smaller plain dot. For `dot`, pass an element with a background color and
+   * no glyph as `badge`.
+   * @default logo
+   */
+  badgeVariant?: AvatarBadgeVariant;
   /**
    * Accessible name of the avatar. Without it the avatar is decorative and
    * hidden from assistive technologies, which is right when the name it

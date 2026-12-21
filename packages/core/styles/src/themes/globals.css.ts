@@ -296,8 +296,7 @@ export const globalTheme = {
       },
       // The corner badge grows with the avatar; its ring takes the page
       // background so it stands apart from any circle color. Its content
-      // fills it, so iconSize is no longer drawn; it stays so the published
-      // theme contract does not lose a value.
+      // fills it; iconSize is the diameter of the smaller dot badge.
       badge: {
         medium: { size: vars.spacing[3], iconSize: vars.spacing[2] },
         large: { size: vars.spacing[4], iconSize: vars.spacing["2-5"] },

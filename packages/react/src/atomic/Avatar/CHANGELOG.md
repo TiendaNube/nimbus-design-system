@@ -7,6 +7,7 @@ The Avatar component shows the identity of a store, a person or an AI assistant 
 #### 🎉 New features
 
 - Add the optional `conversation` variant for medium avatars. It separates the avatar from the selected row and fits an 18px channel logo with its own border. ([#747](https://github.com/TiendaNube/nimbus-design-system/pull/747) by [@karemcarvalho-hue](https://github.com/karemcarvalho-hue))
+- Added the `badgeVariant` prop: `dot` shows a smaller plain dot without a glyph (8px on `medium`, 10px on `large`), and `logo`, the default, keeps the full-bleed logo badge; the dot needs `@nimbus-ds/styles` 9.83.0 or later, or it falls back to the logo size. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
 
 #### 💡 Others
 
