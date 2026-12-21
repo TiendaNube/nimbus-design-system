@@ -201,4 +201,39 @@ describe("PackageBuilder", () => {
       execute.mockRestore();
     }
   });
+
+  it("excludes the root package from selection without passing it as a Turbo v2 filter", () => {
+    const execute = jest
+      .spyOn(childProcess, "execFileSync")
+      .mockReturnValue("");
+    try {
+      new PackageBuilder().build(
+        ["nimbus-design-system", "@nimbus-ds/scripts"],
+        ["nimbus-design-system", "nimbus-helper", "@nimbus-ds/webpack"]
+      );
+      expect(execute).toHaveBeenCalledWith(
+        process.execPath,
+        [
+          path.resolve(".yarn/releases/yarn-3.2.2.cjs"),
+          "turbo",
+          "run",
+          "build",
+          "--filter=@nimbus-ds/scripts...",
+          "--filter=!nimbus-helper",
+          "--filter=!@nimbus-ds/webpack",
+        ],
+        { stdio: "inherit" }
+      );
+      expect(
+        new PackageBuilder().getCommandBuildNPM(
+          ["nimbus-design-system", "@nimbus-ds/scripts"],
+          ["nimbus-design-system", "nimbus-helper"]
+        )
+      ).toBe(
+        "turbo run build --filter=!nimbus-helper --filter=@nimbus-ds/scripts..."
+      );
+    } finally {
+      execute.mockRestore();
+    }
+  });
 });

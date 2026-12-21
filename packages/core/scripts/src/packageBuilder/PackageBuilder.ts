@@ -99,7 +99,7 @@ export class PackageBuilder {
         "build",
         ...(force ? ["--force"] : []),
         ...selected.map((name) => `--filter=${name}...`),
-        ...removePackages.map((name) => `--filter=!${name}`),
+        ...this.getTurboExclusionFilters(removePackages),
       ],
       { stdio: "inherit" }
     );
@@ -115,14 +115,39 @@ export class PackageBuilder {
 
     if (!filteredPackages.length) return "";
 
-    const removeFilters = removePackages
-      .map((pack) => `--filter=!${pack}`)
-      .join(" ");
+    const removeFilters = this.getTurboExclusionFilters(removePackages);
+    const selectedFilters = filteredPackages.map(
+      (pack) => `--filter=${pack}...`
+    );
 
-    return filteredPackages.reduce((prev, curr) => {
-      prev = prev + ` --filter=${curr}...`;
-      return prev;
-    }, `turbo run build ${removeFilters}`);
+    return ["turbo", "run", "build", ...removeFilters, ...selectedFilters].join(
+      " "
+    );
+  }
+
+  private isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+  }
+
+  private getRootPackageName(): string | null {
+    const manifestPath = path.resolve("package.json");
+    if (!fs.existsSync(manifestPath)) return null;
+    const manifest: unknown = JSON.parse(
+      fs.readFileSync(manifestPath, "utf8")
+    );
+    if (this.isRecord(manifest) && typeof manifest.name === "string") {
+      return manifest.name;
+    }
+    return null;
+  }
+
+  private getTurboExclusionFilters(removePackages: string[]): string[] {
+    // Turbo v2 identifies the repository root as `//` and rejects `--filter=!<root-name>`.
+    // Root packages are already excluded from `selected` and are never workspace dependencies.
+    const rootPackageName = this.getRootPackageName();
+    return removePackages
+      .filter((name) => name !== rootPackageName)
+      .map((name) => `--filter=!${name}`);
   }
 
   public execCommand(command: string): void {
