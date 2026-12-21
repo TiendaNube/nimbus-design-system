@@ -6,7 +6,7 @@ The Avatar component shows the identity of a store, a person or an AI assistant 
 
 #### 💡 Others
 
-- Documented that the `badge` takes a full-bleed logo that fills the badge and is clipped to its circle (with `@nimbus-ds/styles` 9.82.1 or later; 9.82.0 shows the earlier centered icon and older versions no badge). ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+- Updated the look to match the Nuvem Chat design: `primary` has no border, and the `badge` takes a full-bleed logo that fills it, is clipped to its circle and has a 1.5px ring instead of 2px (with `@nimbus-ds/styles` 9.82.1 or later; 9.82.0 shows the earlier look and older versions no badge). ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
 
 ## 2026-12-18 `1.1.0`
 
