@@ -7,7 +7,7 @@ every day, with simplicity, accessibility, consistency and performance.
 
 #### 🎉 New features
 
-- Add the optional `conversation` variant for medium avatars. It separates the avatar from the selected row and fits an 18px channel logo with its own border. ([Proposal on #744](https://github.com/TiendaNube/nimbus-design-system/pull/744#issuecomment-7919877581) by [@karemcarvalho-hue](https://github.com/karemcarvalho-hue))
+- Add the optional `conversation` variant for medium avatars. It separates the avatar from the selected row and fits an 18px channel logo with its own border. ([#747](https://github.com/TiendaNube/nimbus-design-system/pull/747) by [@karemcarvalho-hue](https://github.com/karemcarvalho-hue))
 
 #### 💡 Others
 
