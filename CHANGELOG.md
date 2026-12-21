@@ -3,6 +3,12 @@
 This is the log of notable changes to the Design System Nimbus that are developer-facing.
 Package-specific changes not released in any package will be added here just before the release. Until then, you can find them in changelogs of the individual packages (see [packages](./packages) directory).
 
+## 2026-12-21
+
+#### 🐛 Bug fixes
+
+- Shorten the straight sides below the shoulders of `UserIcon` to leave space at the bottom of its 16px grid. ([#746](https://github.com/TiendaNube/nimbus-design-system/pull/746) by [@karemcarvalho-hue](https://github.com/karemcarvalho-hue))
+
 ## 2026-12-17
 
 #### 🛠 Breaking changes
