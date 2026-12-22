@@ -2,7 +2,7 @@
 
 This package is intended for internal use in generating custom script builds at design system build time.
 
-## 2026-12-18 `2.0.1`
+## 2026-12-22 `2.0.1`
 
 #### 🐛 Bug fixes
 

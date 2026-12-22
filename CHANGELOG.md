@@ -3,11 +3,17 @@
 This is the log of notable changes to the Design System Nimbus that are developer-facing.
 Package-specific changes not released in any package will be added here just before the release. Until then, you can find them in changelogs of the individual packages (see [packages](./packages) directory).
 
-## 2026-12-18
+## 2026-12-22
 
 #### 🐛 Bug fixes
 
 - Validates stable release plans, dependency order, npm registry targets, and packed Yarn archives before publishing; reuses the shared `release/publish` branch with manual `master` recovery dispatch; and replaces transformed package manifests atomically so concurrent Yarn reads never fail during parallel builds. ([#608](https://github.com/TiendaNube/nimbus-design-system/pull/608) by [@prescillahurbin-tiendanube](https://github.com/prescillahurbin-tiendanube))
+
+## 2026-12-21
+
+#### 🐛 Bug fixes
+
+- Shorten the straight sides below the shoulders of `UserIcon` to leave space at the bottom of its 16px grid. ([#748](https://github.com/TiendaNube/nimbus-design-system/pull/748) by [@karemcarvalho-hue](https://github.com/karemcarvalho-hue))
 
 ## 2026-12-17
 

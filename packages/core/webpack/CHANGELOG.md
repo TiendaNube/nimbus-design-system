@@ -2,7 +2,7 @@
 
 This package is intended for internal use in generating builds of each design system package. It contains all the necessary settings and dependencies to optimize the creation of our builds.
 
-## 2026-12-18 `1.8.1`
+## 2026-12-22 `1.8.1`
 
 #### 🐛 Bug fixes
 
