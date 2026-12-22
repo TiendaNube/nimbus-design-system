@@ -17,10 +17,10 @@ Follow each step strictly and in the given order, according to the requested ope
 2. **SVG Quality & Optimization Check (for Create/Edit):**
    - Analyze SVG for bad practices: excessive/unnecessary elements, comments, or metadata.
    - If issues are found, recommend users to use SVGOMG (https://jakearchibald.github.io/svgomg/) and output the feedback.
-   - If missing `width`/`height`/`viewBox`/`fill` attributes, add them (`width="16" height="16" viewBox="0 0 16 16" fill="currentColor"`).
+   - If missing `width`/`height`/`viewBox` attributes, add them (`width="16" height="16" viewBox="0 0 16 16"`). Do not add `fill`: SVGO removes it and SVGR sets `fill="currentColor"` on the generated component.
     - General main svg element example: 
     ```xml
-        <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+        <svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
           <!-- SVG paths/elements go here -->
         </svg>
     ```
@@ -39,16 +39,17 @@ Follow each step strictly and in the given order, according to the requested ope
    - Create the new SVG file in `packages/icons/src/assets`, lowercase and dash-separated (e.g., `shopping-cart.svg`).
    - Exported icon component should be PascalCase + "Icon" (e.g., `ShoppingCartIcon`).
 2. **SVG Attributes**
-   - Maintain required attributes: `width="16" height="16" viewBox="0 0 16 16" fill="currentColor"`.
-3. **Continue with Changelog, Yarn versioning (as a MINOR bump), and PR steps below.**
+   - Maintain required attributes: `width="16" height="16" viewBox="0 0 16 16"`.
+3. **Normalize the SVG** by running `yarn workspace @nimbus-ds/icons svgo --config svgo.config.js src/assets/[icon-name].svg` and commit the result. The build runs the same step, so an icon that is not normalized shows up as modified after every local build.
+4. **Continue with Changelog, Yarn versioning (as a MINOR bump), and PR steps below.**
 
 ----
 
 ### **Edit (Update)**
 1. **Locate SVG file by input name** in `packages/icons/src/assets` and REMEMBER its name.
 2. **DELETE** the existing SVG file.
-3. **CREATE** a new SVG file with the same name, and EXACTLY the same SVG code as the one provided by the user, except for the `width`, `height`, and `viewBox` attributes. Follow the **Create** operation steps.
-   - Maintain required attributes: `width="16" height="16" viewBox="0 0 16 16" fill="currentColor"`.
+3. **CREATE** a new SVG file with the same name, and EXACTLY the same SVG code as the one provided by the user, except for the `width`, `height`, and `viewBox` attributes and the SVGO normalization step. Follow the **Create** operation steps.
+   - Maintain required attributes: `width="16" height="16" viewBox="0 0 16 16"`.
 4. **Continue with Changelog, Yarn versioning (as a PATCH bump), and PR steps below.**
 
 ----
@@ -103,7 +104,7 @@ Note: The PR_NUMBER text should be the number of the current PR that creates the
 
 
 ## **ALWAYS Prioritize the Following**
-* ALWAYS write EXACTLY the same SVG code as the one provided by the user, except for the `width`, `height`, and `viewBox` attributes.
+* ALWAYS write EXACTLY the same SVG code as the one provided by the user, except for the `width`, `height`, and `viewBox` attributes and the SVGO normalization step.
 
 ## **Never Do the Following**
 * Do not place icon files outside of `packages/icons/src/assets`.
