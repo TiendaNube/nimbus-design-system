@@ -7,7 +7,7 @@ Package-specific changes not released in any package will be added here just bef
 
 #### 🐛 Bug fixes
 
-- Floating components that mount already open together with their `ThemeProvider` render inside the provider root on the first mount. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+- Floating components that mount already open together with their `ThemeProvider` render inside the provider root on the first mount. ([#753](https://github.com/TiendaNube/nimbus-design-system/pull/753) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
 
 ## 2026-12-21
 
