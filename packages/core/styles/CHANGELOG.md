@@ -2,6 +2,12 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-22 `9.82.1`
+
+#### 🐛 Bug fixes
+
+- ThemeProvider: Modal, Sidebar, Tooltip, Popover and TimePicker that are already open when they mount together with their `ThemeProvider` now render inside the provider root on the first mount, without waiting for another render. `refThemeProvider` keeps the same shape and no theme changes its look. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
 ## 2026-12-18 `9.82.0`
 
 #### 🛠 Breaking changes

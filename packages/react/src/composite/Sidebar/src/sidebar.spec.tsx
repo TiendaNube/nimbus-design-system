@@ -1,5 +1,6 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { ThemeProvider } from "@nimbus-ds/styles";
 
 import { Sidebar } from "./Sidebar";
 import { type SidebarProps } from "./sidebar.types";
@@ -55,6 +56,26 @@ describe("GIVEN <Sidebar />", () => {
         </Sidebar>
       );
       expect(screen.getByText("Fallback content")).toBeDefined();
+    });
+  });
+
+  describe("WHEN mounted already open together with its ThemeProvider", () => {
+    it("THEN renders the content inside the ThemeProvider root", () => {
+      // Earlier tests leave the shared portal wrapper in the body, and
+      // FloatingPortal reuses any element with that id.
+      document.getElementById("nimbus-sidebar")?.remove();
+
+      render(
+        <ThemeProvider data-testid="theme-root">
+          <Sidebar open>
+            <div>Themed content</div>
+          </Sidebar>
+        </ThemeProvider>
+      );
+
+      expect(screen.getByTestId("theme-root")).toContainElement(
+        screen.getByText("Themed content")
+      );
     });
   });
 

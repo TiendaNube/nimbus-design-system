@@ -3,6 +3,12 @@
 This is the log of notable changes to the Design System Nimbus that are developer-facing.
 Package-specific changes not released in any package will be added here just before the release. Until then, you can find them in changelogs of the individual packages (see [packages](./packages) directory).
 
+## 2026-12-22
+
+#### 🐛 Bug fixes
+
+- Floating components that mount already open together with their `ThemeProvider` render inside the provider root on the first mount. ([#TBD](https://github.com/TiendaNube/nimbus-design-system/pull/TBD) by [@FedeTrevi-se](https://github.com/FedeTrevi-se))
+
 ## 2026-12-21
 
 #### 🐛 Bug fixes
