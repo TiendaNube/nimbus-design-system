@@ -2,6 +2,12 @@
 
 This package is intended for internal use in generating custom script builds at design system build time.
 
+## 2026-12-22 `2.0.1`
+
+#### 🐛 Bug fixes
+
+- Strictly parses all deferred release records (supporting single-file and multi-file callers), builds selected workspaces safely without shell interpolation or `PATH` lookup, and skips empty selections without triggering an unfiltered build. ([#608](https://github.com/TiendaNube/nimbus-design-system/pull/608) by [@prescillahurbin-tiendanube](https://github.com/prescillahurbin-tiendanube))
+
 ## 2026-12-17 `2.0.0`
 
 #### 🛠 Breaking changes
