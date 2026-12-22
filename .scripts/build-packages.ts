@@ -25,11 +25,8 @@ try {
     ? ["@nimbus-ds/styles", "@nimbus-ds/components"]
     : packageBuilder.getPackagesToBuildFromPaths(paths);
 
-  const removePackages = [
-    "nimbus-design-system",
-    "nimbus-helper",
-    "@nimbus-ds/webpack",
-  ];
+  const rootPackage = "nimbus-design-system";
+  const removePackages = [rootPackage, "nimbus-helper", "@nimbus-ds/webpack"];
 
   const buildablePackages = packagesToBuild.filter(
     (pkg) => !removePackages.includes(pkg)
@@ -40,9 +37,11 @@ try {
     process.exit(0);
   }
 
+  // Turbo 2 fails on a filter that names the root package. It is already out of
+  // buildablePackages, so it needs no filter.
   const command = packageBuilder.getCommandBuildNPM(
     buildablePackages,
-    removePackages
+    removePackages.filter((pkg) => pkg !== rootPackage)
   );
   packageBuilder.execCommand(command);
 } catch (err) {
