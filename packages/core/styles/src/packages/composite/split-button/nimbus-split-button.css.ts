@@ -22,7 +22,7 @@ const baseButton = style({
   borderStyle: "solid",
   transition: `background-color ${varsThemeBase.motion.speed.fast} ease`,
   ":disabled": {
-    color: varsThemeBase.colors.neutral.textDisabled,
+    color: varsThemeBase.components.splitButton.disabled.color,
     cursor: "default",
   },
   ":focus-visible": {
