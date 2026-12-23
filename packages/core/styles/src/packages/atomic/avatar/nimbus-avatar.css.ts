@@ -35,14 +35,6 @@ export const size = styleVariants(sizes, ({ size: diameter, fontSize }) => ({
   fontSize
 }));
 
-/* Icons inside the avatar follow its size, whatever the SVG declares. */
-sizeNames.forEach((name) => {
-  globalStyle(`${size[name]} svg`, {
-    width: sizes[name].iconSize,
-    height: sizes[name].iconSize
-  });
-});
-
 export const appearance = styleVariants({
   neutral: {
     background: tokens.neutral.background,
@@ -93,6 +85,17 @@ export const badge = style({
   boxShadow: `0 0 0 ${varsThemeBase.shape.border.width[1]} ${tokens.badge.ring}`
 });
 
+/*
+ * Icons inside the avatar follow its size, whatever the SVG declares. The badge
+ * is left out, so its content keeps its own size.
+ */
+sizeNames.forEach((name) => {
+  globalStyle(`${size[name]} > svg, ${size[name]} > :not(${badge}) svg`, {
+    width: sizes[name].iconSize,
+    height: sizes[name].iconSize
+  });
+});
+
 const badgeSizes = {
   medium: tokens.badge.medium,
   large: tokens.badge.large
@@ -135,9 +138,8 @@ export const badgeDot = styleVariants(
 );
 
 /*
- * The badge content fills the badge, over the avatar's own icon size: a logo
- * or an image directly, or an svg inside one wrapper such as Icon. Deeper
- * content keeps its own size.
+ * The badge content fills the badge: a logo or an image directly, or an svg
+ * inside one wrapper such as Icon. Deeper content keeps its own size.
  */
 globalStyle(`${base} ${badge} > *, ${base} ${badge} > * > svg`, {
   width: "100%",
@@ -147,12 +149,6 @@ globalStyle(`${base} ${badge} > *, ${base} ${badge} > * > svg`, {
 /* A logo or an image straight in the badge sits flush, with no inline gap. */
 globalStyle(`${base} ${badge} > svg, ${base} ${badge} > img`, {
   display: "block"
-});
-
-/* Deeper svgs, such as a glyph inside a logo, keep their own size. */
-globalStyle(`${base} ${badge} > * * svg`, {
-  width: "auto",
-  height: "auto"
 });
 
 /* Keeps the skeleton circle at the avatar size inside a narrow flex row. */

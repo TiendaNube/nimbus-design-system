@@ -35,12 +35,12 @@ A circle with a background color and a single initial or an icon centered inside
 - `badge` shows a logo at the bottom-right corner, such as the channel a conversation comes from. It is a 16px circle on `medium` and `large` that sits 5px past the avatar's right edge, with its center on the edge low on the right side, with a 1px ring in the page background color that cuts into the avatar. Leave 5px for it to the right of the avatar. Its content fills the circle and is clipped to it, so pass a full-bleed logo, such as the channel's own colored logo. Nimbus has no brand logos: the product provides them. What fills it: an `svg` or `img` passed straight as `badge`, the element passed, and an `svg` directly inside that element (as in `Icon`); deeper content keeps its own size, so a small image inside a wrapper stays small. It needs `@nimbus-ds/styles` 9.83.0 or later: 9.82.0 shows a centered icon instead, and older versions no badge.
 - `badgeVariant="dot"` makes it a smaller plain dot without a glyph: 8px on `medium` and 10px on `large`, centered on the avatar's edge at the bottom-right, with the same ring. Pass an element with a background color as `badge`, such as a `span` with `display: block`. A dot alone does not say which channel it is: keep that in the accessible name or in visible text.
 - It is not shown on `small`, where it would be too small to read.
+- It is always hidden from assistive technologies: put what it means in `aria-label` or in visible text next to the avatar.
+- Pass only decorative, non-interactive content, such as an `img` or an `svg`. A button or a link inside it would be reachable with the keyboard but hidden from screen readers.
 
 ### Outline
 
 - `outlined` draws a 1px ring in the page background inside the circle. Use it when the avatar sits on a surface of its own color, such as the selected row of a conversation list, where a `primary` avatar would blend into the row. The avatar keeps its size. It needs `@nimbus-ds/styles` 9.83.0 or later.
-- It is always hidden from assistive technologies: put what it means in `aria-label` or in visible text next to the avatar.
-- Pass only decorative, non-interactive content, such as an `img` or an `svg`. A button or a link inside it would be reachable with the keyboard but hidden from screen readers.
 
 ## Usage recommendations
 
