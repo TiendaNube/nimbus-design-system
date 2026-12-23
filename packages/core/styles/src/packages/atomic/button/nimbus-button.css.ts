@@ -24,7 +24,7 @@ const base = style({
   borderColor: varsThemeBase.colors.neutral.interactive,
   transition: `all ${varsThemeBase.motion.speed.fast} ease`,
   ":disabled": {
-    color: varsThemeBase.colors.neutral.textDisabled,
+    color: varsThemeBase.components.button.disabledText,
     cursor: "not-allowed",
   },
   ":focus-visible": {
@@ -153,7 +153,7 @@ export const appearance = styleVariants({
         borderColor: varsThemeBase.components.button.transparent.pressedBorder,
       },
       ":disabled": {
-        color: varsThemeBase.colors.neutral.textDisabled,
+        color: varsThemeBase.components.button.transparent.disabledText,
         background: "transparent",
         borderColor: "transparent",
       },
@@ -189,7 +189,7 @@ export const appearance = styleVariants({
           gradients.aiGenerativeDisabled,
           varsThemeBase.colors.neutral.surfaceDisabled
         ),
-        color: varsThemeBase.colors.neutral.textDisabled,
+        color: varsThemeBase.components.button.disabledText,
       },
     },
   ],
@@ -226,7 +226,7 @@ export const appearance = styleVariants({
           gradients.aiGenerativeDisabled,
           varsThemeBase.components.button.aiSecondary.disabledBackground
         ),
-        color: varsThemeBase.colors.neutral.textDisabled,
+        color: varsThemeBase.components.button.aiSecondary.disabledText,
       },
     },
   ],

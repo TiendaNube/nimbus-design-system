@@ -333,6 +333,8 @@ export const globalTheme = {
       focus: vars.utils.focus,
       // The AI Buttons used the same ring as the others.
       aiFocus: vars.utils.focus,
+      // Every disabled Button used neutral.textDisabled. Norte UI overrides it.
+      disabledText: vars.colors.neutral.textDisabled,
       primary: {
         disabledBackground: vars.colors.neutral.surfaceDisabled,
         disabledBorder: vars.colors.primary.surfaceHighlight,
@@ -348,6 +350,7 @@ export const globalTheme = {
         pressedBorder: vars.colors.neutral.interactivePressed,
         hoverBackground: vars.colors.neutral.surface,
         pressedBackground: vars.colors.neutral.surfaceHighlight,
+        disabledText: vars.colors.neutral.textDisabled,
         // The transparent Button kept its transparent border on focus and
         // used the same ring as the others.
         focusBorder: "transparent",
@@ -374,6 +377,7 @@ export const globalTheme = {
         hoverBackground: vars.colors.neutral.surface,
         hoverGlow: vars.colors.aiGenerative.interactiveHover,
         disabledBackground: vars.colors.neutral.surfaceDisabled,
+        disabledText: vars.colors.neutral.textDisabled,
         // The ai-secondary Button kept its gradient border on focus.
         focusBorder: "transparent",
       },
@@ -673,6 +677,7 @@ export const globalTheme = {
       disabled: {
         background: vars.colors.neutral.surfaceDisabled,
         borderColor: vars.colors.primary.surfaceHighlight,
+        color: vars.colors.neutral.textDisabled,
       },
     },
     stepper: {

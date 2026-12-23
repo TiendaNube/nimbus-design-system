@@ -9,6 +9,14 @@ export type ButtonThemeValues = StringLeaves<typeof vars.components.button>;
 
 export type ButtonTone = "danger" | "success" | "warning";
 
+/** Label color of the disabled Button, per kind of fill. */
+export interface ButtonDisabledText {
+  /** primary, neutral, danger, success, warning and ai-primary. */
+  filled: string;
+  transparent: string;
+  aiSecondary: string;
+}
+
 /**
  * Filled tone Button (danger, success, warning), as in the Norte UI Figma.
  * `text` is the tone color used for the label in every state.
@@ -41,6 +49,10 @@ const aiFocusRing = `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.aiGenerat
  * `aiSecondaryHoverGlow` is passed by each theme because the AI
  * `interactive` color is only in the token palette, not in `vars`.
  *
+ * `disabledText` is passed by each theme because it uses palette steps that
+ * have no semantic color in `vars`. `neutral.textDisabled` stays as it is: other
+ * components use it.
+ *
  * `toneText` is the label color of success and warning, and the pressed
  * label of danger. The dark palette has light fills and a white
  * `textHigh`, so next-norteui-dark passes `surface` (a dark tone, at least
@@ -48,6 +60,7 @@ const aiFocusRing = `0 0 0 ${vars.shape.border.width[2]} ${vars.colors.aiGenerat
  */
 export const buttonNorteui = (
   aiSecondaryHoverGlow: string,
+  disabledText: ButtonDisabledText,
   toneText: "textHigh" | "surface" = "textHigh"
 ): ButtonThemeValues => ({
   small: {
@@ -68,6 +81,7 @@ export const buttonNorteui = (
   },
   focus: focusRing,
   aiFocus: aiFocusRing,
+  disabledText: disabledText.filled,
   primary: {
     disabledBackground: vars.colors.primary.surfaceDisabled,
     disabledBorder: vars.colors.primary.surfaceDisabled,
@@ -84,6 +98,7 @@ export const buttonNorteui = (
     // One step darker than base, as in the Norte UI Figma.
     hoverBackground: vars.colors.neutral.surfaceHighlight,
     pressedBackground: vars.colors.neutral.interactive,
+    disabledText: disabledText.transparent,
     // Focused, it looks like the neutral Button: the border and the ring.
     focusBorder: vars.colors.neutral.interactivePressed,
     focus: focusRing,
@@ -108,6 +123,7 @@ export const buttonNorteui = (
     hoverBackground: vars.colors.aiGenerative.surfaceDisabled,
     hoverGlow: aiSecondaryHoverGlow,
     disabledBackground: vars.colors.aiGenerative.surface,
+    disabledText: disabledText.aiSecondary,
     // A solid border replaces the gradient one while focused.
     focusBorder: vars.colors.aiGenerative.textLow,
   },

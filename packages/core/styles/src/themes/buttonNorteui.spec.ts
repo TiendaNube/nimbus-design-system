@@ -2,10 +2,28 @@ import { vars } from "./contract.css";
 import { buttonNorteui } from "./buttonNorteui";
 
 describe("GIVEN the Norte UI Button theme values", () => {
-  const button = buttonNorteui("glow");
+  const button = buttonNorteui("glow", {
+    filled: "filled",
+    transparent: "transparent",
+    aiSecondary: "ai-secondary",
+  });
   const ringWidth = vars.shape.border.width[2];
   const ring = `0 0 0 ${ringWidth} ${vars.colors.neutral.interactive}`;
   const aiRing = `0 0 0 ${ringWidth} ${vars.colors.aiGenerative.surfaceHighlight}`;
+
+  describe("WHEN a Button is disabled", () => {
+    it("THEN the Buttons with a fill use the filled label color", () => {
+      expect(button.disabledText).toBe("filled");
+    });
+
+    it("THEN transparent uses its own label color", () => {
+      expect(button.transparent.disabledText).toBe("transparent");
+    });
+
+    it("THEN ai-secondary uses its own label color", () => {
+      expect(button.aiSecondary.disabledText).toBe("ai-secondary");
+    });
+  });
 
   describe("WHEN a Button is focused", () => {
     it("THEN the ring is 2px neutral.interactive, as focus/focus-state in Figma", () => {

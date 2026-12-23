@@ -210,7 +210,19 @@ const nextNorteuiDarkTheme = {
       color: vars.colors.neutral.interactive,
     },
     // Norte UI dark keeps the base AI colors, whose glow is already light.
-    button: buttonNorteui(vars.colors.aiGenerative.interactiveHover, "surface"),
+    // On the dark disabled fills neutral.textDisabled is 2.1:1 to 2.4:1, and
+    // neutral 80 brings the label to 4.4:1 or more. transparent has no fill and
+    // the ai-secondary fill is light, so both keep neutral.textDisabled (4.2:1
+    // or more).
+    button: buttonNorteui(
+      vars.colors.aiGenerative.interactiveHover,
+      {
+        filled: String(colorDict.light.neutral["80"].value),
+        transparent: vars.colors.neutral.textDisabled,
+        aiSecondary: vars.colors.neutral.textDisabled,
+      },
+      "surface"
+    ),
     // No Norte UI dark Tag design yet: keep the default Tag look.
     tag: globalTheme.components.tag,
     // No Norte UI dark Chip design yet: keep the default Chip look.

@@ -2,6 +2,12 @@
 
 The Split Button component combines a primary action button with a dropdown menu of related secondary actions.
 
+## 2026-12-23 `1.2.1`
+
+#### 🐛 Bug fixes
+
+- In `next-norteui` and `next-norteui-dark` the disabled SplitButton uses the same label color as the disabled primary Button, which needs `@nimbus-ds/styles` 9.82.1 or later and leaves `base`, `dark`, `next` and `next-dark` unchanged. ([#754](https://github.com/TiendaNube/nimbus-design-system/pull/754) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-14 `1.2.0`
 
 #### 🎉 New features
