@@ -35,14 +35,6 @@ export const size = styleVariants(sizes, ({ size: diameter, fontSize }) => ({
   fontSize
 }));
 
-/* Icons inside the avatar follow its size, whatever the SVG declares. */
-sizeNames.forEach((name) => {
-  globalStyle(`${size[name]} svg`, {
-    width: sizes[name].iconSize,
-    height: sizes[name].iconSize
-  });
-});
-
 export const appearance = styleVariants({
   neutral: {
     background: tokens.neutral.background,
@@ -51,9 +43,17 @@ export const appearance = styleVariants({
   ai: { background: tokens.ai.background, color: tokens.ai.color },
   primary: {
     background: tokens.primary.background,
-    color: tokens.primary.color,
-    boxShadow: `inset 0 0 0 ${varsThemeBase.shape.border.width[1]} ${tokens.primary.borderColor}`
+    color: tokens.primary.color
   }
+});
+
+/*
+ * A 1px ring in the page background inside the circle, to set it apart from a
+ * surface of the same color, such as a selected list row. Inside, so the avatar
+ * keeps its size.
+ */
+export const outlined = style({
+  boxShadow: `inset 0 0 0 ${varsThemeBase.shape.border.width[1]} ${tokens.badge.ring}`
 });
 
 /*
@@ -67,19 +67,33 @@ export const withBadge = style({
   }
 });
 
-/* Corner badge: overflows the circle by 1px, with a ring in the page background. */
+/*
+ * Corner badge: its center sits on the circle's edge, low on the right side,
+ * with a 1px ring in the page background that cuts into the circle. Its
+ * content, such as a channel logo, fills it and is clipped to a circle.
+ */
 export const badge = style({
   position: "absolute",
-  right: `calc(${varsThemeBase.shape.border.width[1]} * -1)`,
-  bottom: `calc(${varsThemeBase.shape.border.width[1]} * -1)`,
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
   boxSizing: "border-box",
   borderRadius: varsThemeBase.shape.border.radius.full,
   lineHeight: 0,
+  overflow: "hidden",
   background: tokens.badge.ring,
-  boxShadow: `0 0 0 ${varsThemeBase.shape.border.width[2]} ${tokens.badge.ring}`
+  boxShadow: `0 0 0 ${varsThemeBase.shape.border.width[1]} ${tokens.badge.ring}`
+});
+
+/*
+ * Icons inside the avatar follow its size, whatever the SVG declares. The badge
+ * is left out, so its content keeps its own size.
+ */
+sizeNames.forEach((name) => {
+  globalStyle(`${size[name]} > svg, ${size[name]} > :not(${badge}) svg`, {
+    width: sizes[name].iconSize,
+    height: sizes[name].iconSize
+  });
 });
 
 const badgeSizes = {
@@ -87,17 +101,54 @@ const badgeSizes = {
   large: tokens.badge.large
 };
 
-export const badgeSize = styleVariants(badgeSizes, ({ size: diameter }) => ({
-  width: diameter,
-  height: diameter
-}));
+/*
+ * 5px past the right edge on both sizes; 1px below the bottom edge on medium
+ * and 1px above it on large. That puts the 16px logo's center on the circle's
+ * edge, about 35deg below the horizontal, so it overlaps the avatar less.
+ */
+const onePx = varsThemeBase.shape.border.width[1];
+const logoOffsets = {
+  medium: { bottom: `calc(${onePx} * -1)` },
+  large: { bottom: onePx }
+};
 
-/* Icons in the badge sit inside its circle, over the avatar's own icon size. */
-(["medium", "large"] as const).forEach((name) => {
-  globalStyle(`${base} ${badgeSize[name]} svg`, {
-    width: badgeSizes[name].iconSize,
-    height: badgeSizes[name].iconSize
-  });
+export const badgeSize = styleVariants(
+  { medium: "medium", large: "large" } as const,
+  (name) => ({
+    width: badgeSizes[name].size,
+    height: badgeSizes[name].size,
+    right: `calc((${varsThemeBase.spacing[1]} + ${onePx}) * -1)`,
+    bottom: logoOffsets[name].bottom
+  })
+);
+
+/*
+ * A dot without a glyph is smaller than a logo badge: 8px on medium and 10px
+ * on large, from the badge's iconSize, with the same ring. Its center sits on
+ * the avatar's edge at 45deg: (1 - 1/sqrt(2)) / 2 = 0.1464 of the diameter
+ * from the corner, minus half the dot.
+ */
+export const badgeDot = styleVariants(
+  { medium: "medium", large: "large" } as const,
+  (name) => {
+    const { iconSize } = badgeSizes[name];
+    const inset = `calc(${sizes[name].size} * 0.1464 - ${iconSize} / 2)`;
+    return { width: iconSize, height: iconSize, right: inset, bottom: inset };
+  }
+);
+
+/*
+ * The badge content fills the badge: a logo or an image directly, or an svg
+ * inside one wrapper such as Icon. Deeper content keeps its own size.
+ */
+globalStyle(`${base} ${badge} > *, ${base} ${badge} > * > svg`, {
+  width: "100%",
+  height: "100%"
+});
+
+/* A logo or an image straight in the badge sits flush, with no inline gap. */
+globalStyle(`${base} ${badge} > svg, ${base} ${badge} > img`, {
+  display: "block"
 });
 
 /* Keeps the skeleton circle at the avatar size inside a narrow flex row. */

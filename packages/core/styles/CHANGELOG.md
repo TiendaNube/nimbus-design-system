@@ -2,6 +2,22 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-21 `9.83.0`
+
+#### 🎉 New features
+
+- Avatar: added the `badgeDot` classes for a smaller dot badge without a glyph, 8px on `medium` and 10px on `large` (`components.avatar.badge.<size>.iconSize`), centered on the avatar's edge at the bottom-right, with the same 1px ring. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: added the `outlined` class, a 1px ring in the page background (`components.avatar.badge.ring`) inside the circle, to set it apart from a surface of the same color, such as a selected conversation row. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🛠 Breaking changes
+
+- Avatar: `components.avatar.badge.medium.size` grows from 12px (`spacing[3]`) to 16px (`spacing[4]`), the same as `large`, so the channel reads at a glance in the Nuvem Chat list. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: the badge content now fills the badge (`width` and `height` 100%) on `medium` and `large` and is clipped to its circle, instead of an icon centered at `components.avatar.badge.<size>.iconSize` (8px or 10px). An svg or img straight in the badge, or the svg inside one wrapper such as `Icon`, takes the full 16px; deeper svgs keep their own size. The ring is 1px instead of 2px, and the logo badge moves to 5px past the avatar's right edge (1px below the bottom edge on `medium`, 1px above it on `large`), so its center sits on the circle's edge. This matches the Nuvem Chat design, where the channel's colored logo fills the badge: pass a full-bleed logo. `iconSize` now sets the size of the new dot badge. Released as `minor` with the dot badge below; the badge shipped in 9.82.0 the same day and has no consumers yet. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 🐛 Bug fixes
+
+- Avatar: `appearance="primary"` no longer draws the 1px `primary.surfaceHighlight` ring, to match the Nuvem Chat design. `components.avatar.primary.borderColor` stays in the theme contract but is no longer used. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-18 `9.82.0`
 
 #### 🛠 Breaking changes

@@ -9,10 +9,13 @@ import { AvatarSkeleton } from "./components";
  * initial or an icon inside a circle.
  *
  * @example
+ * // whatsappLogo: the channel logo, provided by the product.
+ * import whatsappLogo from "./assets/whatsapp-logo.svg";
+ *
  * <Avatar size="small">R</Avatar>
  * <Avatar
  *   appearance="primary"
- *   badge={<Icon color="primary-interactive" source={<WhatsappIcon />} />}
+ *   badge={<img src={whatsappLogo} alt="" />}
  * >
  *   <Icon source={<UserIcon />} color="currentColor" />
  * </Avatar>
@@ -23,6 +26,8 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
   size = "medium",
   appearance = "neutral",
   badge,
+  badgeVariant = "logo",
+  outlined = false,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   ...rest
@@ -56,7 +61,8 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
         avatar.classnames.base,
         avatar.classnames.size[size],
         avatar.classnames.appearance[appearance],
-        badgeSize && avatar.classnames.withBadge,
+        outlined && avatar.classnames.outlined,
+        badgeSize && avatar.classnames.withBadge
       ]
         .filter(Boolean)
         .join(" ")}
@@ -67,7 +73,11 @@ const Avatar: React.FC<AvatarProps> & AvatarComponents = ({
           aria-hidden="true"
           className={[
             avatar.classnames.badge,
-            avatar.classnames.badgeSize?.[badgeSize],
+            // An older @nimbus-ds/styles has no dot sizes: fall back to the
+            // logo badge size.
+            (badgeVariant === "dot" &&
+              avatar.classnames.badgeDot?.[badgeSize]) ||
+              avatar.classnames.badgeSize?.[badgeSize]
           ]
             .filter(Boolean)
             .join(" ")}

@@ -1,26 +1,10 @@
 [
   {
     "file": "packages/core/styles/src/themes/globals.css.ts",
-    "path": "components.avatar.medium.size",
-    "from": "vars.spacing[6]",
-    "to": "vars.spacing[8]",
-    "reason": "Avatar medium grows from 24px to 32px for the Nuvem Chat conversation list; no consumer uses medium yet.",
-    "pr": "https://github.com/TiendaNube/nimbus-design-system/pull/741"
-  },
-  {
-    "file": "packages/core/styles/src/themes/globals.css.ts",
-    "path": "components.avatar.medium.iconSize",
-    "from": "vars.spacing[4]",
-    "to": "vars.spacing[5]",
-    "reason": "The 32px Avatar medium takes a 20px icon.",
-    "pr": "https://github.com/TiendaNube/nimbus-design-system/pull/741"
-  },
-  {
-    "file": "packages/core/styles/src/themes/globals.css.ts",
-    "path": "components.avatar.medium.fontSize",
-    "from": "vars.fontSize.body.base",
-    "to": "vars.fontSize.body.highlight",
-    "reason": "The 32px Avatar medium takes a 16px initial.",
-    "pr": "https://github.com/TiendaNube/nimbus-design-system/pull/741"
+    "path": "components.avatar.badge.medium",
+    "from": "{ size: vars.spacing[3], iconSize: vars.spacing[2] }",
+    "to": "{ size: vars.spacing[4], iconSize: vars.spacing[2] }",
+    "reason": "The channel logo on the 32px Avatar medium grows from 12px to 16px so the channel reads at a glance in the Nuvem Chat list; no consumer uses the badge yet.",
+    "pr": "https://github.com/TiendaNube/nimbus-design-system/pull/744"
   }
 ]

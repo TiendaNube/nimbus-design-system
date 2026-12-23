@@ -20,6 +20,13 @@ export type AvatarSize = "small" | "medium" | "large";
  */
 export type AvatarAppearance = "neutral" | "primary" | "ai";
 
+/**
+ * Shape of the corner badge. `logo` (16px on `medium` and `large`) holds
+ * a full-bleed logo, such as a channel's colored logo; `dot` (8px on `medium`,
+ * 10px on `large`) is a smaller plain dot without a glyph.
+ */
+export type AvatarBadgeVariant = "logo" | "dot";
+
 export interface AvatarProperties {
   /**
    * Content of the avatar: a single initial or an Icon.
@@ -41,11 +48,26 @@ export interface AvatarProperties {
    * `medium` and `large`, and always hidden from assistive technologies: put
    * what it means in the accessible name or in visible text. Pass only
    * decorative, non-interactive content: a focusable element inside it would
-   * be reachable with the keyboard but hidden from screen readers. An icon is
-   * centered inside it.
+   * be reachable with the keyboard but hidden from screen readers. The content
+   * fills the badge and is clipped to a circle, so pass a full-bleed logo,
+   * such as the channel's own colored logo.
    * @TJS-type React.ReactNode
    */
   badge?: ReactNode;
+  /**
+   * Shape of the corner badge: `logo` for a full-bleed logo, `dot` for a
+   * smaller plain dot. For `dot`, pass an element with a background color and
+   * no glyph as `badge`.
+   * @default logo
+   */
+  badgeVariant?: AvatarBadgeVariant;
+  /**
+   * Draws a 1px ring in the page background inside the circle, to set it apart
+   * from a surface of the same color, such as a selected row of a conversation
+   * list.
+   * @default false
+   */
+  outlined?: boolean;
   /**
    * Accessible name of the avatar. Without it the avatar is decorative and
    * hidden from assistive technologies, which is right when the name it

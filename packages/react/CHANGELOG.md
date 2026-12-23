@@ -3,6 +3,17 @@
 Nimbus is an open-source Design System created by Tiendanube / Nuvemshop's team to empower and enhance more stories
 every day, with simplicity, accessibility, consistency and performance.
 
+## 2026-12-21 `5.76.0`
+
+#### 🎉 New features
+
+- Avatar: added the `badgeVariant` prop: `dot` shows a smaller plain dot without a glyph (8px on `medium`, 10px on `large`), and `logo`, the default, keeps the full-bleed logo badge; the dot needs `@nimbus-ds/styles` 9.83.0 or later, or it falls back to the logo size. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+- Avatar: added the `outlined` prop: a 1px ring in the page background inside the circle, to set it apart from a surface of the same color, such as a selected conversation row; it needs `@nimbus-ds/styles` 9.83.0 or later. ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+
+#### 💡 Others
+
+- Avatar: updated the look to match the Nuvem Chat design: `primary` has no border, the `badge` on `medium` grows from 12px to 16px, and it takes a full-bleed logo that fills it (an `svg` or `img` passed straight, or the `svg` directly inside one wrapper such as `Icon`; deeper content, such as a small image inside a wrapper, keeps its own size), is clipped to its circle, sits 5px past the avatar's right edge with its center on the edge, and has a 1px ring instead of 2px (with `@nimbus-ds/styles` 9.83.0 or later; 9.82.0 shows the earlier look and older versions no badge). ([#744](https://github.com/TiendaNube/nimbus-design-system/pull/744) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-18 `5.75.0`
 
 #### 🛠 Breaking changes
