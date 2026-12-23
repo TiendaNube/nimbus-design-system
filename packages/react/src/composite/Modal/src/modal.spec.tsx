@@ -1,6 +1,6 @@
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { modal } from "@nimbus-ds/styles";
+import { modal, ThemeProvider } from "@nimbus-ds/styles";
 
 import { Modal } from "./Modal";
 import { type ModalProps } from "./modal.types";
@@ -129,6 +129,22 @@ describe("GIVEN <Modal />", () => {
       });
 
       expect(screen.getByText("Fallback content")).toBeDefined();
+    });
+  });
+
+  describe("WHEN mounted already open together with its ThemeProvider", () => {
+    it("THEN renders the content inside the ThemeProvider root", () => {
+      render(
+        <ThemeProvider data-testid="theme-root">
+          <Modal open onDismiss={mockedOnDismiss} portalId="themed-modal-portal">
+            <div>Themed content</div>
+          </Modal>
+        </ThemeProvider>
+      );
+
+      expect(screen.getByTestId("theme-root")).toContainElement(
+        screen.getByText("Themed content")
+      );
     });
   });
 
