@@ -1,8 +1,17 @@
 import React from "react";
 import { render, screen } from "@testing-library/react";
 
-import { ThemeProvider } from ".";
+import { ThemeProvider, useTheme } from ".";
 import { type ThemeProviderProps } from "./themeProvider.types";
+
+const RootProbe: React.FC = () => {
+  const { refThemeProvider } = useTheme();
+  return (
+    <span data-testid="root-probe">
+      {refThemeProvider.current ? "root mounted" : "root missing"}
+    </span>
+  );
+};
 
 const makeSut = (props: ThemeProviderProps) => {
   render(<ThemeProvider {...props} data-testid="theme-provider-element" />);
@@ -13,6 +22,25 @@ describe("GIVEN <ThemeProvider />", () => {
     it("THEN should render the submitted children", () => {
       makeSut({ children: "My children" });
       expect(screen.getByText("My children")).toBeDefined();
+    });
+  });
+
+  describe("WHEN a child reads the root during the first mount", () => {
+    it("THEN re-renders the child once the root element exists", () => {
+      makeSut({ children: <RootProbe /> });
+      expect(screen.getByTestId("root-probe").textContent).toBe("root mounted");
+    });
+
+    it("THEN keeps the same refThemeProvider object across renders", () => {
+      const seenRefs = new Set<unknown>();
+      const RefCollector: React.FC = () => {
+        seenRefs.add(useTheme().refThemeProvider);
+        return null;
+      };
+
+      makeSut({ children: <RefCollector /> });
+
+      expect(seenRefs.size).toBe(1);
     });
   });
 
