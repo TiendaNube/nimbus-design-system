@@ -2,6 +2,13 @@
 
 Nimbus Styles deprive all styles needed to build nimbus components.
 
+## 2026-12-23 `9.82.1`
+
+#### 🐛 Bug fixes
+
+- Button: In `next-norteui` and `next-norteui-dark` the label of the disabled Button is easier to read: one neutral step darker in `next-norteui`, and lighter on the dark fills in `next-norteui-dark` (the disabled Pagination arrows and dots follow in `next-norteui`), through new `components.button` disabled text theme values that keep `base`, `dark`, `next` and `next-dark` unchanged. ([#754](https://github.com/TiendaNube/nimbus-design-system/pull/754) by [@noecondoleo](https://github.com/noecondoleo))
+- SplitButton: In `next-norteui` and `next-norteui-dark` the disabled SplitButton uses the same label color as the disabled primary Button, through a new `components.splitButton.disabled.color` theme value that keeps `base`, `dark`, `next` and `next-dark` unchanged. ([#754](https://github.com/TiendaNube/nimbus-design-system/pull/754) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-18 `9.82.0`
 
 #### 🛠 Breaking changes

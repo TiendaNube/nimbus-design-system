@@ -212,6 +212,7 @@ export const vars = createGlobalThemeContract(
         large: { height: "", padding: "", radius: "", gap: "" },
         focus: "",
         aiFocus: "",
+        disabledText: "",
         primary: {
           disabledBackground: "",
           disabledBorder: "",
@@ -227,6 +228,7 @@ export const vars = createGlobalThemeContract(
           pressedBorder: "",
           hoverBackground: "",
           pressedBackground: "",
+          disabledText: "",
           focusBorder: "",
           focus: "",
         },
@@ -240,6 +242,7 @@ export const vars = createGlobalThemeContract(
           hoverBackground: "",
           hoverGlow: "",
           disabledBackground: "",
+          disabledText: "",
           focusBorder: "",
         },
       },
@@ -422,7 +425,7 @@ export const vars = createGlobalThemeContract(
         primary: { padding: "" },
         secondary: { padding: "" },
         focus: { boxShadow: "", borderColor: "" },
-        disabled: { background: "", borderColor: "" },
+        disabled: { background: "", borderColor: "", color: "" },
       },
       stepper: {
         icon: {
