@@ -2,6 +2,12 @@
 
 The Button component allows us to initiate actions, make state or page changes.
 
+## 2026-12-23 `2.13.3`
+
+#### 🐛 Bug fixes
+
+- In `next-norteui` and `next-norteui-dark` the label of the disabled Button is easier to read: one neutral step darker in `next-norteui`, and lighter on the dark fills in `next-norteui-dark`, which needs `@nimbus-ds/styles` 9.82.1 or later and leaves `base`, `dark`, `next` and `next-dark` unchanged. ([#754](https://github.com/TiendaNube/nimbus-design-system/pull/754) by [@noecondoleo](https://github.com/noecondoleo))
+
 ## 2026-12-11 `2.13.2`
 
 #### 🐛 Bug fixes

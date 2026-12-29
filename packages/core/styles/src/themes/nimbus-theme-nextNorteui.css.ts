@@ -47,6 +47,12 @@ const mapToneScale = (group: ToneTokenMap) => ({
   textHigh: String(group["text-high"].value),
 });
 
+// One step darker than neutral.textDisabled, so the label of a disabled Button
+// reads on every disabled fill (3.2:1 to 4.5:1) and still looks disabled.
+const buttonDisabledText = String(
+  colorDict.light["norteui-neutral"]["30"].value
+);
+
 const primary = mapToneScale(colors.primary);
 const { aiGenerative } = colors;
 const aiSurfaceHighlight = String(aiGenerative["surface-highlight"].value);
@@ -453,7 +459,11 @@ export const variables = createTheme(vars, {
       },
     },
     // AI interactive is lighter than interactiveHover, so the glow stays soft.
-    button: buttonNorteui(String(aiGenerative.interactive.value)),
+    button: buttonNorteui(String(aiGenerative.interactive.value), {
+      filled: buttonDisabledText,
+      transparent: buttonDisabledText,
+      aiSecondary: buttonDisabledText,
+    }),
     tag: {
       neutral: {
         background: vars.colors.neutral.surfaceHighlight,

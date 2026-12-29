@@ -6,7 +6,7 @@ import { vars } from "./contract.css";
  * next to a Button lines up, and the focus of the primary Button. The primary
  * button has less padding next to the separator (8px) than on its outer side
  * (12px).
- * Disabled uses the fill of the disabled primary Button, with a border of the
+ * Disabled uses the fill and label color of the disabled primary Button, with a border of the
  * same color, so the pair reads as one flat shape with no separator.
  */
 export const splitButtonNorteui = {
@@ -22,5 +22,6 @@ export const splitButtonNorteui = {
   disabled: {
     background: vars.components.button.primary.disabledBackground,
     borderColor: vars.components.button.primary.disabledBorder,
+    color: vars.components.button.disabledText,
   },
 };
