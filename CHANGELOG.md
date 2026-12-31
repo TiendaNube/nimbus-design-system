@@ -3,6 +3,12 @@
 This is the log of notable changes to the Design System Nimbus that are developer-facing.
 Package-specific changes not released in any package will be added here just before the release. Until then, you can find them in changelogs of the individual packages (see [packages](./packages) directory).
 
+## 2026-12-22
+
+#### 🐛 Bug fixes
+
+- Validates stable release plans, dependency order, npm registry targets, and packed Yarn archives before publishing; reuses the shared `release/publish` branch with manual `master` recovery dispatch; and replaces transformed package manifests atomically so concurrent Yarn reads never fail during parallel builds. ([#608](https://github.com/TiendaNube/nimbus-design-system/pull/608) by [@prescillahurbin-tiendanube](https://github.com/prescillahurbin-tiendanube))
+
 ## 2026-12-21
 
 #### 🐛 Bug fixes

@@ -1,6 +1,7 @@
 import { type Compiler } from "webpack";
 import { promises as fs } from "fs";
 import path from "path";
+import { randomUUID } from "crypto";
 
 /**
  * Webpack plugin to move files into the output directory after the build.
@@ -50,13 +51,25 @@ export class MoveFilesIntoDistFolderPlugin {
             ? trailingWhitespaceMatch[1]
             : "";
 
-          // Overwrite package.json in the root project only when content changed,
-          // so file watchers (e.g. Vite) do not trigger spurious full reloads.
+          // Replace atomically only when content changed, so concurrent Yarn
+          // readers never see a partial manifest and file watchers (e.g. Vite)
+          // do not trigger spurious full reloads.
           const newPackageJsonContent =
             JSON.stringify(transformedPackageJson, null, 2) +
             trailingWhitespace;
           if (newPackageJsonContent !== packageJsonRaw) {
-            await fs.writeFile(pkgPath, newPackageJsonContent);
+            const temporaryPath = `${pkgPath}.${randomUUID()}.tmp`;
+            const { mode } = await fs.stat(pkgPath);
+            try {
+              await fs.writeFile(temporaryPath, newPackageJsonContent, {
+                mode,
+                flag: "wx"
+              });
+              await fs.chmod(temporaryPath, mode);
+              await fs.rename(temporaryPath, pkgPath);
+            } finally {
+              await fs.rm(temporaryPath, { force: true });
+            }
           }
 
           if (process.env.NIMBUS_SKIP_DTS === "true") {
